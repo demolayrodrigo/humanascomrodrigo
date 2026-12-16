@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena de Jogos — HUMANAS COM RODRIGO</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .game-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+    }
+    .game-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+    .game-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .game-meta {
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 3px solid #1e3a8a;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 12px 0 16px;
+      line-height: 1.5;
+    }
+    .game-stage { display: none; }
+    .game-stage.active { display: block; }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .level-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+    }
+    .level-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .clue-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .clue-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .choice-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .choice-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #64748b; }
+    .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .choice-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .conn-solved {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .conn-group {
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .conn-group strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    .conn-c0 { background: #fef08a; color: #713f12; }
+    .conn-c1 { background: #bbf7d0; color: #14532d; }
+    .conn-c2 { background: #bfdbfe; color: #1e3a8a; }
+    .conn-c3 { background: #e9d5ff; color: #581c87; }
+    .conn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .conn-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .conn-tile {
+      padding: 14px 8px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .conn-tile.selected {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+      transform: scale(0.98);
+    }
+    .source-quote {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #b45309;
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 14px;
+      color: #1e293b;
+    }
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #dcfce7; border: 1px solid #86efac; color: #14532d; }
+    .feedback-box.err { background: #fee2e2; border: 1px solid #fca5a5; color: #7f1d1d; }
+    .feedback-box.info { background: #e0f2fe; border: 1px solid #7dd3fc; color: #0c4a6e; }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-secondary {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+    .mod-rev-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 700;
+      text-decoration: underline;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">HUMANAS COM RODRIGO</a>
+      <div class="nav-links">
+        <a href="../index.html">Menu Total</a>
+        <a data-color="hist-g" href="../historia/index.html">História</a>
+        <a data-color="arte" href="../arte/index.html">História da Arte</a>
+        <a data-color="fil" href="../filosofia/index.html">Filosofia</a>
+        <a data-color="soc" href="../sociologia/index.html">Sociologia</a>
+        <a class="active" href="./index.html">Arena de Jogos</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="../index.html">Menu Total</a> &rsaquo; Arena de Jogos</div>
+
+    <div id="arena-home">
+      <section class="hero animate-in" style="padding: 24px 26px; grid-template-columns: 1fr;">
+        <div>
+          <div class="kicker">Revisão Ativa • Protótipo v15 • ENEM, UFG, UFU, FUVEST e UNICAMP</div>
+          <h1 style="font-size: 26px;">Arena de Jogos das Humanas</h1>
+          <p style="margin-bottom: 0;">Escolha um desafio abaixo. Cada jogo organiza os conteúdos em <strong>3 níveis de dificuldade</strong> e conecta cada rodada diretamente aos módulos do portal para revisão imediata.</p>
+        </div>
+      </section>
+
+      <div class="arena-grid">
+        <article class="game-card">
+          <div>
+            <span class="game-tag">Dedução & Repertório</span>
+            <h2>1. Perfil das Humanas</h2>
+            <p>Descubra o conceito, personagem ou processo histórico oculto com o menor número de pistas possível (de 50 a 10 pontos por carta).</p>
+            <div class="game-meta">
+              <strong>O que busca:</strong> associação contextual, precisão conceitual e eliminação progressiva.<br>
+              <strong>Áreas:</strong> História do Brasil & História Geral.<br>
+              <strong>Módulos conectados:</strong> B08, B09, B10, G11, G14, G16, G17.
+            </div>
+          </div>
+          <button class="btn-primary" onclick="openGame('perfil')">Jogar Perfil das Humanas</button>
+        </article>
+
+        <article class="game-card">
+          <div>
+            <span class="game-tag">Categorização Estrutural</span>
+            <h2>2. Conexões 4×4</h2>
+            <p>Encontre 4 grupos ocultos de 4 elementos entre 16 termos embaralhados. Cuidado com as pegadinhas que parecem pertencer a mais de um grupo!</p>
+            <div class="game-meta">
+              <strong>O que busca:</strong> visão estrutural, classificação histórica e comparação entre períodos.<br>
+              <strong>Áreas:</strong> História do Brasil & História Geral.<br>
+              <strong>Módulos conectados:</strong> B08, B09, B10, G10, G12, G15, G17, G18.
+            </div>
+          </div>
+          <button class="btn-primary" onclick="openGame('conexoes')">Jogar Conexões 4×4</button>
+        </article>
+
+        <article class="game-card">
+          <div>
+            <span class="game-tag">Leitura de Fonte Primária</span>
+            <h2>3. Tribunal das Fontes</h2>
+            <p>Analise um trecho real de documento histórico, lei ou discurso e dê o veredito identificando sua autoria/contexto exato.</p>
+            <div class="game-meta">
+              <strong>O que busca:</strong> interpretação de fontes primárias (padrão FUVEST, UNICAMP e ENEM).<br>
+              <strong>Áreas:</strong> História do Brasil & História Geral.<br>
+              <strong>Módulos conectados:</strong> B09, B10, G11, G14, G17.
+            </div>
+          </div>
+          <button class="btn-primary" onclick="openGame('tribunal')">Jogar Tribunal das Fontes</button>
+        </article>
+      </div>
+    </div>
+
+    <section id="stage-perfil" class="section-card game-stage">
+      <div class="stage-header">
+        <div>
+          <span class="game-tag" style="margin-bottom:4px;">Dedução & Repertório</span>
+          <h2 style="margin:0;">Perfil das Humanas</h2>
+        </div>
+        <button class="btn-secondary" onclick="backToArena()">← Voltar à Arena</button>
+      </div>
+      <div class="level-bar" id="perfil-levels">
+        <button class="level-btn active" onclick="setPerfilLevel(0, this)">Nível 1 • Brasil (B08–B10)</button>
+        <button class="level-btn" onclick="setPerfilLevel(1, this)">Nível 2 • Geral (G11–G17)</button>
+        <button class="level-btn" onclick="setPerfilLevel(2, this)">Nível 3 • Desafio Integrado</button>
+      </div>
+      <div class="hud-bar">
+        <span id="perfil-progress">Carta 1 de 3</span>
+        <span id="perfil-score">Pontuação: 0 pts</span>
+        <span id="perfil-worth">Valendo: 50 pts</span>
+      </div>
+      <ul class="clue-list" id="perfil-clues"></ul>
+      <div class="action-row">
+        <button class="btn-secondary" id="perfil-next-clue" onclick="revealPerfilClue()">+ Pedir próxima pista (-10 pts)</button>
+      </div>
+      <div class="opt-grid" id="perfil-options"></div>
+      <div class="feedback-box" id="perfil-feedback"></div>
+      <div class="action-row">
+        <button class="btn-primary" id="perfil-next-card" style="display:none;" onclick="nextPerfilCard()">Próxima carta →</button>
+      </div>
+    </section>
+
+    <section id="stage-conexoes" class="section-card game-stage">
+      <div class="stage-header">
+        <div>
+          <span class="game-tag" style="margin-bottom:4px;">Categorização Estrutural</span>
+          <h2 style="margin:0;">Conexões 4×4</h2>
+        </div>
+        <button class="btn-secondary" onclick="backToArena()">← Voltar à Arena</button>
+      </div>
+      <div class="level-bar" id="conn-levels">
+        <button class="level-btn active" onclick="setConnLevel(0, this)">Nível 1 • Brasil: Império & República (B09–B10)</button>
+        <button class="level-btn" onclick="setConnLevel(1, this)">Nível 2 • Geral: Séculos XVIII–XX (G10–G18)</button>
+        <button class="level-btn" onclick="setConnLevel(2, this)">Nível 3 • Interdisciplinar (Geral + Brasil)</button>
+      </div>
+      <div class="hud-bar">
+        <span>Selecione 4 termos que formam uma categoria</span>
+        <span id="conn-mistakes">Erros restantes: 4</span>
+      </div>
+      <div class="conn-solved" id="conn-solved"></div>
+      <div class="conn-grid" id="conn-grid"></div>
+      <div class="action-row">
+        <button class="btn-primary" id="conn-submit" onclick="checkConnSelection()">Confirmar grupo (0/4)</button>
+        <button class="btn-secondary" onclick="clearConnSelection()">Limpar seleção</button>
+        <button class="btn-secondary" onclick="shuffleConnGrid()">Embaralhar</button>
+      </div>
+      <div class="feedback-box" id="conn-feedback"></div>
+    </section>
+
+    <section id="stage-tribunal" class="section-card game-stage">
+      <div class="stage-header">
+        <div>
+          <span class="game-tag" style="margin-bottom:4px;">Leitura de Fonte Primária</span>
+          <h2 style="margin:0;">Tribunal das Fontes</h2>
+        </div>
+        <button class="btn-secondary" onclick="backToArena()">← Voltar à Arena</button>
+      </div>
+      <div class="level-bar" id="trib-levels">
+        <button class="level-btn active" onclick="setTribLevel(0, this)">Nível 1 • Fontes do Brasil (B09–B10)</button>
+        <button class="level-btn" onclick="setTribLevel(1, this)">Nível 2 • Fontes de História Geral (G11–G17)</button>
+        <button class="level-btn" onclick="setTribLevel(2, this)">Nível 3 • Veredito Vestibular (Misto)</button>
+      </div>
+      <div class="hud-bar">
+        <span id="trib-progress">Processo 1 de 3</span>
+        <span id="trib-score">Acertos: 0</span>
+      </div>
+      <div class="source-quote" id="trib-quote"></div>
+      <p id="trib-question" style="font-weight:700; margin-bottom:10px;"></p>
+      <div class="opt-grid" id="trib-options"></div>
+      <div class="feedback-box" id="trib-feedback"></div>
+      <div class="action-row">
+        <button class="btn-primary" id="trib-next" style="display:none;" onclick="nextTribCard()">Próximo processo →</button>
+      </div>
+    </section>
+
+    <footer style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; margin-top:28px;">
+      <a href="../index.html" class="btn outline">Voltar ao Menu Total</a>
+      <a class="social-btn" style="margin-top:0;" href="https://www.instagram.com/professorrodrigo_cn/" target="_blank" rel="noopener noreferrer"><span>@professorrodrigo_cn</span></a>
+    </footer>
+  </main>
+
+  <script>
+    function openGame(game) {
+      document.getElementById('arena-home').style.display = 'none';
+      document.querySelectorAll('.game-stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('stage-' + game).classList.add('active');
+      if (game === 'perfil') initPerfil(0);
+      if (game === 'conexoes') initConn(0);
+      if (game === 'tribunal') initTrib(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function backToArena() {
+      document.querySelectorAll('.game-stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('arena-home').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const perfilData = [
+      [
+        {
+          answer: "Convênio de Taubaté (1906)",
+          options: ["Funding Loan (1898)", "Convênio de Taubaté (1906)", "Encilhamento (1890)", "Tratado de Petrópolis (1903)"],
+          clues: [
+            "1. Sou frequentemente descrito pela historiografia como 'socialização das perdas e privatização dos lucros'.",
+            "2. Envolvi diretamente os governadores de São Paulo, Minas Gerais e Rio de Janeiro.",
+            "3. Nasci como resposta à primeira grande crise de superprodução agroexportadora da República.",
+            "4. Meu mecanismo usava empréstimos externos para o Estado comprar e estocar sacas excedentes.",
+            "5. Inaugurei a política oficial de valorização artificial do café em 1906."
+          ],
+          explain: "O Convênio de Taubaté (1906) protegeu a renda privada dos cafeicultores às custas do endividamento público.",
+          modName: "Módulo B10 • Primeira República",
+          modUrl: "../historia/brasil/b10/index.html"
+        },
+        {
+          answer: "Luís Gama",
+          options: ["André Rebouças", "Joaquim Nabuco", "Luís Gama", "José do Patrocínio"],
+          clues: [
+            "1. Fui vendido ilegalmente como escravizado pelo meu próprio pai quando ainda era criança.",
+            "2. Atuei em São Paulo como poeta satírico, jornalista e rábula (advogado autodidata).",
+            "3. Usei a não revogada Lei Feijó de 1831 como arma jurídica devastadora nos tribunais.",
+            "4. Sou filho de Luísa Mahin e uma das maiores expressões do protagonismo negro no século XIX.",
+            "5. Conquistei judicialmente a liberdade de centenas de pessoas mantidas ilegalmente em cativeiro."
+          ],
+          explain: "Luís Gama (1830–1882) demonstrou que o campo jurídico também foi arena decisiva de resistência negra contra a escravidão.",
+          modName: "Módulo B09 • Crise da Escravidão",
+          modUrl: "../historia/brasil/b09/index.html"
+        },
+        {
+          answer: "Comissão Verificadora de Poderes",
+          options: ["Poder Moderador", "Comissão Verificadora de Poderes", "Guarda Nacional", "Clube Militar"],
+          clues: [
+            "1. Fui uma peça-chave para manter o monopólio das oligarquias estaduais na Primeira República.",
+            "2. Funcionava dentro do próprio Congresso Nacional, controlada pela bancada governista.",
+            "3. Complementava, no plano federal, a Política dos Governadores criada por Campos Sales.",
+            "4. Meu poder consistia em diplomar ou anular a eleição de deputados e senadores.",
+            "5. Fiquei famosa pela prática conhecida como 'degola' contra candidatos de oposição."
+          ],
+          explain: "A Comissão Verificadora ('degola') impedia a posse de parlamentares oposicionistas mesmo quando venciam nas urnas.",
+          modName: "Módulo B10 • Primeira República",
+          modUrl: "../historia/brasil/b10/index.html"
+        }
+      ],
+      [
+        {
+          answer: "Política de Apaziguamento",
+          options: ["Doutrina Truman", "Política de Apaziguamento", "Plano Marshall", "Pacto Molotov-Ribbentrop"],
+          clues: [
+            "1. Fui adotada por democracias europeias na década de 1930 diante da escalada expansionista.",
+            "2. Meu objetivo declarado era evitar uma nova guerra mundial a qualquer custo.",
+            "3. Tolerei a remilitarização da Renânia (1936) e a anexação da Áustria (Anschluss, 1938).",
+            "4. Meu ápice foi o Acordo de Munique (1938), cedendo os Sudetos da Tchecoslováquia.",
+            "5. Na prática, encorajei o expansionismo de Hitler antes da invasão da Polônia em 1939."
+          ],
+          explain: "A Política de Apaziguamento (Reino Unido e França) fracassou em conter o nazismo, culminando no Acordo de Munique (1938).",
+          modName: "Módulo G17 • Segunda Guerra Mundial",
+          modUrl: "../historia/geral/m17/index.html"
+        },
+        {
+          answer: "Pacto Germano-Soviético (1939)",
+          options: ["Tratado de Versalhes", "Pacto Tripartite", "Pacto Germano-Soviético (1939)", "Pacto de Varsóvia"],
+          clues: [
+            "1. Surpreendi o mundo ao unir temporariamente dois regimes ideologicamente inimigos.",
+            "2. Fui assinado em 23 de agosto de 1939, às vésperas da Segunda Guerra Mundial.",
+            "3. Contava com protocolos secretos que previam a partilha da Polônia e zonas no Leste Europeu.",
+            "4. Evitei que Hitler lutasse em duas frentes simultâneas logo no início da guerra.",
+            "5. Também sou conhecido pelos sobrenomes dos ministros Molotov e Ribbentrop."
+          ],
+          explain: "O Pacto Molotov-Ribbentrop garantiu tempo à URSS para se rearmar e abriu caminho para a invasão da Polônia em 1º de setembro de 1939.",
+          modName: "Módulo G17 • Segunda Guerra Mundial",
+          modUrl: "../historia/geral/m17/index.html"
+        },
+        {
+          answer: "Crise de 1929",
+          options: ["Crise de 1929", "Encilhamento", "Choque do Petróleo", "Revolução Russa"],
+          clues: [
+            "1. Combinei superprodução industrial, subconsumo e especulação desenfreada em ações.",
+            "2. Meu epicentro ocorreu em outubro, na chamada 'Quinta-Feira Negra'.",
+            "3. Derrubei a demanda global por matérias-primas, atingindo duramente o café brasileiro.",
+            "4. Abalei a fé no liberalismo clássico, abrindo espaço para o New Deal e regimes totalitários.",
+            "5. Fiquei marcada pela Quebra da Bolsa de Valores de Nova York."
+          ],
+          explain: "A Crise de 1929 desencadeou a Grande Depressão mundial e foi um dos fatores decisivos para o fim da Primeira República no Brasil.",
+          modName: "Módulo G16 • Crise de 1929 e Totalitarismos",
+          modUrl: "../historia/geral/m16/index.html"
+        }
+      ],
+      [
+        {
+          answer: "Positivismo",
+          options: ["Ultramontanismo", "Positivismo", "Anarquismo", "Mercantilismo"],
+          clues: [
+            "1. Nasci na Europa do século XIX com a obra do filósofo francês Auguste Comte.",
+            "2. Valorizo o conhecimento científico, a ordem social e o progresso técnico.",
+            "3. No Brasil, fui difundido por Benjamin Constant na Escola Militar da Praia Vermelha.",
+            "4. Inspirei o projeto de uma 'ditadura republicana' e o lema da bandeira brasileira.",
+            "5. Influenciei fortemente a jovem oficialidade na Proclamação da República (1889)."
+          ],
+          explain: "O Positivismo conectou a filosofia europeia do século XIX ao republicanismo militar brasileiro.",
+          modName: "Módulo B09 • Crise do Império",
+          modUrl: "../historia/brasil/b09/index.html"
+        },
+        {
+          answer: "Substituição de Importações",
+          options: ["Substituição de Importações", "Sistema de Aviamento", "Pacto Colonial", "Funding Loan"],
+          clues: [
+            "1. Sou um processo econômico típico de países periféricos em momentos de crise externa.",
+            "2. No Brasil, ganhei forte impulso entre 1914 e 1918 por causa de um conflito mundial.",
+            "3. A queda na oferta de manufaturados europeus abriu espaço para fábricas locais.",
+            "4. Concentrei-me inicialmente em bens de consumo leves (têxteis, alimentos e calçados).",
+            "5. Aproveitei a infraestrutura ferroviária e os capitais acumulados pela economia cafeeira."
+          ],
+          explain: "A Primeira Guerra Mundial impulsionou a industrialização brasileira por substituição de importações em SP e RJ.",
+          modName: "Módulo B10 • Primeira República",
+          modUrl: "../historia/brasil/b10/index.html"
+        },
+        {
+          answer: "Guerra Total",
+          options: ["Guerra Fria", "Guerra Total", "Guerra de Trincheiras", "Guerra do Paraguai"],
+          clues: [
+            "1. Sou um conceito-chave para compreender os conflitos industriais do século XX.",
+            "2. Apago a fronteira tradicional entre frente militar de combate e retaguarda civil.",
+            "3. Mobilizo toda a capacidade industrial, científica, midiática e demográfica das nações.",
+            "4. Envolvo bombardeios estratégicos a cidades, trabalho forçado e armas de destruição em massa.",
+            "5. Fui levada ao extremo na Segunda Guerra Mundial (1939–1945), com maioria de mortos civis."
+          ],
+          explain: "Na Guerra Total, populações civis tornam-se alvos estratégicos e toda a sociedade é convertida ao esforço bélico.",
+          modName: "Módulo G17 • Segunda Guerra Mundial",
+          modUrl: "../historia/geral/m17/index.html"
+        }
+      ]
+    ];
+
+    let pLevel = 0, pIndex = 0, pClueCount = 1, pScore = 0, pAnswered = false;
+
+    function setPerfilLevel(lvl, btn) {
+      document.querySelectorAll('#perfil-levels .level-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      initPerfil(lvl);
+    }
+    function initPerfil(lvl) { pLevel = lvl; pIndex = 0; pScore = 0; loadPerfilCard(); }
+    function loadPerfilCard() {
+      const deck = perfilData[pLevel];
+      const card = deck[pIndex];
+      pClueCount = 1; pAnswered = false;
+      document.getElementById('perfil-progress').textContent = `Carta ${pIndex + 1} de ${deck.length}`;
+      document.getElementById('perfil-score').textContent = `Pontuação: ${pScore} pts`;
+      document.getElementById('perfil-worth').textContent = `Valendo: 50 pts`;
+      document.getElementById('perfil-next-clue').disabled = false;
+      document.getElementById('perfil-next-card').style.display = 'none';
+      const fb = document.getElementById('perfil-feedback');
+      fb.className = 'feedback-box'; fb.innerHTML = '';
+      renderPerfilClues();
+      const optBox = document.getElementById('perfil-options');
+      optBox.innerHTML = '';
+      card.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = opt;
+        b.onclick = () => answerPerfil(opt, b);
+        optBox.appendChild(b);
+      });
+    }
+    function renderPerfilClues() {
+      const card = perfilData[pLevel][pIndex];
+      const ul = document.getElementById('perfil-clues');
+      ul.innerHTML = '';
+      for (let i = 0; i < pClueCount; i++) {
+        const li = document.createElement('li');
+        li.className = 'clue-item';
+        li.textContent = card.clues[i];
+        ul.appendChild(li);
+      }
+      const worth = Math.max(10, 60 - pClueCount * 10);
+      document.getElementById('perfil-worth').textContent = `Valendo: ${worth} pts`;
+      if (pClueCount >= card.clues.length) document.getElementById('perfil-next-clue').disabled = true;
+    }
+    function revealPerfilClue() {
+      const card = perfilData[pLevel][pIndex];
+      if (pAnswered || pClueCount >= card.clues.length) return;
+      pClueCount++;
+      renderPerfilClues();
+    }
+    function answerPerfil(opt, btn) {
+      if (pAnswered) return;
+      pAnswered = true;
+      const card = perfilData[pLevel][pIndex];
+      const worth = Math.max(10, 60 - pClueCount * 10);
+      document.getElementById('perfil-next-clue').disabled = true;
+      document.querySelectorAll('#perfil-options .choice-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === card.answer) b.classList.add('correct');
+      });
+      const fb = document.getElementById('perfil-feedback');
+      if (opt === card.answer) {
+        pScore += worth;
+        document.getElementById('perfil-score').textContent = `Pontuação: ${pScore} pts`;
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `<strong>Acertou! (+${worth} pts)</strong> ${card.explain}<br><a class="mod-rev-link" href="${card.modUrl}">Revisar no ${card.modName} →</a>`;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = `<strong>Resposta correta: ${card.answer}.</strong> ${card.explain}<br><a class="mod-rev-link" href="${card.modUrl}">Revisar no ${card.modName} →</a>`;
+      }
+      const nextBtn = document.getElementById('perfil-next-card');
+      nextBtn.textContent = (pIndex + 1 < perfilData[pLevel].length) ? 'Próxima carta →' : 'Reiniciar este nível ↻';
+      nextBtn.style.display = 'inline-block';
+    }
+    function nextPerfilCard() {
+      pIndex++;
+      if (pIndex >= perfilData[pLevel].length) initPerfil(pLevel);
+      else loadPerfilCard();
+    }
+
+    const connData = [
+      {
+        groups: [
+          { title: "Leis Abolicionistas (B09)", color: "conn-c0", items: ["Eusébio de Queirós", "Ventre Livre", "Sexagenários", "Lei Áurea"], url: "../historia/brasil/b09/index.html" },
+          { title: "Engrenagem Oligárquica (B10)", color: "conn-c1", items: ["Voto de Cabresto", "Bico de Pena", "Degola", "Café com Leite"], url: "../historia/brasil/b10/index.html" },
+          { title: "Economia na 1ª República (B10)", color: "conn-c2", items: ["Encilhamento", "Funding Loan", "Convênio de Taubaté", "Aviamento"], url: "../historia/brasil/b10/index.html" },
+          { title: "Protagonismo Abolicionista (B09)", color: "conn-c3", items: ["Luís Gama", "Dragão do Mar", "Caifazes", "André Rebouças"], url: "../historia/brasil/b09/index.html" }
+        ]
+      },
+      {
+        groups: [
+          { title: "Conflitos da 2ª Guerra (G17)", color: "conn-c0", items: ["Acordo de Munique", "Pacto Molotov-Ribbentrop", "Pacto Tripartite", "Guerra Total"], url: "../historia/geral/m17/index.html" },
+          { title: "Revoluções Burguesas (G10–G11)", color: "conn-c1", items: ["Iluminismo", "Queda da Bastilha", "18 Brumário", "Independência dos EUA"], url: "../historia/geral/m11/index.html" },
+          { title: "Crise e Totalitarismos (G16)", color: "conn-c2", items: ["Quinta-Feira Negra", "New Deal", "Fascismo", "Nazismo"], url: "../historia/geral/m16/index.html" },
+          { title: "Guerra Fria (G18)", color: "conn-c3", items: ["Plano Marshall", "OTAN", "Pacto de Varsóvia", "Muro de Berlim"], url: "../historia/geral/m18/index.html" }
+        ]
+      },
+      {
+        groups: [
+          { title: "Sistemas de Trabalho Compulsório / Dívida", color: "conn-c0", items: ["Escravidão Atlântica", "Sistema de Parceria", "Aviamento Amazônico", "Servidão Feudal"], url: "../historia/brasil/b09/index.html" },
+          { title: "Constituições e Marcos Legais", color: "conn-c1", items: ["Constituição de 1891", "Bill Aberdeen", "Tratado de Versalhes", "Tratado de Petrópolis"], url: "../historia/brasil/b10/index.html" },
+          { title: "Ideologias do Século XIX", color: "conn-c2", items: ["Positivismo", "Ultramontanismo", "Federalismo", "Liberalismo"], url: "../historia/brasil/b09/index.html" },
+          { title: "Grupos em Conflito (1ª República)", color: "conn-c3", items: ["Pica-Paus", "Maragatos", "Jacobinos", "Aliança Liberal"], url: "../historia/brasil/b10/index.html" }
+        ]
+      }
+    ];
+
+    let cLevel = 0, cRemaining = [], cSelected = [], cSolved = [], cMistakes = 4;
+
+    function setConnLevel(lvl, btn) {
+      document.querySelectorAll('#conn-levels .level-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      initConn(lvl);
+    }
+    function initConn(lvl) {
+      cLevel = lvl; cSelected = []; cSolved = []; cMistakes = 4; cRemaining = [];
+      connData[lvl].groups.forEach((g, gi) => {
+        g.items.forEach(item => cRemaining.push({ text: item, groupIndex: gi }));
+      });
+      shuffleArray(cRemaining);
+      const fb = document.getElementById('conn-feedback');
+      fb.className = 'feedback-box'; fb.innerHTML = '';
+      renderConn();
+    }
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+    function shuffleConnGrid() { shuffleArray(cRemaining); renderConn(); }
+    function clearConnSelection() { cSelected = []; renderConn(); }
+    function renderConn() {
+      document.getElementById('conn-mistakes').textContent = `Erros restantes: ${cMistakes}`;
+      document.getElementById('conn-submit').textContent = `Confirmar grupo (${cSelected.length}/4)`;
+      const solvedEl = document.getElementById('conn-solved');
+      solvedEl.innerHTML = '';
+      cSolved.forEach(gi => {
+        const g = connData[cLevel].groups[gi];
+        const div = document.createElement('div');
+        div.className = `conn-group ${g.color}`;
+        div.innerHTML = `<strong>${g.title}</strong>${g.items.join(' • ')}`;
+        solvedEl.appendChild(div);
+      });
+      const grid = document.getElementById('conn-grid');
+      grid.innerHTML = '';
+      cRemaining.forEach(tile => {
+        const b = document.createElement('button');
+        b.className = 'conn-tile' + (cSelected.includes(tile.text) ? ' selected' : '');
+        b.textContent = tile.text;
+        b.disabled = cMistakes <= 0;
+        b.onclick = () => toggleConnTile(tile.text);
+        grid.appendChild(b);
+      });
+    }
+    function toggleConnTile(text) {
+      if (cSelected.includes(text)) cSelected = cSelected.filter(t => t !== text);
+      else if (cSelected.length < 4) cSelected.push(text);
+      renderConn();
+    }
+    function checkConnSelection() {
+      const fb = document.getElementById('conn-feedback');
+      if (cSelected.length !== 4) {
+        fb.className = 'feedback-box show info';
+        fb.textContent = 'Selecione exatamente 4 termos antes de confirmar.';
+        return;
+      }
+      const chosenTiles = cRemaining.filter(t => cSelected.includes(t.text));
+      const counts = {};
+      chosenTiles.forEach(t => counts[t.groupIndex] = (counts[t.groupIndex] || 0) + 1);
+      const maxMatch = Math.max(...Object.values(counts));
+      if (maxMatch === 4) {
+        const gi = chosenTiles[0].groupIndex;
+        cSolved.push(gi);
+        cRemaining = cRemaining.filter(t => t.groupIndex !== gi);
+        cSelected = [];
+        const g = connData[cLevel].groups[gi];
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `<strong>Grupo encontrado: ${g.title}!</strong> <a class="mod-rev-link" href="${g.url}">Revisar módulo →</a>`;
+        if (cSolved.length === 4) fb.innerHTML = `<strong>Parabéns! Você completou todas as 4 conexões deste nível!</strong>`;
+      } else {
+        cMistakes--;
+        fb.className = 'feedback-box show err';
+        if (cMistakes <= 0) {
+          fb.innerHTML = `<strong>Fim das tentativas!</strong> Revele as conexões ou tente novamente clicando no nível acima.`;
+          connData[cLevel].groups.forEach((_, gi) => { if (!cSolved.includes(gi)) cSolved.push(gi); });
+          cRemaining = []; cSelected = [];
+        } else {
+          fb.textContent = maxMatch === 3 ? 'Quase! Você acertou 3 de 4 termos (falta apenas um).' : 'Esses 4 termos não formam uma única categoria. Tente outra combinação.';
+        }
+      }
+      renderConn();
+    }
+
+    const tribData = [
+      [
+        {
+          quote: '"O povo assistiu àquilo bestializado, atônito, surpreso, sem conhecer o que significava. Muitos acreditavam seriamente estar vendo uma parada."',
+          question: "Qual autor e qual evento histórico estão retratados nessa fonte primária?",
+          answer: "Aristides Lobo — Proclamação da República (15 nov. 1889)",
+          options: [
+            "Aristides Lobo — Proclamação da República (15 nov. 1889)",
+            "Joaquim Nabuco — Assinatura da Lei Áurea (13 maio 1888)",
+            "Campos Sales — Criação da Política dos Governadores (1898)",
+            "Rui Barbosa — Crise do Encilhamento (1890)"
+          ],
+          explain: "A carta de Aristides Lobo ao Diário Popular evidencia o caráter elitista e militarizado do 15 de novembro, sem participação popular.",
+          modName: "Módulo B09 • Proclamação da República",
+          modUrl: "../historia/brasil/b09/index.html"
+        },
+        {
+          quote: '"O coronelismo é sobretudo um compromisso, uma troca de proveitos entre o poder público, progressivamente fortalecido, e a decadente influência social dos chefes locais."',
+          question: "Essa definição clássica da Primeira República pertence a qual autor e obra?",
+          answer: "Victor Nunes Leal — Coronelismo, Enxada e Voto",
+          options: [
+            "José Murilo de Carvalho — Os Bestializados",
+            "Victor Nunes Leal — Coronelismo, Enxada e Voto",
+            "Boris Fausto — A Revolução de 1930",
+            "Emília Viotti da Costa — Da Monarquia à República"
+          ],
+          explain: "Victor Nunes Leal demonstrou que o coronel dependia dos recursos estaduais e entregava em troca os votos do seu curral eleitoral.",
+          modName: "Módulo B10 • Primeira República",
+          modUrl: "../historia/brasil/b10/index.html"
+        },
+        {
+          quote: '"Somos da América e queremos ser americanos. A nossa forma de governo é, em sua essência e em sua prática, antinômica e hostil ao direito e aos interesses dos Estados americanos."',
+          question: "A qual documento histórico pertence esse trecho?",
+          answer: "Manifesto Republicano (3 de dezembro de 1870)",
+          options: [
+            "Manifesto Republicano (3 de dezembro de 1870)",
+            "Constituição da República de 1891",
+            "Convênio de Taubaté (1906)",
+            "Lei Eusébio de Queirós (1850)"
+          ],
+          explain: "Redigido por Quintino Bocaiuva e Saldanha Marinho, o Manifesto de 1870 criticava a Monarquia como anacronismo na América e defendia a República Federativa.",
+          modName: "Módulo B09 • Movimento Republicano",
+          modUrl: "../historia/brasil/b09/index.html"
+        }
+      ],
+      [
+        {
+          quote: '"O período de 1914 a 1945 constituiu uma verdadeira Era da Catástrofe, marcada pela continuidade entre as rivalidades da Primeira Guerra, o Tratado de Versalhes, a Crise de 1929 e os totalitarismos."',
+          question: "Qual historiador consagrou o conceito de 'Era da Catástrofe' para o período 1914–1945?",
+          answer: "Eric Hobsbawm",
+          options: ["Eric Hobsbawm", "Auguste Comte", "Victor Nunes Leal", "Nicolau Maquiavel"],
+          explain: "Em 'Era dos Extremos', Eric Hobsbawm analisa a Segunda Guerra Mundial como desfecho das tensões não resolvidas desde 1914.",
+          modName: "Módulo G17 • Segunda Guerra Mundial",
+          modUrl: "../historia/geral/m17/index.html"
+        },
+        {
+          quote: '"Art. 1º: Os homens nascem e permanecem livres e iguais em direitos. As distinções sociais só podem fundamentar-se na utilidade comum."',
+          question: "Esse artigo inaugurou qual documento fundamental da Revolução Francesa?",
+          answer: "Declaração dos Direitos do Homem e do Cidadão (1789)",
+          options: [
+            "Tratado de Versalhes (1919)",
+            "Declaração dos Direitos do Homem e do Cidadão (1789)",
+            "Carta das Nações Unidas (1945)",
+            "Constituição Brasileira de 1891"
+          ],
+          explain: "Aprovada pela Assembleia Nacional Constituinte em agosto de 1789, a Declaração sintetizou os ideais iluministas contra o Antigo Regime.",
+          modName: "Módulo G11 • Revolução Francesa",
+          modUrl: "../historia/geral/m11/index.html"
+        },
+        {
+          quote: '"Não podem alistar-se eleitores para as eleições federais ou para as dos Estados: 1º os mendigos; 2º os analfabetos; 3º as praças de pré; 4º os religiosos de ordens monásticas."',
+          question: "Esse trecho constitucional — embora abolindo o voto censitário — restringiu o eleitorado a menos de 5% da população em qual carta?",
+          answer: "Constituição Brasileira de 1891 (Art. 70)",
+          options: [
+            "Constituição Imperial de 1824",
+            "Constituição Brasileira de 1891 (Art. 70)",
+            "Constituição Francesa de 1791",
+            "Constituição dos EUA de 1787"
+          ],
+          explain: "O Art. 70 da Constituição de 1891 excluiu analfabetos (maioria absoluta do país) e mulheres, consolidando uma cidadania restrita.",
+          modName: "Módulo B10 • Constituição de 1891",
+          modUrl: "../historia/brasil/b10/index.html"
+        }
+      ],
+      [
+        {
+          quote: '"Art. 1º: É declarada extinta desde a data desta lei a escravidão no Brasil. Art. 2º: Revogam-se as disposições em contrário."',
+          question: "Qual foi a principal crítica histórica feita ao texto enxuto dessa lei de 13 de maio de 1888?",
+          answer: "Não previu reforma agrária, educação ou políticas de reparação para os ~700 mil libertos.",
+          options: [
+            "Pagou indenizações milionárias aos fazendeiros do Vale do Paraíba.",
+            "Não previu reforma agrária, educação ou políticas de reparação para os ~700 mil libertos.",
+            "Manteve os filhos de escravizadas trabalhando gratuitamente até os 21 anos.",
+            "Exigiu mais três anos de trabalho gratuito dos escravizados maiores de 60 anos."
+          ],
+          explain: "A Lei Áurea ignorou propostas como a 'democracia rural' de André Rebouças, perpetuando a exclusão socioeconômica da população negra.",
+          modName: "Módulo B09 • Lei Áurea e Pós-Abolição",
+          modUrl: "../historia/brasil/b09/index.html"
+        },
+        {
+          quote: '"A Política dos Estados, isto é, a política que fortifica os vínculos de harmonia entre os Estados e a União, é, pois, na sua essência, a política nacional."',
+          question: "Esse argumento foi escrito por qual presidente brasileiro para defender a Política dos Governadores?",
+          answer: "Campos Sales",
+          options: ["Deodoro da Fonseca", "Floriano Peixoto", "Campos Sales", "Washington Luís"],
+          explain: "Em 'Da Propaganda à Presidência' (1908), Campos Sales defendeu o pacto entre presidente e governadores que garantiu a hegemonia oligárquica.",
+          modName: "Módulo B10 • Política dos Governadores",
+          modUrl: "../historia/brasil/b10/index.html"
+        },
+        {
+          quote: '"No porto do Ceará não se embarca mais escravos!"',
+          question: "Esse lema marcou qual mobilização popular que antecipou a abolição no Ceará em quatro anos (1884)?",
+          answer: "Greve dos Jangadeiros liderada por Dragão do Mar (1881)",
+          options: [
+            "Revolta dos Parceiros na Fazenda Ibicaba (1856)",
+            "Greve dos Jangadeiros liderada por Dragão do Mar (1881)",
+            "Revolta da Armada na Baía de Guanabara (1893)",
+            "Marcha dos Caifazes rumo ao Quilombo do Jabaquara (1887)"
+          ],
+          explain: "Francisco José do Nascimento (Dragão do Mar) bloqueou o tráfico interprovincial em Fortaleza, acelerando a abolição cearense em 25 de março de 1884.",
+          modName: "Módulo B09 • Protagonismo Abolicionista",
+          modUrl: "../historia/brasil/b09/index.html"
+        }
+      ]
+    ];
+
+    let tLevel = 0, tIndex = 0, tScore = 0, tAnswered = false;
+
+    function setTribLevel(lvl, btn) {
+      document.querySelectorAll('#trib-levels .level-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      initTrib(lvl);
+    }
+    function initTrib(lvl) { tLevel = lvl; tIndex = 0; tScore = 0; loadTribCard(); }
+    function loadTribCard() {
+      const deck = tribData[tLevel];
+      const item = deck[tIndex];
+      tAnswered = false;
+      document.getElementById('trib-progress').textContent = `Processo ${tIndex + 1} de ${deck.length}`;
+      document.getElementById('trib-score').textContent = `Acertos: ${tScore}`;
+      document.getElementById('trib-quote').textContent = item.quote;
+      document.getElementById('trib-question').textContent = item.question;
+      document.getElementById('trib-next').style.display = 'none';
+      const fb = document.getElementById('trib-feedback');
+      fb.className = 'feedback-box'; fb.innerHTML = '';
+      const optBox = document.getElementById('trib-options');
+      optBox.innerHTML = '';
+      item.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = opt;
+        b.onclick = () => answerTrib(opt, b);
+        optBox.appendChild(b);
+      });
+    }
+    function answerTrib(opt, btn) {
+      if (tAnswered) return;
+      tAnswered = true;
+      const item = tribData[tLevel][tIndex];
+      document.querySelectorAll('#trib-options .choice-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === item.answer) b.classList.add('correct');
+      });
+      const fb = document.getElementById('trib-feedback');
+      if (opt === item.answer) {
+        tScore++;
+        document.getElementById('trib-score').textContent = `Acertos: ${tScore}`;
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `<strong>Veredito correto!</strong> ${item.explain}<br><a class="mod-rev-link" href="${item.modUrl}">Revisar no ${item.modName} →</a>`;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = `<strong>Veredito esperado: ${item.answer}.</strong> ${item.explain}<br><a class="mod-rev-link" href="${item.modUrl}">Revisar no ${item.modName} →</a>`;
+      }
+      const nextBtn = document.getElementById('trib-next');
+      nextBtn.textContent = (tIndex + 1 < tribData[tLevel].length) ? 'Próximo processo →' : 'Reiniciar este nível ↻';
+      nextBtn.style.display = 'inline-block';
+    }
+    function nextTribCard() {
+      tIndex++;
+      if (tIndex >= tribData[tLevel].length) initTrib(tLevel);
+      else loadTribCard();
+    }
+  </script>
+</body>
+</html>
