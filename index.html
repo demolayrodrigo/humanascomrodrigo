@@ -33,19 +33,24 @@
       </a>
     </section>
 
-    <section class="orbit-section animate-in" aria-label="Menu Circular das Disciplinas e Arena de Jogos">
-      <div class="orbit-stage" id="orbitStage">
-        <div class="orbit-ring-outer" aria-hidden="true"></div>
-        <div class="orbit-ring" aria-hidden="true"></div>
+    <section class="arc-menu-section animate-in" aria-label="Menu em Anel Contínuo das Disciplinas e Arena de Jogos">
+      <div class="arc-stage" id="arcStage">
+        <svg class="arc-svg" id="arcSvg" viewBox="0 0 560 560" role="img" aria-label="Circunferência contínua com 8 áreas: História Geral, História do Brasil, Geografia, História da Arte, Filosofia, Sociologia, Redação e Arena de Jogos">
+          <defs id="arcDefs"></defs>
+          <g id="arcWedges"></g>
+          <g id="arcArenaAccent" aria-hidden="true"></g>
+          <g id="arcLabels" aria-hidden="true"></g>
+        </svg>
 
-        <div class="orbit-center" id="orbitCenter" style="background-image: url('./assets/img/geografia.jpg');">
-          <span class="orbit-center-meta" id="orbitCenterMeta">16 Módulos</span>
-          <h2 class="orbit-center-title" id="orbitCenterTitle">Geografia</h2>
-          <a class="orbit-center-btn" id="orbitCenterBtn" href="#sec-geografia" onclick="return orbitExplore(event)">Explorar &rarr;</a>
+        <div class="arc-center" id="arcCenter" style="background-image: url('./assets/img/historia-geral.jpg'); --center-overlay: linear-gradient(180deg, rgba(27,54,93,0.46) 0%, rgba(15,23,42,0.90) 100%); --center-ring: #1B365D;">
+          <span class="arc-center-meta" id="arcCenterMeta">19 Módulos</span>
+          <h2 class="arc-center-title" id="arcCenterTitle">História Geral</h2>
+          <a class="arc-center-btn" id="arcCenterBtn" href="#sec-hist-geral" onclick="return arcExplore(event)">Explorar &rarr;</a>
         </div>
-
-        <div class="orbit-nodes-wrap" id="orbitNodes"></div>
       </div>
+
+      <!-- Grade compacta apenas em telas pequenas (mobile) -->
+      <div class="arc-mobile-grid" id="arcMobileGrid" aria-label="Acesso rápido às áreas"></div>
     </section>
 
     <div class="filter-bar">
@@ -274,9 +279,9 @@
     <section id="sec-arena" class="arena-home-section animate-in" aria-label="Arena de Jogos e Desafio Mensal">
       <div class="arena-home-head">
         <div>
-          <div class="kicker" style="color: var(--arte); margin-bottom: 4px;">Gamificação &amp; Revisão Ativa • 12 Jogos + Desafio Mensal</div>
+          <div class="kicker" style="color: var(--arte); margin-bottom: 4px;">Gamificação &amp; Revisão Ativa • 16 Jogos + Desafio Mensal</div>
           <h2>Arena de Jogos &amp; Desafio Mensal</h2>
-          <p>Passe o cursor sobre cada faixa para explorar os 12 jogos cronometrados (incluindo Termo, Cruzadas, Anacronismo, Duelo, Dominó, Fato ou Mito e Mapa) e o ranking dos Melhores do Mês.</p>
+          <p>Passe o cursor sobre cada faixa para explorar os 16 jogos interativos (incluindo Contexto, Repertório, Detetive, Memória, Termo, Cruzadas, Anacronismo, Duelo, Dominó, Fato ou Mito e Mapa) e o ranking dos Melhores do Mês.</p>
         </div>
         <a class="btn outline" href="./jogos/index.html" style="white-space:nowrap;">Abrir Arena Completa &rarr;</a>
       </div>
@@ -450,6 +455,59 @@
             <p class="arena-vpanel-desc">Clique diretamente no mapa-múndi interativo para localizar o palco de impérios, revoluções, filosofias e patrimônios artísticos.</p>
           </div>
         </a>
+
+        <a class="arena-vpanel vp-contexto" href="./jogos/index.html#contexto">
+          <div class="arena-vpanel-inner">
+            <div class="arena-vpanel-top">
+              <div class="arena-vpanel-title-wrap">
+                <span class="acc-badge" style="margin-bottom:0; background:rgba(209,250,229,0.28); color:#ECFDF5;">Novo • Palavra do Dia • Proximidade</span>
+                <h3 class="arena-vpanel-title">Contexto das Humanas</h3>
+              </div>
+              <span class="arena-vpanel-cta">Diário + Aleatório &rarr;</span>
+            </div>
+            <p class="arena-vpanel-desc">Descubra o conceito secreto do dia (#1) digitando termos das Humanas com ranking de proximidade semântica e barras de calor.</p>
+          </div>
+        </a>
+
+        <a class="arena-vpanel vp-repertorio" href="./jogos/index.html#repertorio">
+          <div class="arena-vpanel-inner">
+            <div class="arena-vpanel-top">
+              <div class="arena-vpanel-title-wrap">
+                <span class="acc-badge" style="margin-bottom:0; background:rgba(243,232,255,0.28); color:#FAF5FF;">Novo • Redação ENEM/UFU • 10 Eixos</span>
+                <h3 class="arena-vpanel-title">Repertório na Mira</h3>
+              </div>
+              <span class="arena-vpanel-cta">Combo 3 cartas &rarr;</span>
+            </div>
+            <p class="arena-vpanel-desc">Combine 1 pensador + 1 fato histórico + 1 conceito para cada tema de redação e receba feedback imediato.</p>
+          </div>
+        </a>
+
+        <a class="arena-vpanel vp-detetive" href="./jogos/index.html#detetive">
+          <div class="arena-vpanel-inner">
+            <div class="arena-vpanel-top">
+              <div class="arena-vpanel-title-wrap">
+                <span class="acc-badge" style="margin-bottom:0; background:rgba(252,231,243,0.28); color:#FDF2F8;">Novo • Obras Reais • Zoom 3x</span>
+                <h3 class="arena-vpanel-title">Detetive da Imagem</h3>
+              </div>
+              <span class="arena-vpanel-cta">8 rodadas visuais &rarr;</span>
+            </div>
+            <p class="arena-vpanel-desc">Identifique movimentos e períodos a partir de recortes ampliados de obras e patrimônios reais da História da Arte.</p>
+          </div>
+        </a>
+
+        <a class="arena-vpanel vp-memoria" href="./jogos/index.html#memoria">
+          <div class="arena-vpanel-inner">
+            <div class="arena-vpanel-top">
+              <div class="arena-vpanel-title-wrap">
+                <span class="acc-badge" style="margin-bottom:0; background:rgba(219,234,254,0.28); color:#EFF6FF;">Novo • 4 Trilhas • Recorde Local</span>
+                <h3 class="arena-vpanel-title">Memória das Humanas</h3>
+              </div>
+              <span class="arena-vpanel-cta">Pares 4×4 &rarr;</span>
+            </div>
+            <p class="arena-vpanel-desc">Encontre os 8 pares corretos em Filosofia, História Geral, Brasil e Arte com cronômetro e recorde salvo no navegador.</p>
+          </div>
+        </a>
+
       </div>
     </section>
 
@@ -511,73 +569,195 @@
   </script>
 
   <script>
-    (function initOrbitMenu() {
+    (function initArcWheel() {
+      // Ordem horária iniciando no topo-esquerda; História Geral nasce ativa no centro
       const AREAS = [
-        { id: 'geografia', title: 'Geografia', meta: '16 Módulos', img: './assets/img/geografia.jpg', color: '#15803D', overlay: 'linear-gradient(180deg, rgba(20,83,45,0.44) 0%, rgba(21,128,61,0.88) 100%)', href: '#sec-geografia', type: 'disc' },
-        { id: 'hist-brasil', title: 'História do Brasil', meta: '18 Módulos', img: './assets/img/historia-brasil.jpg', color: '#0369A1', overlay: 'linear-gradient(180deg, rgba(3,105,161,0.42) 0%, rgba(12,74,110,0.88) 100%)', href: '#sec-hist-brasil', type: 'disc' },
-        { id: 'arte', title: 'História da Arte', meta: '16 Módulos', img: './assets/img/historia-arte.jpg', color: '#B45309', overlay: 'linear-gradient(180deg, rgba(180,83,9,0.42) 0%, rgba(120,53,15,0.88) 100%)', href: '#sec-arte', type: 'disc' },
-        { id: 'filosofia', title: 'Filosofia', meta: '32 Módulos', img: './assets/img/filosofia.jpg', color: '#6D28D9', overlay: 'linear-gradient(180deg, rgba(109,40,217,0.44) 0%, rgba(76,29,149,0.88) 100%)', href: '#sec-filosofia', type: 'disc' },
-        { id: 'sociologia', title: 'Sociologia', meta: '32 Módulos', img: './assets/img/sociologia.jpg', color: '#0F766E', overlay: 'linear-gradient(180deg, rgba(15,118,110,0.44) 0%, rgba(17,94,89,0.88) 100%)', href: '#sec-sociologia', type: 'disc' },
-        { id: 'redacao', title: 'Redação', meta: '12 Módulos', img: './assets/img/redacao.jpg', color: '#B91C1C', overlay: 'linear-gradient(180deg, rgba(127,29,29,0.44) 0%, rgba(185,28,28,0.88) 100%)', href: '#sec-redacao', type: 'disc' },
-        { id: 'arena', title: 'Arena de Jogos', meta: '12 Jogos + Desafio', img: './assets/img/arena-jogos.jpg', color: '#B45309', overlay: 'linear-gradient(180deg, rgba(15,23,42,0.50) 0%, rgba(30,41,59,0.92) 100%)', href: './jogos/index.html', type: 'link' },
-        { id: 'hist-geral', title: 'História Geral', meta: '19 Módulos', img: './assets/img/historia-geral.jpg', color: '#1B365D', overlay: 'linear-gradient(180deg, rgba(27,54,93,0.44) 0%, rgba(15,23,42,0.88) 100%)', href: '#sec-hist-geral', type: 'disc' }
+        { id: 'hist-geral',  label: ['HISTÓRIA', 'GERAL'],      title: 'História Geral',     meta: '19 Módulos',    img: './assets/img/historia-geral.jpg',  color: '#1B365D', tint: 'rgba(27,54,93,0.58)',  overlay: 'linear-gradient(180deg, rgba(27,54,93,0.46) 0%, rgba(15,23,42,0.90) 100%)',  href: '#sec-hist-geral',  type: 'disc' },
+        { id: 'hist-brasil', label: ['HISTÓRIA', 'DO BRASIL'],  title: 'História do Brasil', meta: '18 Módulos',    img: './assets/img/historia-brasil.jpg', color: '#0369A1', tint: 'rgba(3,105,161,0.54)', overlay: 'linear-gradient(180deg, rgba(3,105,161,0.44) 0%, rgba(12,74,110,0.90) 100%)', href: '#sec-hist-brasil', type: 'disc' },
+        { id: 'geografia',   label: ['GEOGRAFIA'],              title: 'Geografia',          meta: '16 Módulos',    img: './assets/img/geografia.jpg',       color: '#15803D', tint: 'rgba(21,128,61,0.54)', overlay: 'linear-gradient(180deg, rgba(20,83,45,0.44) 0%, rgba(21,128,61,0.90) 100%)',  href: '#sec-geografia',   type: 'disc' },
+        { id: 'arte',        label: ['HISTÓRIA', 'DA ARTE'],    title: 'História da Arte',   meta: '16 Módulos',    img: './assets/img/historia-arte.jpg',   color: '#B45309', tint: 'rgba(180,83,9,0.52)',  overlay: 'linear-gradient(180deg, rgba(180,83,9,0.44) 0%, rgba(120,53,15,0.90) 100%)',  href: '#sec-arte',        type: 'disc' },
+        { id: 'filosofia',   label: ['FILOSOFIA'],              title: 'Filosofia',          meta: '32 Módulos',    img: './assets/img/filosofia.jpg',       color: '#6D28D9', tint: 'rgba(109,40,217,0.56)',overlay: 'linear-gradient(180deg, rgba(109,40,217,0.46) 0%, rgba(76,29,149,0.90) 100%)',href: '#sec-filosofia',   type: 'disc' },
+        { id: 'sociologia',  label: ['SOCIOLOGIA'],             title: 'Sociologia',         meta: '32 Módulos',    img: './assets/img/sociologia.jpg',      color: '#0F766E', tint: 'rgba(15,118,110,0.56)',overlay: 'linear-gradient(180deg, rgba(15,118,110,0.46) 0%, rgba(17,94,89,0.90) 100%)', href: '#sec-sociologia',  type: 'disc' },
+        { id: 'redacao',     label: ['REDAÇÃO'],                title: 'Redação',            meta: '12 Módulos',    img: './assets/img/redacao.jpg',         color: '#B91C1C', tint: 'rgba(153,27,27,0.58)', overlay: 'linear-gradient(180deg, rgba(127,29,29,0.46) 0%, rgba(185,28,28,0.90) 100%)', href: '#sec-redacao',     type: 'disc' },
+        { id: 'arena',       label: ['ARENA DE', 'JOGOS'],      title: 'Arena de Jogos',     meta: '17 Atividades', img: './assets/img/arena-jogos.jpg',     color: '#B45309', tint: 'rgba(15,23,42,0.68)',  overlay: 'linear-gradient(180deg, rgba(15,23,42,0.54) 0%, rgba(30,41,59,0.94) 100%)',   href: './jogos/index.html', type: 'link' }
       ];
 
-      let activeIdx = 0; // Geografia starts in center
-      const centerEl = document.getElementById('orbitCenter');
-      const metaEl = document.getElementById('orbitCenterMeta');
-      const titleEl = document.getElementById('orbitCenterTitle');
-      const btnEl = document.getElementById('orbitCenterBtn');
-      const nodesWrap = document.getElementById('orbitNodes');
-      if (!centerEl || !nodesWrap) return;
+      // Pré-carrega todas as 8 imagens para troca instantânea e sincronizada
+      AREAS.forEach(a => { const im = new Image(); im.src = a.img; });
 
-      const RADIUS = 198;
-      function renderOrbit() {
-        const cur = AREAS[activeIdx];
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const defs = document.getElementById('arcDefs');
+      const wedgesG = document.getElementById('arcWedges');
+      const accentG = document.getElementById('arcArenaAccent');
+      const labelsG = document.getElementById('arcLabels');
+      const centerEl = document.getElementById('arcCenter');
+      const metaEl = document.getElementById('arcCenterMeta');
+      const titleEl = document.getElementById('arcCenterTitle');
+      const btnEl = document.getElementById('arcCenterBtn');
+      const mobileGrid = document.getElementById('arcMobileGrid');
+      if (!defs || !wedgesG || !centerEl) return;
+
+      const CX = 280, CY = 280, R_IN = 128, R_OUT = 252, R_MID = (R_IN + R_OUT) / 2;
+      const STEP = 360 / AREAS.length; // 45 deg
+      const START_OFFSET = -135; // -135..-90 = topo-esquerda (História Geral)
+      let activeIdx = 0; // História Geral nativa no centro
+
+      function polar(r, deg) {
+        const rad = (deg * Math.PI) / 180;
+        return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)];
+      }
+
+      function wedgePath(r1, r2, a1, a2) {
+        const [x1o, y1o] = polar(r2, a1);
+        const [x2o, y2o] = polar(r2, a2);
+        const [x2i, y2i] = polar(r1, a2);
+        const [x1i, y1i] = polar(r1, a1);
+        return `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${r2} ${r2} 0 0 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x2i.toFixed(2)} ${y2i.toFixed(2)} A ${r1} ${r1} 0 0 0 ${x1i.toFixed(2)} ${y1i.toFixed(2)} Z`;
+      }
+
+      function outerArcPath(r, a1, a2) {
+        const [x1, y1] = polar(r, a1);
+        const [x2, y2] = polar(r, a2);
+        return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      }
+
+      function el(tag, attrs) {
+        const node = document.createElementNS(svgNS, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+        return node;
+      }
+
+      function setActive(i) {
+        activeIdx = i;
+        const cur = AREAS[i];
         centerEl.style.backgroundImage = `url('${cur.img}')`;
         centerEl.style.setProperty('--center-overlay', cur.overlay);
+        centerEl.style.setProperty('--center-ring', cur.id === 'arena' ? '#F59E0B' : cur.color);
         metaEl.textContent = cur.meta;
         titleEl.textContent = cur.title;
         btnEl.href = cur.href;
         btnEl.textContent = cur.type === 'link' ? 'Jogar agora →' : 'Explorar →';
 
-        const outer = AREAS.map((a, i) => ({ a, i })).filter(x => x.i !== activeIdx);
-        const startAngle = -Math.PI / 2; // top
-        nodesWrap.innerHTML = '';
-        outer.forEach((item, pos) => {
-          const angle = startAngle + (pos * 2 * Math.PI) / outer.length;
-          const ox = Math.round(RADIUS * Math.cos(angle));
-          const oy = Math.round(RADIUS * Math.sin(angle));
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'orbit-node' + (item.a.id === 'arena' ? ' is-arena' : '');
-          btn.style.setProperty('--ox', ox + 'px');
-          btn.style.setProperty('--oy', oy + 'px');
-          btn.style.setProperty('--node-color', item.a.color);
-          btn.setAttribute('aria-label', item.a.title);
-          btn.innerHTML = `<span class="orbit-thumb" style="background-image:url('${item.a.img}')"></span><span class="orbit-label">${item.a.title}</span>`;
-          btn.addEventListener('click', () => { activeIdx = item.i; renderOrbit(); });
-          btn.addEventListener('mouseenter', () => {
-            if (window.innerWidth > 680) { activeIdx = item.i; renderOrbit(); }
-          });
-          nodesWrap.appendChild(btn);
+        document.querySelectorAll('.arc-wedge-group').forEach((g, idx) => {
+          g.classList.toggle('is-active', idx === i);
+        });
+        document.querySelectorAll('.arc-mobile-btn').forEach((b, idx) => {
+          b.classList.toggle('is-active', idx === i);
         });
       }
 
-      window.orbitExplore = function(e) {
+      function navigateTo(a) {
+        if (a.type === 'link') {
+          window.location.href = a.href;
+          return;
+        }
+        const sec = document.querySelector(a.href);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const fbtn = document.querySelector(`.filter-btn[data-disc="${a.id}"]`);
+        if (fbtn && typeof filterDisc === 'function') filterDisc(a.id, fbtn);
+      }
+
+      AREAS.forEach((a, i) => {
+        const a1 = START_OFFSET + i * STEP;
+        const a2 = a1 + STEP;
+        const mid = (a1 + a2) / 2;
+        const d = wedgePath(R_IN, R_OUT, a1, a2);
+
+        // Clip path
+        const cp = el('clipPath', { id: `clip-${a.id}` });
+        cp.appendChild(el('path', { d }));
+        defs.appendChild(cp);
+
+        // Bounding box para a imagem cobrir o arco de forma proporcional
+        const pts = [polar(R_IN, a1), polar(R_IN, a2), polar(R_OUT, a1), polar(R_OUT, a2), polar(R_OUT, mid)];
+        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        const minX = Math.min(...xs) - 10, minY = Math.min(...ys) - 10;
+        const bw = Math.max(...xs) - minX + 10, bh = Math.max(...ys) - minY + 10;
+
+        // Interactive wedge group (FIXO — nunca muda de lugar no hover!)
+        const wg = el('g', {
+          class: `arc-wedge-group${a.id === 'arena' ? ' is-arena' : ''}${i === activeIdx ? ' is-active' : ''}`,
+          role: 'button',
+          tabindex: '0',
+          'aria-label': `${a.title} — ${a.meta}`
+        });
+
+        const clipped = el('g', { 'clip-path': `url(#clip-${a.id})` });
+        const img = el('image', {
+          href: a.img,
+          x: minX.toFixed(1),
+          y: minY.toFixed(1),
+          width: bw.toFixed(1),
+          height: bh.toFixed(1),
+          preserveAspectRatio: 'xMidYMid slice',
+          class: 'arc-wedge-img'
+        });
+        clipped.appendChild(img);
+        clipped.appendChild(el('path', { d, fill: a.tint, class: 'arc-wedge-tint' }));
+        wg.appendChild(clipped);
+
+        // Crisp white separator stroke
+        wg.appendChild(el('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': '4.5', class: 'arc-wedge-stroke' }));
+
+        wg.addEventListener('mouseenter', () => setActive(i));
+        wg.addEventListener('focus', () => setActive(i));
+        wg.addEventListener('click', () => navigateTo(a));
+        wg.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            navigateTo(a);
+          }
+        });
+        wedgesG.appendChild(wg);
+
+        // Gold outer accent arc specifically for Arena de Jogos
+        if (a.id === 'arena') {
+          accentG.appendChild(el('path', {
+            d: outerArcPath(R_OUT + 9, a1 + 3, a2 - 3),
+            fill: 'none',
+            stroke: '#F59E0B',
+            'stroke-width': '5.5',
+            'stroke-linecap': 'round'
+          }));
+        }
+
+        // Crisp centered label inside each wedge (always upright & legible)
+        const [lx, ly] = polar(R_MID + 2, mid);
+        const text = el('text', {
+          x: lx.toFixed(1),
+          y: (ly - (a.label.length > 1 ? 5 : 0)).toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'middle',
+          class: `arc-label${a.id === 'arena' ? ' is-arena-label' : ''}`
+        });
+        a.label.forEach((line, li) => {
+          const ts = el('tspan', { x: lx.toFixed(1), dy: li === 0 ? '0' : '14' });
+          ts.textContent = line;
+          text.appendChild(ts);
+        });
+        labelsG.appendChild(text);
+
+        // Mobile fallback button grid
+        if (mobileGrid) {
+          const mb = document.createElement('button');
+          mb.type = 'button';
+          mb.className = `arc-mobile-btn${a.id === 'arena' ? ' is-arena' : ''}${i === activeIdx ? ' is-active' : ''}`;
+          mb.style.setProperty('--m-color', a.color);
+          mb.textContent = a.title;
+          mb.addEventListener('click', () => { setActive(i); navigateTo(a); });
+          mobileGrid.appendChild(mb);
+        }
+      });
+
+      window.arcExplore = function(ev) {
         const cur = AREAS[activeIdx];
         if (cur.type === 'link') return true;
-        e.preventDefault();
-        if (typeof selectDisc === 'function') {
-          selectDisc(cur.id, null);
-        } else {
-          const target = document.querySelector(cur.href);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        ev.preventDefault();
+        navigateTo(cur);
         return false;
       };
 
-      renderOrbit();
+      setActive(0); // Inicia com História Geral no centro
     })();
   </script>
 </body>
