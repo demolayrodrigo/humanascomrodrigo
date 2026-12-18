@@ -25,72 +25,26 @@
   </nav>
 
   <main class="container">
-    <section class="title-band animate-in">
-      <div>
-        <div class="kicker" style="color: var(--accent); margin-bottom: 4px;">Extensivo Pré-Vestibular • BNCC + ENEM, UFG, FUVEST, UNICAMP e UFU</div>
-        <h1>HUMANAS COM RODRIGO</h1>
-        <p>Passe o cursor sobre cada disciplina para explorar os módulos, fontes ampliadas e glossários, linhas do tempo e trilhas de 70 questões comentadas (Base, ENEM, UFG/UFU, FUVEST, UNICAMP e Discursivas).</p>
-      </div>
-      <div>
-        <a class="social-btn" style="margin-top: 0;" href="https://www.instagram.com/professorrodrigo_cn/" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span>@professorrodrigo_cn</span></a>
-      </div>
+    <section class="clean-hero-head animate-in">
+      <h1 class="clean-hero-title">Explore sua trilha pelas Ciências Humanas</h1>
+      <a class="clean-hero-ig" href="https://www.instagram.com/professorrodrigo_cn/" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <span>@professorrodrigo_cn</span>
+      </a>
     </section>
 
-    <section class="accordion-gallery animate-in" aria-label="Disciplinas do Portal">
-      <div class="acc-panel hist-g" style="background-image: url('./assets/img/historia-geral.jpg');" onclick="selectDisc('hist-geral', this)">
-        <div class="acc-content">
-          <span class="acc-badge">19 Módulos</span>
-          <h2 class="acc-title">História Geral</h2>
-          <p class="acc-desc">Da Antiguidade Oriental ao Tempo Presente em ordem cronológica. Clique para abrir os módulos (100% completa! Todos os 19 módulos (incluindo G19 América Latina séc. XX) com glossário e 70 questões cada).</p>
-        </div>
-      </div>
+    <section class="orbit-section animate-in" aria-label="Menu Circular das Disciplinas e Arena de Jogos">
+      <div class="orbit-stage" id="orbitStage">
+        <div class="orbit-ring-outer" aria-hidden="true"></div>
+        <div class="orbit-ring" aria-hidden="true"></div>
 
-      <div class="acc-panel hist-b" style="background-image: url('./assets/img/historia-brasil.jpg');" onclick="selectDisc('hist-brasil', this)">
-        <div class="acc-content">
-          <span class="acc-badge">18 Módulos</span>
-          <h2 class="acc-title">História do Brasil</h2>
-          <p class="acc-desc">100% completa! Todos os 18 módulos (B01 a B18 — dos povos originários ao Brasil contemporâneo) com glossário e 70 questões comentadas cada.</p>
+        <div class="orbit-center" id="orbitCenter" style="background-image: url('./assets/img/geografia.jpg');">
+          <span class="orbit-center-meta" id="orbitCenterMeta">16 Módulos</span>
+          <h2 class="orbit-center-title" id="orbitCenterTitle">Geografia</h2>
+          <a class="orbit-center-btn" id="orbitCenterBtn" href="#sec-geografia" onclick="return orbitExplore(event)">Explorar &rarr;</a>
         </div>
-      </div>
 
-      <div class="acc-panel fil" style="background-image: url('./assets/img/filosofia.jpg');" onclick="selectDisc('filosofia', this)">
-        <div class="acc-content">
-          <span class="acc-badge">32 Módulos</span>
-          <h2 class="acc-title">Filosofia</h2>
-          <p class="acc-desc">100% completa! Todos os 32 módulos (F01 a F32 — dos pré-socráticos ao pensamento contemporâneo e decolonial) com glossário etimológico e 70 questões comentadas cada.</p>
-        </div>
-      </div>
-
-      <div class="acc-panel soc" style="background-image: url('./assets/img/sociologia.jpg');" onclick="selectDisc('sociologia', this)">
-        <div class="acc-content">
-          <span class="acc-badge">32 Módulos</span>
-          <h2 class="acc-title">Sociologia</h2>
-          <p class="acc-desc">Disciplina 100% completa! Todos os 32 módulos (S01 a S32 — Clássicos, Cultura, Trabalho, Desigualdades, Política, Cidadania, Relações Étnico-Raciais, Gênero e Pensamento Social Brasileiro) disponíveis com glossário etimológico e 70 questões cada!</p>
-        </div>
-      </div>
-
-      <div class="acc-panel arte" style="background-image: url('./assets/img/historia-arte.jpg');" onclick="selectDisc('arte', this)">
-        <div class="acc-content">
-          <span class="acc-badge">16 Módulos</span>
-          <h2 class="acc-title">História da Arte</h2>
-          <p class="acc-desc">Disciplina 100% completa! Todos os 16 módulos (A01 a A16 — da Arte Pré-Histórica às Vanguardas, Modernismo Brasileiro, Arte Indígena, Afro-Brasileira e Contemporânea) disponíveis com glossário etimológico e 70 questões cada!</p>
-        </div>
-      </div>
-    
-      <div class="acc-panel geo" style="background-image: url('./assets/img/historia-geral.jpg');" onclick="selectDisc('geografia', this)">
-        <div class="acc-content">
-          <span class="acc-badge">Completa • 16 Módulos</span>
-          <h2 class="acc-title">Geografia</h2>
-          <p class="acc-desc">100% completa! Todos os 16 módulos (GE01 a GE16 — Física, Humana, Econômica, Geopolítica, Brasil e Meio Ambiente) com glossário conceitual e 70 questões comentadas cada (1.120 questões).</p>
-        </div>
-      </div>
-    
-      <div class="acc-panel red" style="background-image: url('./assets/img/filosofia.jpg');" onclick="selectDisc('redacao', this)">
-        <div class="acc-content">
-          <span class="acc-badge">Completa • 12 Módulos</span>
-          <h2 class="acc-title">Redação</h2>
-          <p class="acc-desc">100% completa! Todos os 12 módulos (R01 a R12 — Arquitetura, 5 Competências ENEM, 5 Eixos Temáticos com Repertório de Humanas e Oficina Nota 1000) com 70 questões cada (840 questões).</p>
-        </div>
+        <div class="orbit-nodes-wrap" id="orbitNodes"></div>
       </div>
     </section>
 
@@ -156,6 +110,34 @@
         <a class="mod-link mod-item" data-title="b16 resistência cultural e política à ditadura militar luta armada, aln, marighella, guerrilha do araguaia, igreja progressista, d. paulo evaristo arns, oab, abi, cpc da une, teatro de arena, cinema novo, festivais da canção, tropicalismo, chico buarque e o pasquim." href="./historia/brasil/b16/index.html"><span><span class="mod-code">B16</span>Resistência Cultural e Política à Ditadura Militar</span><span class="status-tag">Disponível</span></a>
         <a class="mod-link mod-item" data-title="b17 redemocratização e constituição de 1988 distensão de geisel, pacote de abril, fim do ai-5, figueiredo, lei da anistia, novo sindicalismo do abc, pt, cut, riocentro, diretas já, tancredo neves, sarney, plano cruzado e constituição cidadã de 1988." href="./historia/brasil/b17/index.html"><span><span class="mod-code">B17</span>Redemocratização e Constituição de 1988</span><span class="status-tag">Disponível</span></a>
         <a class="mod-link mod-item" data-title="b18 brasil contemporâneo (1990–século xxi) collor, confisco da poupança, impeachment de 1992, itamar franco, plano real, fhc, privatizações, lula, bolsa família, dilma, jornadas de junho de 2013, lava jato, temer, bolsonaro, lula iii e desafios do século xxi." href="./historia/brasil/b18/index.html"><span><span class="mod-code">B18</span>Brasil Contemporâneo (1990–Século XXI)</span><span class="status-tag">Disponível</span></a>
+      </div>
+    </section>
+
+    <section id="sec-geografia" class="menu-section geo animate-in" data-disc="geografia">
+      <div class="menu-head">
+        <div>
+          <h2>Geografia (GE01 a GE16)</h2>
+          <p class="menu-sub">100% completa! Todos os 16 módulos disponíveis (GE01–GE16 • 1.120 questões comentadas em 7 níveis).</p>
+        </div>
+        <a class="btn outline" href="./geografia/index.html">Abrir página de Geografia &rarr;</a>
+      </div>
+      <div class="mod-grid">
+        <a class="mod-link mod-item" data-title="ge01 cartografia, coordenadas, projeções e geotecnologias estudo sistemático da linguagem cartográfica e da representação do espaço geográfico — fundamentos, convenções e elementos do mapa, rede de coordenadas geográficas e fusos horários (com ênfase nos quatro fusos do brasil), cálculo de escalas numéricas e gráficas, leitura de curvas de nível e perfis topográficos, projeções cartográficas e geopolítica das distorções (mercator, gall-peters, robinson, azimutal e utm), cartografia temática, anamorfoses e geotecnologias contemporâneas (sensoriamento remoto, gnss/gps e sig)." href="./geografia/ge01/index.html"><span><span class="mod-code">GE01</span>Cartografia, Coordenadas, Projeções e Geotecnologias</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge02 estrutura geológica, tectônica de placas e relevo estudo aprofundado da dinâmica interna e externa da litosfera — estrutura interna da terra, escala do tempo geológico e ciclo das rochas, deriva continental (wegener) e tectônica de placas (limites divergentes, convergentes e transformantes, orogênese, epirogênese, vulcanismo e abalos sísmicos), agentes exógenos (intemperismo físico, químico e biológico, erosão e pedogênese), províncias geológicas e recursos minerais do brasil e do mundo (escudos cristalinos, bacias sedimentares e dobramentos modernos) e evolução das classificações do relevo brasileiro (aroldo de azevedo, aziz ab&#x27;sáber e jurandyr ross)." href="./geografia/ge02/index.html"><span><span class="mod-code">GE02</span>Estrutura Geológica, Tectônica de Placas e Relevo</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge03 solos, intemperismo, erosão e recursos minerais estudo aprofundado da pedogênese, do intemperismo (físico, químico e biológico), dos horizontes do perfil do solo e da distribuição dos grandes solos brasileiros e mundiais (latossolos do cerrado, terra roxa, massapê, solos aluviais, tchernozion e loess), articulado aos processos erosivos (laminar, ravinas, voçorocas, assoreamento, deslizamentos, desertificação e arenização), às técnicas conservacionistas (calagem, curvas de nível, terraceamento e plantio direto) e à geoeconomia e socioambientalidade dos recursos minerais no brasil e no mundo (quadrilátero ferrífero, carajás, trombetas, nióbio, lítio, terras raras, mariana, brumadinho e garimpo ilegal)." href="./geografia/ge03/index.html"><span><span class="mod-code">GE03</span>Solos, Intemperismo, Erosão e Recursos Minerais</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge04 climatologia, dinâmica atmosférica e mudanças climáticas estudo aprofundado da estrutura da atmosfera, da distinção entre tempo e clima, dos elementos e fatores climáticos (latitude, altitude, maritimidade, continentalidade, correntes marítimas e relevo), da circulação geral da atmosfera (células de hadley, ventos alísios, zcit, efeito coriolis e monções), das cinco massas de ar e tipos climáticos do brasil (com destaque para os rios voadores, zcas e friagem), dos fenômenos el niño e la niña (enso), dos climas urbanos (ilhas de calor, inversão térmica e chuva ácida) e da geopolítica das mudanças climáticas globais (efeito estufa, camada de ozônio, ipcc, acordo de paris, cop30, justiça climática e eventos extremos)." href="./geografia/ge04/index.html"><span><span class="mod-code">GE04</span>Climatologia, Dinâmica Atmosférica e Mudanças Climáticas</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge05 hidrografia, bacias hidrográficas e recursos hídricos estudo aprofundado da dinâmica hidrológica e da geopolítica das águas — ciclo hidrológico, anatomia e classificações fluviais, grandes bacias hidrográficas brasileiras (amazônica, paraná, são francisco e tocantins–araguaia), sistemas aquíferos estratégicos (guarani e grande amazônia/alter do chão), fenômeno dos rios voadores, crise hídrica, pegada hídrica, água virtual, lei das águas (lei nº 9.433/1997) e hidropolítica mundial." href="./geografia/ge05/index.html"><span><span class="mod-code">GE05</span>Hidrografia, Bacias Hidrográficas e Recursos Hídricos</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge06 biomas mundiais e domínios morfoclimáticos do brasil estudo aprofundado de biogeografia e geoecologia — distribuição climática e fitogeográfica dos grandes biomas mundiais (tundra, taiga, floresta temperada, vegetação mediterrânea, pradarias/estepes, savanas, desertos e florestas tropicais), teoria dos seis domínios morfoclimáticos de aziz ab&#x27;sáber (amazônico, cerrados, mares de morros, caatingas, araucárias e pradarias), faixas de transição (mata dos cocais, pantanal, agreste e manguezais), desertificação vs. arenização, hotspots de biodiversidade, snuc e código florestal." href="./geografia/ge06/index.html"><span><span class="mod-code">GE06</span>Biomas Mundiais e Domínios Morfoclimáticos do Brasil</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge07 demografia, transição demográfica e migrações análise geográfica aprofundada dos indicadores populacionais, das teorias demográficas clássicas e contemporâneas (malthusiana, neomalthusiana, reformista e ecomalthusiana), das fases da transição demográfica, da leitura estrutural de pirâmides etárias e do bônus demográfico, articulada aos resultados do censo ibge 2022 e às dinâmicas das migrações internas, internacionais e do refúgio no século xxi." href="./geografia/ge07/index.html"><span><span class="mod-code">GE07</span>Demografia, Transição Demográfica e Migrações</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge08 urbanização, redes urbanas e problemas socioambientais urbanos estudo geográfico sistemático da urbanização mundial e brasileira (do êxodo rural aos 87,4% do censo ibge 2022), da metropolização, conurbação, megacidades, cidades globais, megalópoles e hierarquia urbana (regic/ibge), articulado aos agentes produtores do espaço urbano, segregação socioespacial, gentrificação, problemas socioambientais e racismo ambiental, bem como ao direito à cidade e aos instrumentos do estatuto da cidade." href="./geografia/ge08/index.html"><span><span class="mod-code">GE08</span>Urbanização, Redes Urbanas e Problemas Socioambientais Urbanos</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge09 espaço agrário mundial e brasileiro estudo sistemático da organização do espaço agrário global e brasileiro — sistemas agrícolas (intensivo, extensivo, plantation, jardinagem e belts), revolução verde, biotecnologia e geopolítica dos alimentos, formação histórica da estrutura fundiária brasileira (sesmarias, lei de terras de 1850 e estatuto da terra), modernização conservadora, agronegócio versus agricultura familiar, avanço da fronteira agrícola no cerrado e amazônia (matopiba e amacro), grilagem, relações de trabalho, reforma agrária e conflitos no campo." href="./geografia/ge09/index.html"><span><span class="mod-code">GE09</span>Espaço Agrário Mundial e Brasileiro</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge10 industrialização, modelos produtivos e indústria no brasil estudo sistemático dos processos de industrialização mundial e brasileira — das quatro revoluções industriais (da máquina a vapor à indústria 4.0) aos modelos produtivos (taylorismo, fordismo, toyotismo e acumulação flexível), fatores locacionais, tecnopolos, cadeias globais de valor, desconcentração industrial, industrialização tardia brasileira por substituição de importações (vargas, jk, milagre econômico e ii pnd), abertura neoliberal dos anos 1990, desindustrialização precoce e agendas de neoindustrialização verde." href="./geografia/ge10/index.html"><span><span class="mod-code">GE10</span>Industrialização, Modelos Produtivos e Indústria no Brasil</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge11 fontes de energia e matriz energética mundial e brasileira análise geográfica e geopolítica das fontes energéticas mundiais e brasileiras — distinção entre matriz energética e matriz elétrica, combustíveis fósseis (petróleo, opep, pré-sal, carvão mineral e gás natural), energia nuclear, potencial hidrelétrico e impactos socioambientais (itaipu, tucuruí e belo monte), expansão da biomassa, energia eólica e solar no nordeste, além dos dilemas contemporâneos da transição energética, hidrogênio verde e minerais críticos." href="./geografia/ge11/index.html"><span><span class="mod-code">GE11</span>Fontes de Energia e Matriz Energética Mundial e Brasileira</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge12 transportes, comércio internacional e globalização estudo integrado dos sistemas de circulação, do comércio mundial e da reestruturação espacial contemporânea — características comparativas dos cinco modais de transporte, rodoviarismo brasileiro, &#x27;custo brasil&#x27; e arco norte, regulação multilateral (gatt/omc), protecionismo vs. livre-cambismo e blocos econômicos, evolução da divisão internacional do trabalho (dit clássica e nova dit), cadeias globais de valor, redes geográficas e o meio técnico-científico-informacional na obra de milton santos." href="./geografia/ge12/index.html"><span><span class="mod-code">GE12</span>Transportes, Comércio Internacional e Globalização</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge13 ordem mundial e geopolítica contemporânea análise geográfica das reconfigurações do sistema internacional — da ordem bipolar da guerra fria ao momento unipolar e à consolidação da multipolaridade contemporânea, hegemonia militar, financeira e tecnológica dos estados unidos, ascensão geoeconômica da china e iniciativa cinturão e rota (nova rota da seda), ampliação do brics+ e articulação do sul global, papel e crise de representatividade da onu e do conselho de segurança, guerra comercial e tecnológica (semicondutores, 5g e ia) e geopolítica do ártico e dos minerais críticos e terras raras." href="./geografia/ge13/index.html"><span><span class="mod-code">GE13</span>Ordem Mundial e Geopolítica Contemporânea</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge14 blocos econômicos e conflitos regionais estudo sistemático da regionalização econômica e dos principais focos de tensão geopolítica do século xxi — estágios clássicos de integração regional (zona de livre comércio, união aduaneira, mercado comum e união econômica e monetária), estrutura, crises e desafios da união europeia (e o brexit), mercosul, usmca, apec e asean; e análise espacial, histórica e estratégica dos conflitos regionais contemporâneos no oriente médio (israel–palestina), leste europeu (rússia–ucrânia e otan), ásia-pacífico (mar da china meridional e taiwan), sul da ásia (caxemira) e áfrica subsaariana (sahel)." href="./geografia/ge14/index.html"><span><span class="mod-code">GE14</span>Blocos Econômicos e Conflitos Regionais</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge15 regionalização do brasil (ibge e complexos regionais) estudo sistemático da organização regional do território brasileiro — conceito geográfico de região e critérios de regionalização, evolução histórica e perfil das cinco macrorregiões oficiais do ibge (e as regiões geográficas imediatas e intermediárias), os três complexos regionais ou regiões geoeconômicas de pedro pinchas geiger (amazônia, nordeste e centro-sul), os &#x27;quatro brasis&#x27; de milton santos e maria laura silveira sob o prisma do meio técnico-científico-informacional (região concentrada, centro-oeste, nordeste e amazônia), desigualdades socioespaciais históricas e políticas públicas de desenvolvimento e integração regional (sudene, sudam, sudeco e zona franca de manaus)." href="./geografia/ge15/index.html"><span><span class="mod-code">GE15</span>Regionalização do Brasil (IBGE e Complexos Regionais)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="ge16 meio ambiente, sustentabilidade e conferências climáticas estudo sistemático da questão ambiental contemporânea e da governança climática global — crise socioambiental e gênese do conceito de desenvolvimento sustentável (relatório brundtland), conferências da onu sobre meio ambiente e clima (estocolmo 1972, eco-92/rio-92, protocolo de kyoto 1997, rio+20, acordo de paris 2015 e cops recentes com destaque para a cop30 em belém), legislação ambiental brasileira (snuc / unidades de conservação e código florestal — lei nº 12.651/2012), dinâmica do desmatamento na amazônia e no cerrado (arco do desmatamento, matopiba e serviços ecossistêmicos), justiça ambiental, racismo ambiental e economia circular." href="./geografia/ge16/index.html"><span><span class="mod-code">GE16</span>Meio Ambiente, Sustentabilidade e Conferências Climáticas</span><span class="status-tag">Disponível</span></a>
       </div>
     </section>
 
@@ -260,33 +242,7 @@
       </div>
     </section>
 
-    <section id="sec-geografia" class="menu-section geo animate-in" data-disc="geografia">
-      <div class="menu-head">
-        <div>
-          <h2>Geografia (GE01 a GE16)</h2>
-          <p class="menu-sub">100% completa! Todos os 16 módulos disponíveis (GE01–GE16 • 1.120 questões comentadas em 7 níveis).</p>
-        </div>
-        <a class="btn outline" href="./geografia/index.html">Abrir página de Geografia &rarr;</a>
-      </div>
-      <div class="mod-grid">
-        <a class="mod-link mod-item" data-title="ge01 cartografia, coordenadas, projeções e geotecnologias estudo sistemático da linguagem cartográfica e da representação do espaço geográfico — fundamentos, convenções e elementos do mapa, rede de coordenadas geográficas e fusos horários (com ênfase nos quatro fusos do brasil), cálculo de escalas numéricas e gráficas, leitura de curvas de nível e perfis topográficos, projeções cartográficas e geopolítica das distorções (mercator, gall-peters, robinson, azimutal e utm), cartografia temática, anamorfoses e geotecnologias contemporâneas (sensoriamento remoto, gnss/gps e sig)." href="./geografia/ge01/index.html"><span><span class="mod-code">GE01</span>Cartografia, Coordenadas, Projeções e Geotecnologias</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge02 estrutura geológica, tectônica de placas e relevo estudo aprofundado da dinâmica interna e externa da litosfera — estrutura interna da terra, escala do tempo geológico e ciclo das rochas, deriva continental (wegener) e tectônica de placas (limites divergentes, convergentes e transformantes, orogênese, epirogênese, vulcanismo e abalos sísmicos), agentes exógenos (intemperismo físico, químico e biológico, erosão e pedogênese), províncias geológicas e recursos minerais do brasil e do mundo (escudos cristalinos, bacias sedimentares e dobramentos modernos) e evolução das classificações do relevo brasileiro (aroldo de azevedo, aziz ab&#x27;sáber e jurandyr ross)." href="./geografia/ge02/index.html"><span><span class="mod-code">GE02</span>Estrutura Geológica, Tectônica de Placas e Relevo</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge03 solos, intemperismo, erosão e recursos minerais estudo aprofundado da pedogênese, do intemperismo (físico, químico e biológico), dos horizontes do perfil do solo e da distribuição dos grandes solos brasileiros e mundiais (latossolos do cerrado, terra roxa, massapê, solos aluviais, tchernozion e loess), articulado aos processos erosivos (laminar, ravinas, voçorocas, assoreamento, deslizamentos, desertificação e arenização), às técnicas conservacionistas (calagem, curvas de nível, terraceamento e plantio direto) e à geoeconomia e socioambientalidade dos recursos minerais no brasil e no mundo (quadrilátero ferrífero, carajás, trombetas, nióbio, lítio, terras raras, mariana, brumadinho e garimpo ilegal)." href="./geografia/ge03/index.html"><span><span class="mod-code">GE03</span>Solos, Intemperismo, Erosão e Recursos Minerais</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge04 climatologia, dinâmica atmosférica e mudanças climáticas estudo aprofundado da estrutura da atmosfera, da distinção entre tempo e clima, dos elementos e fatores climáticos (latitude, altitude, maritimidade, continentalidade, correntes marítimas e relevo), da circulação geral da atmosfera (células de hadley, ventos alísios, zcit, efeito coriolis e monções), das cinco massas de ar e tipos climáticos do brasil (com destaque para os rios voadores, zcas e friagem), dos fenômenos el niño e la niña (enso), dos climas urbanos (ilhas de calor, inversão térmica e chuva ácida) e da geopolítica das mudanças climáticas globais (efeito estufa, camada de ozônio, ipcc, acordo de paris, cop30, justiça climática e eventos extremos)." href="./geografia/ge04/index.html"><span><span class="mod-code">GE04</span>Climatologia, Dinâmica Atmosférica e Mudanças Climáticas</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge05 hidrografia, bacias hidrográficas e recursos hídricos estudo aprofundado da dinâmica hidrológica e da geopolítica das águas — ciclo hidrológico, anatomia e classificações fluviais, grandes bacias hidrográficas brasileiras (amazônica, paraná, são francisco e tocantins–araguaia), sistemas aquíferos estratégicos (guarani e grande amazônia/alter do chão), fenômeno dos rios voadores, crise hídrica, pegada hídrica, água virtual, lei das águas (lei nº 9.433/1997) e hidropolítica mundial." href="./geografia/ge05/index.html"><span><span class="mod-code">GE05</span>Hidrografia, Bacias Hidrográficas e Recursos Hídricos</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge06 biomas mundiais e domínios morfoclimáticos do brasil estudo aprofundado de biogeografia e geoecologia — distribuição climática e fitogeográfica dos grandes biomas mundiais (tundra, taiga, floresta temperada, vegetação mediterrânea, pradarias/estepes, savanas, desertos e florestas tropicais), teoria dos seis domínios morfoclimáticos de aziz ab&#x27;sáber (amazônico, cerrados, mares de morros, caatingas, araucárias e pradarias), faixas de transição (mata dos cocais, pantanal, agreste e manguezais), desertificação vs. arenização, hotspots de biodiversidade, snuc e código florestal." href="./geografia/ge06/index.html"><span><span class="mod-code">GE06</span>Biomas Mundiais e Domínios Morfoclimáticos do Brasil</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge07 demografia, transição demográfica e migrações análise geográfica aprofundada dos indicadores populacionais, das teorias demográficas clássicas e contemporâneas (malthusiana, neomalthusiana, reformista e ecomalthusiana), das fases da transição demográfica, da leitura estrutural de pirâmides etárias e do bônus demográfico, articulada aos resultados do censo ibge 2022 e às dinâmicas das migrações internas, internacionais e do refúgio no século xxi." href="./geografia/ge07/index.html"><span><span class="mod-code">GE07</span>Demografia, Transição Demográfica e Migrações</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge08 urbanização, redes urbanas e problemas socioambientais urbanos estudo geográfico sistemático da urbanização mundial e brasileira (do êxodo rural aos 87,4% do censo ibge 2022), da metropolização, conurbação, megacidades, cidades globais, megalópoles e hierarquia urbana (regic/ibge), articulado aos agentes produtores do espaço urbano, segregação socioespacial, gentrificação, problemas socioambientais e racismo ambiental, bem como ao direito à cidade e aos instrumentos do estatuto da cidade." href="./geografia/ge08/index.html"><span><span class="mod-code">GE08</span>Urbanização, Redes Urbanas e Problemas Socioambientais Urbanos</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge09 espaço agrário mundial e brasileiro estudo sistemático da organização do espaço agrário global e brasileiro — sistemas agrícolas (intensivo, extensivo, plantation, jardinagem e belts), revolução verde, biotecnologia e geopolítica dos alimentos, formação histórica da estrutura fundiária brasileira (sesmarias, lei de terras de 1850 e estatuto da terra), modernização conservadora, agronegócio versus agricultura familiar, avanço da fronteira agrícola no cerrado e amazônia (matopiba e amacro), grilagem, relações de trabalho, reforma agrária e conflitos no campo." href="./geografia/ge09/index.html"><span><span class="mod-code">GE09</span>Espaço Agrário Mundial e Brasileiro</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge10 industrialização, modelos produtivos e indústria no brasil estudo sistemático dos processos de industrialização mundial e brasileira — das quatro revoluções industriais (da máquina a vapor à indústria 4.0) aos modelos produtivos (taylorismo, fordismo, toyotismo e acumulação flexível), fatores locacionais, tecnopolos, cadeias globais de valor, desconcentração industrial, industrialização tardia brasileira por substituição de importações (vargas, jk, milagre econômico e ii pnd), abertura neoliberal dos anos 1990, desindustrialização precoce e agendas de neoindustrialização verde." href="./geografia/ge10/index.html"><span><span class="mod-code">GE10</span>Industrialização, Modelos Produtivos e Indústria no Brasil</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge11 fontes de energia e matriz energética mundial e brasileira análise geográfica e geopolítica das fontes energéticas mundiais e brasileiras — distinção entre matriz energética e matriz elétrica, combustíveis fósseis (petróleo, opep, pré-sal, carvão mineral e gás natural), energia nuclear, potencial hidrelétrico e impactos socioambientais (itaipu, tucuruí e belo monte), expansão da biomassa, energia eólica e solar no nordeste, além dos dilemas contemporâneos da transição energética, hidrogênio verde e minerais críticos." href="./geografia/ge11/index.html"><span><span class="mod-code">GE11</span>Fontes de Energia e Matriz Energética Mundial e Brasileira</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge12 transportes, comércio internacional e globalização estudo integrado dos sistemas de circulação, do comércio mundial e da reestruturação espacial contemporânea — características comparativas dos cinco modais de transporte, rodoviarismo brasileiro, &#x27;custo brasil&#x27; e arco norte, regulação multilateral (gatt/omc), protecionismo vs. livre-cambismo e blocos econômicos, evolução da divisão internacional do trabalho (dit clássica e nova dit), cadeias globais de valor, redes geográficas e o meio técnico-científico-informacional na obra de milton santos." href="./geografia/ge12/index.html"><span><span class="mod-code">GE12</span>Transportes, Comércio Internacional e Globalização</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge13 ordem mundial e geopolítica contemporânea análise geográfica das reconfigurações do sistema internacional — da ordem bipolar da guerra fria ao momento unipolar e à consolidação da multipolaridade contemporânea, hegemonia militar, financeira e tecnológica dos estados unidos, ascensão geoeconômica da china e iniciativa cinturão e rota (nova rota da seda), ampliação do brics+ e articulação do sul global, papel e crise de representatividade da onu e do conselho de segurança, guerra comercial e tecnológica (semicondutores, 5g e ia) e geopolítica do ártico e dos minerais críticos e terras raras." href="./geografia/ge13/index.html"><span><span class="mod-code">GE13</span>Ordem Mundial e Geopolítica Contemporânea</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge14 blocos econômicos e conflitos regionais estudo sistemático da regionalização econômica e dos principais focos de tensão geopolítica do século xxi — estágios clássicos de integração regional (zona de livre comércio, união aduaneira, mercado comum e união econômica e monetária), estrutura, crises e desafios da união europeia (e o brexit), mercosul, usmca, apec e asean; e análise espacial, histórica e estratégica dos conflitos regionais contemporâneos no oriente médio (israel–palestina), leste europeu (rússia–ucrânia e otan), ásia-pacífico (mar da china meridional e taiwan), sul da ásia (caxemira) e áfrica subsaariana (sahel)." href="./geografia/ge14/index.html"><span><span class="mod-code">GE14</span>Blocos Econômicos e Conflitos Regionais</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge15 regionalização do brasil (ibge e complexos regionais) estudo sistemático da organização regional do território brasileiro — conceito geográfico de região e critérios de regionalização, evolução histórica e perfil das cinco macrorregiões oficiais do ibge (e as regiões geográficas imediatas e intermediárias), os três complexos regionais ou regiões geoeconômicas de pedro pinchas geiger (amazônia, nordeste e centro-sul), os &#x27;quatro brasis&#x27; de milton santos e maria laura silveira sob o prisma do meio técnico-científico-informacional (região concentrada, centro-oeste, nordeste e amazônia), desigualdades socioespaciais históricas e políticas públicas de desenvolvimento e integração regional (sudene, sudam, sudeco e zona franca de manaus)." href="./geografia/ge15/index.html"><span><span class="mod-code">GE15</span>Regionalização do Brasil (IBGE e Complexos Regionais)</span><span class="status-tag">Disponível</span></a>
-        <a class="mod-link mod-item" data-title="ge16 meio ambiente, sustentabilidade e conferências climáticas estudo sistemático da questão ambiental contemporânea e da governança climática global — crise socioambiental e gênese do conceito de desenvolvimento sustentável (relatório brundtland), conferências da onu sobre meio ambiente e clima (estocolmo 1972, eco-92/rio-92, protocolo de kyoto 1997, rio+20, acordo de paris 2015 e cops recentes com destaque para a cop30 em belém), legislação ambiental brasileira (snuc / unidades de conservação e código florestal — lei nº 12.651/2012), dinâmica do desmatamento na amazônia e no cerrado (arco do desmatamento, matopiba e serviços ecossistêmicos), justiça ambiental, racismo ambiental e economia circular." href="./geografia/ge16/index.html"><span><span class="mod-code">GE16</span>Meio Ambiente, Sustentabilidade e Conferências Climáticas</span><span class="status-tag">Disponível</span></a>
-      </div>
-    </section>
+    
 
     <section id="sec-redacao" class="menu-section red animate-in" data-disc="redacao">
       <div class="menu-head">
@@ -531,9 +487,11 @@
     }
 
     function selectDisc(disc, card) {
-      card.classList.remove('click-pulse');
-      void card.offsetWidth;
-      card.classList.add('click-pulse');
+      if (card) {
+        card.classList.remove('click-pulse');
+        void card.offsetWidth;
+        card.classList.add('click-pulse');
+      }
       filterDisc(disc, document.querySelector(`.filter-btn[data-disc="${disc}"]`));
       document.querySelector(`.menu-section[data-disc="${disc}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -550,6 +508,77 @@
         el.classList.toggle('hidden', !match);
       });
     }
+  </script>
+
+  <script>
+    (function initOrbitMenu() {
+      const AREAS = [
+        { id: 'geografia', title: 'Geografia', meta: '16 Módulos', img: './assets/img/geografia.jpg', color: '#15803D', overlay: 'linear-gradient(180deg, rgba(20,83,45,0.44) 0%, rgba(21,128,61,0.88) 100%)', href: '#sec-geografia', type: 'disc' },
+        { id: 'hist-brasil', title: 'História do Brasil', meta: '18 Módulos', img: './assets/img/historia-brasil.jpg', color: '#0369A1', overlay: 'linear-gradient(180deg, rgba(3,105,161,0.42) 0%, rgba(12,74,110,0.88) 100%)', href: '#sec-hist-brasil', type: 'disc' },
+        { id: 'arte', title: 'História da Arte', meta: '16 Módulos', img: './assets/img/historia-arte.jpg', color: '#B45309', overlay: 'linear-gradient(180deg, rgba(180,83,9,0.42) 0%, rgba(120,53,15,0.88) 100%)', href: '#sec-arte', type: 'disc' },
+        { id: 'filosofia', title: 'Filosofia', meta: '32 Módulos', img: './assets/img/filosofia.jpg', color: '#6D28D9', overlay: 'linear-gradient(180deg, rgba(109,40,217,0.44) 0%, rgba(76,29,149,0.88) 100%)', href: '#sec-filosofia', type: 'disc' },
+        { id: 'sociologia', title: 'Sociologia', meta: '32 Módulos', img: './assets/img/sociologia.jpg', color: '#0F766E', overlay: 'linear-gradient(180deg, rgba(15,118,110,0.44) 0%, rgba(17,94,89,0.88) 100%)', href: '#sec-sociologia', type: 'disc' },
+        { id: 'redacao', title: 'Redação', meta: '12 Módulos', img: './assets/img/redacao.jpg', color: '#B91C1C', overlay: 'linear-gradient(180deg, rgba(127,29,29,0.44) 0%, rgba(185,28,28,0.88) 100%)', href: '#sec-redacao', type: 'disc' },
+        { id: 'arena', title: 'Arena de Jogos', meta: '12 Jogos + Desafio', img: './assets/img/arena-jogos.jpg', color: '#B45309', overlay: 'linear-gradient(180deg, rgba(15,23,42,0.50) 0%, rgba(30,41,59,0.92) 100%)', href: './jogos/index.html', type: 'link' },
+        { id: 'hist-geral', title: 'História Geral', meta: '19 Módulos', img: './assets/img/historia-geral.jpg', color: '#1B365D', overlay: 'linear-gradient(180deg, rgba(27,54,93,0.44) 0%, rgba(15,23,42,0.88) 100%)', href: '#sec-hist-geral', type: 'disc' }
+      ];
+
+      let activeIdx = 0; // Geografia starts in center
+      const centerEl = document.getElementById('orbitCenter');
+      const metaEl = document.getElementById('orbitCenterMeta');
+      const titleEl = document.getElementById('orbitCenterTitle');
+      const btnEl = document.getElementById('orbitCenterBtn');
+      const nodesWrap = document.getElementById('orbitNodes');
+      if (!centerEl || !nodesWrap) return;
+
+      const RADIUS = 198;
+      function renderOrbit() {
+        const cur = AREAS[activeIdx];
+        centerEl.style.backgroundImage = `url('${cur.img}')`;
+        centerEl.style.setProperty('--center-overlay', cur.overlay);
+        metaEl.textContent = cur.meta;
+        titleEl.textContent = cur.title;
+        btnEl.href = cur.href;
+        btnEl.textContent = cur.type === 'link' ? 'Jogar agora →' : 'Explorar →';
+
+        const outer = AREAS.map((a, i) => ({ a, i })).filter(x => x.i !== activeIdx);
+        const startAngle = -Math.PI / 2; // top
+        nodesWrap.innerHTML = '';
+        outer.forEach((item, pos) => {
+          const angle = startAngle + (pos * 2 * Math.PI) / outer.length;
+          const ox = Math.round(RADIUS * Math.cos(angle));
+          const oy = Math.round(RADIUS * Math.sin(angle));
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'orbit-node' + (item.a.id === 'arena' ? ' is-arena' : '');
+          btn.style.setProperty('--ox', ox + 'px');
+          btn.style.setProperty('--oy', oy + 'px');
+          btn.style.setProperty('--node-color', item.a.color);
+          btn.setAttribute('aria-label', item.a.title);
+          btn.innerHTML = `<span class="orbit-thumb" style="background-image:url('${item.a.img}')"></span><span class="orbit-label">${item.a.title}</span>`;
+          btn.addEventListener('click', () => { activeIdx = item.i; renderOrbit(); });
+          btn.addEventListener('mouseenter', () => {
+            if (window.innerWidth > 680) { activeIdx = item.i; renderOrbit(); }
+          });
+          nodesWrap.appendChild(btn);
+        });
+      }
+
+      window.orbitExplore = function(e) {
+        const cur = AREAS[activeIdx];
+        if (cur.type === 'link') return true;
+        e.preventDefault();
+        if (typeof selectDisc === 'function') {
+          selectDisc(cur.id, null);
+        } else {
+          const target = document.querySelector(cur.href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return false;
+      };
+
+      renderOrbit();
+    })();
   </script>
 </body>
 </html>
