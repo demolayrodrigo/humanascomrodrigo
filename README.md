@@ -1,4 +1,4 @@
-# Humanas com Rodrigo • V60
+# Humanas com Rodrigo • V61
 
 Abra index.html na raiz, mantendo as pastas juntas. A versão é estática e pode ser visualizada localmente. No Windows, extraia todo o ZIP primeiro.
 
@@ -9,3 +9,5 @@ O menu usa assets/layout.css e assets/common.js. A correção das atividades usa
 Atualizações cumulativas até a V55. V53 embaralha as alternativas. V54 acrescenta atalhos. V55 salva o progresso neste navegador. O ranking compartilhado continua desativado.
 
 Versão 60 • Busca em seções · Filtros de jogos · Revisão das dez primeiras questões F03 · Links de revisão · Sugestões locais de estudo
+
+V61 • Trilhas, progresso por arquivo, classificação por códigos sem cadastro e prática antes das alternativas. Rodada recreativa com link estático. Dados de jogos anteriores continuam locais e separados.

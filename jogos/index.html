@@ -1274,7 +1274,7 @@
 
 <meta name="description" content="Arena de Jogos &amp; Desafio Mensal — HUMANAS COM RODRIGO. Estude, pratique e revise com o Professor Rodrigo.">
 <link rel="stylesheet" href="../assets/layout.css"><script defer src="../assets/common.js"></script>
-</head>
+<link rel="stylesheet" href="../assets/estilo61.css"></head>
 <body>
   <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html#estudos">Meus estudos</a><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
 
@@ -1317,7 +1317,7 @@
               <span class="arena-vpanel-cta">07:30 • Entrar no Desafio &rarr;</span>
             </div>
             <h2>Copa Humanas — Desafio Mensal Oficial</h2>
-            <p>15 questões interdisciplinares (3 de cada área) em 07:30 (30s por questão). Cadastro obrigatório com data e horário de execução, monitor de integridade e permissão de treino: apenas a 1ª tentativa oficial do mês entra no Ranking.</p>
+            <p>15 questões interdisciplinares (3 de cada área) em 07:30 (30s por questão). Participação por código, sem cadastro, monitor de integridade e permissão de treino: apenas a 1ª tentativa oficial do mês entra no Ranking.</p>
           </div>
         </div>
 
@@ -1558,7 +1558,7 @@
     <section id="stage-desafio" class="section-card game-stage">
       <div class="stage-header">
         <div>
-          <span class="game-tag" style="background:#fef3c7; color:#92400e;">Ranking Oficial • Rodada <span id="dm-round-label"></span></span>
+          <span class="game-tag" style="background:#fef3c7; color:#92400e;">Copa da turma • Rodada <span id="dm-round-label"></span></span>
           <h2 style="margin:0;">Copa Humanas — Desafio Mensal</h2>
         </div>
         <button class="btn-secondary" onclick="backToArena()">&larr; Voltar à Arena</button>
@@ -1568,8 +1568,8 @@
         <div class="dm-rules">
           <strong>Regras oficiais do Desafio Mensal:</strong><br>
           &bull; <strong>15 questões inéditas</strong> (3 de cada uma das 5 disciplinas) com tempo limite de <strong>07:30 (7 minutos e 30 segundos)</strong>.<br>
-          &bull; <strong>Cadastro obrigatório:</strong> informe nome completo, e-mail e turma/escola. O sistema registra automaticamente a <strong>data e o horário exato</strong> de início e término.<br>
-          &bull; <strong>1ª tentativa no Ranking + Treino liberado:</strong> você pode refazer o desafio depois para estudar, mas <strong>somente a 1ª tentativa oficial do mês</strong> entra para o ranking dos Melhores do Mês.<br>
+          &bull; <strong>Sem cadastro.</strong> Use um identificador aleatório. O sistema registra automaticamente a <strong>data e o horário exato</strong> de início e término.<br>
+          &bull; <strong>1ª tentativa no Ranking + Treino liberado:</strong> você pode refazer o desafio depois para estudar, mas <strong>somente a 1ª tentativa por código neste navegador</strong> entra para o ranking dos Melhores do Mês.<br>
           &bull; <strong>Monitor de integridade:</strong> durante a prova, o sistema bloqueia cópia do texto e contabiliza saídas de aba/janela e tempo fora da tela.
         </div>
 
@@ -1578,32 +1578,22 @@
           <span style="font-size:13px; color:#475569;" id="dm-attempt-hint"></span>
         </div>
 
-        <div class="dm-form-grid">
-          <div class="dm-field">
-            <label for="dm-name">Nome completo *</label>
-            <input id="dm-name" type="text" placeholder="Ex.: Ana Clara Souza" autocomplete="name">
-          </div>
-          <div class="dm-field">
-            <label for="dm-email">E-mail (identificador único) *</label>
-            <input id="dm-email" type="email" placeholder="Ex.: anaclara@email.com" autocomplete="email" oninput="checkStudentAttemptStatus()">
-          </div>
-          <div class="dm-field">
-            <label for="dm-class">Turma / Escola *</label>
-            <input id="dm-class" type="text" placeholder="Ex.: 3º Ano A — Caldas Novas">
-          </div>
-        </div>
-        <div class="feedback-box" id="dm-form-err"></div>
+        <div class="p61"><label for="dm-name">Seu identificador na Copa</label>
+<input id="dm-name" type="text" maxlength="7" autocomplete="off" spellcheck="false">
+<p>Guarde este código. Se já tem um, use o mesmo. Formato H seguido de seis números. Não informe dados pessoais.</p>
+<input id="dm-email" type="hidden"><input id="dm-class" type="hidden" value="Copa"></div>
+<div class="feedback-box" id="dm-form-err"></div>
         <div class="action-row">
           <button class="btn-primary" onclick="startDesafioMensal()">Iniciar Desafio Mensal (07:30)</button>
         </div>
 
-        <h3 style="margin-top:26px; margin-bottom:8px;">Ranking — Melhores do Mês (1ª Tentativa Oficial)</h3>
+        <h3 style="margin-top:26px; margin-bottom:8px;">Placar deste navegador · primeira tentativa por código</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>#</th>
-                <th>Estudante</th>
+                <th>Código</th>
                 <th>Turma / Escola</th>
                 <th>Acertos</th>
                 <th>Tempo</th>
@@ -1651,13 +1641,13 @@
           <button class="btn-secondary" id="dm-prev-btn" onclick="dmStep(-1)">&larr; Anterior</button>
           <div style="display:flex; gap:10px;">
             <button class="btn-secondary" id="dm-next-btn" onclick="dmStep(1)">Próxima &rarr;</button>
-            <button class="btn-primary" onclick="finishDesafioMensal(false)">Finalizar e Enviar</button>
+            <button class="btn-primary" onclick="finishDesafioMensal(false)">Finalizar e gerar resultado</button>
           </div>
         </div>
       </div>
 
       <div id="dm-result" style="display:none;">
-        <div id="dm-result-summary" class="feedback-box show ok"></div>
+        <section hidden id="ticket61" class="p61"></section><div id="dm-result-summary" class="feedback-box show ok"></div>
         <h3 style="margin-top:18px;">Revisão Comentada das 15 Questões</h3>
         <div id="dm-review-list"></div>
         <div class="action-row">
@@ -2900,7 +2890,7 @@
     }
 
     /* ================= DESAFIO MENSAL (MELHORES DO MÊS) ================= */
-    const DM_STORAGE_KEY = 'humanas_desafio_mensal_v27';
+    const DM_STORAGE_KEY = 'humanas_copa_codigos61';
     let dmActive = false, dmTimerId = null, dmRemaining = 450, dmStartedIso = null;
     let dmQuestions = [], dmAnswers = {}, dmCurrentIdx = 0;
     let dmStudent = null, dmIsOfficial = true, dmAttemptNumber = 1;
@@ -2908,7 +2898,7 @@
 
     function isSupabaseReady() {
       const cfg = window.HUMANAS_SUPABASE_CONFIG;
-      return Boolean(cfg && cfg.url && cfg.anonKey);
+      return false;
     }
     function getLocalAttempts() {
       try { return JSON.parse(localStorage.getItem(DM_STORAGE_KEY) || '[]'); } catch { return []; }
@@ -3028,12 +3018,12 @@
     async function checkStudentAttemptStatus() {
       const email = (document.getElementById('dm-email').value || '').trim();
       const hint = document.getElementById('dm-attempt-hint');
-      if (!email || !email.includes('@')) { hint.textContent = ''; return; }
+      if (!/^H[0-9]{6}$/.test(email)) { hint.textContent = ''; return; }
       const st = await countStudentAttempts(ARENA_DATA.desafioMensal.roundId, email);
       if (st.hasOfficial) {
         hint.innerHTML = '<strong style="color:#b45309;">1ª tentativa oficial já registrada:</strong> próxima execução será em <strong>Modo Treino</strong> (não altera o ranking).';
       } else {
-        hint.innerHTML = '<strong style="color:#15803d;">1ª tentativa livre:</strong> esta execução valerá para o Ranking Oficial do mês.';
+        hint.innerHTML = '<strong style="color:#15803d;">1ª tentativa livre:</strong> esta execução valerá para o placar local da rodada.';
       }
     }
 
@@ -3076,9 +3066,9 @@
       const email = document.getElementById('dm-email').value.trim().toLowerCase();
       const turma = document.getElementById('dm-class').value.trim();
       const errBox = document.getElementById('dm-form-err');
-      if (name.length < 3 || !email.includes('@') || turma.length < 2) {
+      if (!/^H[0-9]{6}$/.test(name) || email !== name.toLowerCase()) {
         errBox.className = 'feedback-box show err';
-        errBox.textContent = 'Preencha corretamente seu nome completo, um e-mail válido e sua turma/escola para iniciar.';
+        errBox.textContent = 'Use H e seis algarismos para entrar.';
         return;
       }
       errBox.className = 'feedback-box';
@@ -3200,7 +3190,7 @@
         integrity_status: integrityStatus
       };
 
-      await persistAttempt(rec);
+      await persistAttempt(rec);window.resultado61(rec);
 
       document.getElementById('dm-running').style.display = 'none';
       document.getElementById('dm-result').style.display = 'block';
@@ -3210,7 +3200,7 @@
         <strong>${byTimeout ? 'Tempo encerrado! ' : ''}Desafio concluído por ${escHtml(rec.student_name)} (${escHtml(rec.student_class)})</strong><br>
         &bull; <strong>Resultado:</strong> ${rec.score} acertos de ${rec.total_questions} em <strong>${formatSecs(rec.duration_seconds)}</strong><br>
         &bull; <strong>Execução:</strong> ${formatDateTimeBR(rec.started_at)} &rarr; ${formatDateTimeBR(rec.finished_at)}<br>
-        &bull; <strong>Status no Ranking:</strong> ${rec.counts_for_ranking ? '1ª Tentativa Oficial — registrada no Ranking dos Melhores do Mês!' : `Tentativa #${rec.attempt_number} (Modo Treino — não altera sua nota oficial no ranking).`}<br>
+        &bull; <strong>Status no Ranking:</strong> ${rec.counts_for_ranking ? '1ª Tentativa Oficial — registrada no placar local. Envie o código para entrar na classificação da turma.' : `Tentativa #${rec.attempt_number} (Modo Treino — não altera sua nota oficial no ranking).`}<br>
         &bull; <strong>Integridade:</strong> ${integrityBadge(rec.integrity_status, rec.tab_switches, rec.away_seconds)}
       `;
 
@@ -6166,5 +6156,5 @@
  if(a){const nav=document.createElement('nav');nav.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto';
  for(const [title,url] of [['Voltar à aula '+code,'../'+a[2]],['Simulado de '+code,'../simulados/index.html?aula='+code]]){
  const x=document.createElement('a');x.textContent=title;x.href=url;x.style.cssText='padding:10px 14px;border-radius:9px;background:#153a60;color:white';nav.append(x)}
- document.querySelector('#portal52').after(nav)}})()</script></body>
+ document.querySelector('#portal52').after(nav)}})()</script><section class="p61" id="turma61"></section><script src="../assets/turma61.js"></script></body>
 </html>

@@ -1,0 +1,11 @@
+.p61{font:15px/1.55 system-ui,sans-serif;color:#193758;max-width:780px;margin:12px auto;scroll-margin-top:100px;overflow-wrap:anywhere}
+.p61:not(:has(details)),.p61 details{border-radius:14px;border:1px solid #cbdaea;background:white;margin-block:10px}
+.p61:not(:has(details)),.p61 details>div{padding:15px}
+.p61 summary{font-weight:700;color:#173c60;padding:14px;cursor:pointer;background:#edf5ff;border-radius:14px}
+.p61 label{display:block;margin:10px 0;font-weight:650}
+.p61 :is(input,select,textarea){padding:10px;width:100%;box-sizing:border-box;font:16px system-ui;border:1px solid #6884a6;background:white;color:#123552;border-radius:9px;display:block;margin-top:5px}
+.p61 button,.active61{font:600 14px system-ui;border:none;border-radius:10px;padding:12px 15px;color:white;background:#123b64;cursor:pointer}
+.p61 ol{padding-left:28px}.p61 li{padding:9px 0;border-bottom:1px solid #dbe5ef}
+.p61 a{color:#13497b;display:inline-block;margin-right:14px;padding:5px 0}.p61 a:first-child{display:block;font-weight:bold}
+.p61[hidden],.p61 [hidden],.hide61{display:none!important}
+@media print{.p61,.active61{display:none!important}.hide61{display:block!important}}
