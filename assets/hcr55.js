@@ -41,6 +41,21 @@ window.Estudo=(()=>{
   panel.innerHTML='<details id="estudos"><summary>Meus estudos <span id="brief55"></span></summary><div id="inside55"><p>Salvo só neste navegador. Em computador compartilhado, outras pessoas podem ver seu progresso.</p><div id="last55"></div><div class="m55"></div><div class="blocks55"></div><button id="clear55">Apagar meus dados de estudo</button></div></details>';
   byId('brief55').textContent=items.length||data.history?.length?done.length+'/145 concluídos · '+(refs.length+errors.length)+' para rever':'Progresso e favoritos';
   if(items.length){const [c,t,p]=items[0];link(byId('last55'),'Continuar · '+c+' • '+t,p+'#retomar')}
+  const plan=document.createElement('section');plan.id='plano60';byId('last55').after(plan);
+  const heading=document.createElement('h3');heading.textContent='Próximo passo';plan.append(heading);
+  const pending=items.filter(([c])=>Object.keys(ls[c].errors||{}).length).sort((a,b)=>Object.keys(ls[b[0]].errors).length-Object.keys(ls[a[0]].errors).length);
+  if(pending.length){
+   const [c,t,p]=pending[0],nums=Object.keys(ls[c].errors);
+   line(plan,t+' • '+nums.length+' para rever. Comece pela questão '+nums[0]+'. Depois, explique o conceito com suas palavras.');
+   link(plan,'Rever questão '+nums[0]+' de '+c,p+'#rever'+nums[0]);
+  }else if(errors.length){
+   line(plan,'Você tem '+errors.length+' questões de simulado erradas ou em branco. Refaça a rodada e compare as justificativas.');
+   link(plan,'Treinar questões pendentes','simulados/index.html?erros=1')
+  }else if(items.length){
+   const [c,t,p]=items[0],l=ls[c],n=Object.keys(l.answers||{}).length;
+   line(plan,t+' • '+n+' de 50 objetivas respondidas.'+(n<5?' Resolva mais '+(5-n)+' para completar um bloco de cinco.':' Teste o que aprendeu com um simulado de dez questões.'));
+   if(n<5)link(plan,'Praticar em '+c,p+'#praticar');else link(plan,'Iniciar revisão de '+c,'simulados/index.html?aula='+c)
+  }else line(plan,'Escolha uma aula e responda cinco questões. As próximas sugestões vão usar as respostas salvas neste navegador.');
   const stat=panel.querySelector('.m55');
   for(const [title,n] of [['Aulas visitadas',items.length],['Favoritas',fav.length],['Estudo ativo',Math.floor(total/60)+' min']]){
     const block=document.createElement('div');let b=document.createElement('b');b.textContent=n;block.append(b,title);stat.append(block)
@@ -114,7 +129,8 @@ window.Estudo=(()=>{
   if(r){clearOne(r);requestAnimationFrame(()=>HCR.show(r.q))}
   else if(hash==='#retomar')requestAnimationFrame(resume);
   else if(saved.last||saved.y>400){const b=document.createElement('button');b.textContent='Retomar';b.onclick=resume;box.prepend(b)}
-  if(match||hash==='#retomar')history.replaceState(null,'',location.pathname+location.search);
+  if(hash==='#praticar')requestAnimationFrame(()=>HCR.show((HCR.list.find(x=>!x.q.dataset.answered)||HCR.list[0]).q));
+  if(match||hash==='#retomar'||hash==='#praticar')history.replaceState(null,'',location.pathname+location.search);
   let last=Date.now(),tick=last,changed=false;
   const active=()=>{last=Date.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchmove'])addEventListener(ev,active,{passive:true});
