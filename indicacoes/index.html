@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicações &amp; Repertório — HUMANAS COM RODRIGO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F5EE;
+      --surface: #FFFFFF;
+      --surface-alt: #F1ECE1;
+      --navy: #1E3A5F;
+      --navy-dark: #142842;
+      --navy-soft: #E8EEF5;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --text: #1F2937;
+      --muted: #5B6472;
+      --border: #DDD5C4;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(30, 58, 95, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 40, 66, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--amber);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 15px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--amber);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-links a.pill-amber {
+      background: var(--amber);
+      color: #0F172A;
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,119,6,0.28) 0%, rgba(217,119,6,0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: #E2E8F0;
+      font-size: 15px;
+    }
+
+    
+    /* === MENU CORTINA (idêntico à Home v38) — 5 submenus com imagem de fundo === */
+    .curtain-menu-section {
+      margin: 0 auto 24px;
+      width: 100%;
+    }
+    .curtain-strip {
+      display: flex;
+      gap: 10px;
+      height: 360px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .curtain-panel {
+      position: relative;
+      flex: 0.78 1 0%;
+      min-width: 58px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #0F172A;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      transition: flex 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.32s ease,
+                  box-shadow 0.32s ease,
+                  border-color 0.32s ease;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      outline: none;
+      text-align: left;
+      font-family: inherit;
+      padding: 0;
+    }
+    .curtain-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.16) 0%, rgba(15,23,42,0.48) 45%, var(--panel-dark, rgba(15,23,42,0.92)) 100%);
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+    .curtain-panel::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--panel-accent, #D97706);
+      z-index: 2;
+      opacity: 0.92;
+    }
+    .curtain-strip:hover .curtain-panel.is-active:not(:hover) {
+      flex: 0.65 1 0%;
+    }
+    .curtain-strip:hover .curtain-panel.is-active:not(:hover) .curtain-spine {
+      opacity: 1;
+    }
+    .curtain-strip:hover .curtain-panel.is-active:not(:hover) .curtain-content {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .curtain-panel:hover,
+    .curtain-panel:focus-visible,
+    .curtain-panel.is-active {
+      flex: 4.2 1 0%;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      border-color: var(--panel-accent, #D97706);
+    }
+    @media (max-width: 900px) and (min-width: 521px) {
+      .curtain-strip { height: 290px; gap: 7px; }
+      .curtain-panel { min-width: 42px; flex: 0.62 1 0%; }
+      .curtain-panel:hover, .curtain-panel.is-active { flex: 4.0 1 0%; }
+      .curtain-spine span { font-size: 11.5px; }
+      .curtain-content { padding: 16px 16px 14px; }
+      .curtain-title { font-size: 21px; }
+      .curtain-desc { font-size: 12.2px; max-width: 280px; }
+    }
+    .curtain-spine {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 6px;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .curtain-spine span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+    .curtain-panel.is-active .curtain-spine,
+    .curtain-panel:hover .curtain-spine,
+    .curtain-panel:focus-visible .curtain-spine {
+      opacity: 0;
+    }
+    .curtain-content {
+      position: relative;
+      z-index: 4;
+      padding: 24px 24px 22px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease 0.1s, transform 0.34s ease 0.08s;
+      pointer-events: none;
+    }
+    .curtain-panel.is-active .curtain-content,
+    .curtain-panel:hover .curtain-content,
+    .curtain-panel:focus-visible .curtain-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .curtain-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--panel-accent, #D97706);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .curtain-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.12;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+    .curtain-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: rgba(248, 250, 252, 0.92);
+      max-width: 360px;
+    }
+    .curtain-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .curtain-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .curtain-strip {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+      }
+      .curtain-panel {
+        flex: none !important;
+        min-width: 0;
+        min-height: 62px;
+        border-radius: 14px;
+        transition: min-height 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      }
+      .curtain-panel.is-active {
+        min-height: 195px;
+      }
+      .curtain-spine {
+        justify-content: flex-start;
+        padding: 0 18px;
+      }
+      .curtain-spine span {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+      .curtain-content { padding: 16px 18px; }
+      .curtain-title { font-size: 21px; }
+    }
+
+    /* Featured Spotlight */
+    .spotlight {
+      background: #FFFDF7;
+      border: 1.5px solid #FCD34D;
+      border-left: 6px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .spotlight-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #B45309;
+      margin-bottom: 4px;
+    }
+    .spotlight h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+    .spotlight p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Filters Card */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-row:last-child { margin-bottom: 0; }
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 82px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: var(--navy); }
+    .chip.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .chip-fmt.selected {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0F172A;
+    }
+    .search-bar {
+      width: 100%;
+      max-width: 480px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.8px;
+      background: #fff;
+    }
+    .search-bar:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+
+    .result-counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .rec-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+    }
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fmt-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .fmt-livro { background: #E0F2FE; color: #0369A1; }
+    .fmt-filme { background: #FCE7F3; color: #9D174D; }
+    .fmt-doc { background: #EDE9FE; color: #5B21B6; }
+    .fmt-podcast { background: #DCFCE7; color: #166534; }
+    .fmt-museu { background: #FEF3C7; color: #92400E; }
+
+    .class-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .rec-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin: 0;
+    }
+    .rec-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rec-why {
+      font-size: 13.8px;
+      color: var(--text);
+      margin: 0;
+    }
+    .rec-hook {
+      background: #FFFBEB;
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.8px;
+      color: #78350F;
+      line-height: 1.45;
+    }
+    .rec-hook strong { color: #92400E; }
+    .disc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+    .disc-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .rec-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-copy {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .btn-copy:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ext-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .ext-link:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 22px 20px; }
+      .spotlight { grid-template-columns: 1fr; }
+      .filter-label { min-width: 100%; margin-bottom: 2px; }
+    }
+  
+    .tema-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .tema-chip {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .tema-chip:hover {
+      background: #FDE68A;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>HUMANAS COM RODRIGO</a>
+      <nav class="nav-links">
+        <a href="../index.html">Menu Total</a>
+        <a href="../jogos/index.html">Arena de Jogos</a>
+        <a href="../simulados/index.html">Simulados</a>
+        <a href="../infograficos/">Infográficos</a>
+        <a href="./index.html" class="pill-amber">Indicações</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-kicker">Curadoria Cultural • Prévia para Aprovação</span>
+      <h1>Indicações &amp; Repertório</h1>
+      <p>Livros, filmes, documentários, podcasts e museus virtuais selecionados para ampliar seu olhar em Ciências Humanas — cada cartão já traz o gancho pronto para redação, ENEM e vestibulares.</p>
+    </section>
+
+    <section class="curtain-menu-section" aria-label="Menu Cortina de Indicações">
+      <div class="curtain-strip" id="submenu-nav"></div>
+      <div class="curtain-hint">Passe o mouse ou clique em cada painel da cortina para abrir o submenu</div>
+    </section>
+
+    <section class="spotlight" id="spotlight-box"></section>
+
+    <section class="filters-card">
+      <div class="filter-row" id="disc-filters">
+        <span class="filter-label">Disciplina:</span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Buscar:</span>
+        <input type="text" id="search-input" class="search-bar" placeholder="Título, autor, diretor ou tema nesta seção...">
+      </div>
+    </section>
+
+    <div class="result-counter" id="result-counter"></div>
+    <section class="cards-grid" id="cards-grid"></section>
+
+    <footer class="site-footer">
+      Professor Rodrigo • @professorrodrigo_cn • humanascomrodrigo.netlify.app
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Repertório copiado!</div>
+
+  <script>
+    // =========================================================================
+    // LISTA EDITÁVEL PELO PROFESSOR RODRIGO
+    // Basta adicionar, editar ou remover objetos dentro deste array.
+    // formato: "livro" | "filme" | "doc" | "podcast" | "museu"
+    // destaque: true marca a Indicação da Semana no topo da página.
+    // =========================================================================
+    const INDICACOES = [
+  {
+    "titulo": "1984",
+    "autor": "George Orwell (1949)",
+    "formato": "livro",
+    "disciplinas": [
+      "História Geral",
+      "Filosofia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Totalitarismo e vigilância",
+    "temas": [
+      "totalitarismo",
+      "vigilância",
+      "manipulação da linguagem"
+    ],
+    "porque": "Distopia clássica sobre vigilância estatal permanente, falsificação do passado e controle da linguagem pela Novilíngua.",
+    "gancho": "Repertório coringa para regimes autoritários do século XX, fake news, algoritmos de vigilância e limites da liberdade de expressão."
+  },
+  {
+    "titulo": "A Era dos Extremos",
+    "autor": "Eric Hobsbawm (1994)",
+    "formato": "livro",
+    "disciplinas": [
+      "História Geral",
+      "Geografia"
+    ],
+    "eixo": "Século XX e geopolítica",
+    "temas": [
+      "guerras mundiais",
+      "guerra fria",
+      "globalização"
+    ],
+    "porque": "Síntese magistral do 'breve século XX' (1914–1991), conectando guerras mundiais, Crise de 1929, Guerra Fria e colapso soviético.",
+    "gancho": "Dá base sólida para contextualizar polarização geopolítica, crises econômicas globais e transformações tecnológicas contemporâneas."
+  },
+  {
+    "titulo": "Sapiens: Uma Breve História da Humanidade",
+    "autor": "Yuval Noah Harari (2011)",
+    "formato": "livro",
+    "disciplinas": [
+      "História Geral",
+      "Sociologia",
+      "Filosofia"
+    ],
+    "eixo": "Revoluções humanas e cultura",
+    "temas": [
+      "revolução agrícola",
+      "mitos coletivos",
+      "capitalismo"
+    ],
+    "porque": "Percorre da Revolução Cognitiva à Revolução Científica com linguagem acessível, mostrando como leis, dinheiro e Estados dependem de crenças compartilhadas.",
+    "gancho": "Ótimo para introduzir temas sobre cooperação social, tecnologia, impacto ambiental e construção de identidades coletivas."
+  },
+  {
+    "titulo": "Quarto de Despejo: Diário de uma Favelada",
+    "autor": "Carolina Maria de Jesus (1960)",
+    "formato": "livro",
+    "disciplinas": [
+      "História do Brasil",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Desigualdade urbana e memória",
+    "temas": [
+      "fome",
+      "desigualdade urbana",
+      "racismo"
+    ],
+    "porque": "Relato direto e potente sobre fome, trabalho, racismo e vida cotidiana na favela do Canindé, em São Paulo, nos anos 1950.",
+    "gancho": "Excelente repertório para desigualdade social, moradia digna, segurança alimentar e invisibilidade de populações periféricas.",
+    "destaque": true
+  },
+  {
+    "titulo": "Raízes do Brasil",
+    "autor": "Sérgio Buarque de Holanda (1936)",
+    "formato": "livro",
+    "disciplinas": [
+      "História do Brasil",
+      "Sociologia"
+    ],
+    "eixo": "Pensamento social brasileiro",
+    "temas": [
+      "homem cordial",
+      "patrimonialismo",
+      "herança colonial"
+    ],
+    "porque": "Interpretação clássica da cultura política brasileira, famosa pelo conceito de 'homem cordial' e pela tensão entre o público e o privado.",
+    "gancho": "Ajuda a explicar patrimonialismo, personalismo político, corrupção e desafios da cidadania no Brasil republicano."
+  },
+  {
+    "titulo": "Escravidão — Vol. 1",
+    "autor": "Laurentino Gomes (2019)",
+    "formato": "livro",
+    "disciplinas": [
+      "História do Brasil",
+      "Geografia"
+    ],
+    "eixo": "Tráfico atlântico e diáspora",
+    "temas": [
+      "escravismo colonial",
+      "diáspora africana",
+      "memória"
+    ],
+    "porque": "Reportagem histórica bem documentada e de leitura fluida sobre os primeiros 250 anos do tráfico negreiro entre África, Portugal e Brasil.",
+    "gancho": "Fundamenta análises sobre formação populacional brasileira, heranças estruturais da escravidão e dívida histórica."
+  },
+  {
+    "titulo": "Por uma Outra Globalização",
+    "autor": "Milton Santos (2000)",
+    "formato": "livro",
+    "disciplinas": [
+      "Geografia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Globalização e território",
+    "temas": [
+      "globalização perversa",
+      "espaço geográfico",
+      "desigualdade digital"
+    ],
+    "porque": "Distingue a globalização como fábula, como perversidade e como possibilidade, oferecendo um olhar crítico do Sul Global sobre técnica e informação.",
+    "gancho": "Um dos autores brasileiros mais citáveis para exclusão digital, desigualdade regional, urbanização e papel do Estado."
+  },
+  {
+    "titulo": "Ideias para Adiar o Fim do Mundo",
+    "autor": "Ailton Krenak (2019)",
+    "formato": "livro",
+    "disciplinas": [
+      "Geografia",
+      "Filosofia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Crise climática e povos originários",
+    "temas": [
+      "crise climática",
+      "povos indígenas",
+      "sustentabilidade"
+    ],
+    "porque": "Ensaio curto e reflexivo que questiona a separação entre humanidade e natureza e defende outra relação ética com a Terra.",
+    "gancho": "Fortíssimo repertório brasileiro para meio ambiente, direitos indígenas, desmatamento e consumo predatório."
+  },
+  {
+    "titulo": "Geopolítica do Caos",
+    "autor": "Ignacio Ramonet (1998)",
+    "formato": "livro",
+    "disciplinas": [
+      "Geografia",
+      "História Geral"
+    ],
+    "eixo": "Ordem mundial e conflitos",
+    "temas": [
+      "geopolítica",
+      "blocos econômicos",
+      "conflitos contemporâneos"
+    ],
+    "porque": "Analisa a transição pós-Guerra Fria, a atuação de grandes corporações, a financeirização e os focos de instabilidade internacional.",
+    "gancho": "Ótimo apoio para interpretar guerras regionais, fluxos migratórios, soberania nacional e poder da mídia global."
+  },
+  {
+    "titulo": "A História da Arte",
+    "autor": "E. H. Gombrich (1950)",
+    "formato": "livro",
+    "disciplinas": [
+      "História da Arte",
+      "História Geral"
+    ],
+    "eixo": "Panorama dos movimentos artísticos",
+    "temas": [
+      "renascimento",
+      "barroco",
+      "arte moderna"
+    ],
+    "porque": "Clássico claro e envolvente que acompanha das pinturas rupestres à arte do século XX explicando as escolhas de cada época sem jargão excessivo.",
+    "gancho": "Ajuda a situar obras cobradas em questões de arte, estética e patrimônio cultural com contexto histórico preciso."
+  },
+  {
+    "titulo": "Modos de Ver",
+    "autor": "John Berger (1972)",
+    "formato": "livro",
+    "disciplinas": [
+      "História da Arte",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Cultura visual e publicidade",
+    "temas": [
+      "leitura de imagem",
+      "publicidade",
+      "estética"
+    ],
+    "porque": "Livro curto e provocador que mostra como olhamos para pinturas clássicas e como a publicidade moderna herdou códigos de poder e desejo.",
+    "gancho": "Perfeito para temas sobre padrões estéticos, mídia, influência das redes sociais e representação do corpo."
+  },
+  {
+    "titulo": "Como Estudar a Arte Brasileira do Século XIX",
+    "autor": "Jorge Coli (2005)",
+    "formato": "livro",
+    "disciplinas": [
+      "História da Arte",
+      "História do Brasil"
+    ],
+    "eixo": "Arte e memória nacional",
+    "temas": [
+      "arte brasileira",
+      "patrimônio",
+      "identidade nacional"
+    ],
+    "porque": "Ensaios claros sobre a construção do imaginário artístico brasileiro, questionando estereótipos entre academia e modernismo.",
+    "gancho": "Apoia análises sobre identidade nacional, valorização do patrimônio e democratização do acesso à cultura."
+  },
+  {
+    "titulo": "O Mundo de Sofia",
+    "autor": "Jostein Gaarder (1991)",
+    "formato": "livro",
+    "disciplinas": [
+      "Filosofia"
+    ],
+    "eixo": "História da Filosofia",
+    "temas": [
+      "filosofia antiga",
+      "iluminismo",
+      "epistemologia"
+    ],
+    "porque": "Romance introdutório que percorre dos pré-socráticos à contemporaneidade de forma narrativa e envolvente.",
+    "gancho": "Ótima porta de entrada para revisar correntes filosóficas inteiras e fixar conceitos-chave ao longo do ano."
+  },
+  {
+    "titulo": "A República",
+    "autor": "Platão (séc. IV a.C.)",
+    "formato": "livro",
+    "disciplinas": [
+      "Filosofia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Justiça, política e conhecimento",
+    "temas": [
+      "alegoria da caverna",
+      "justiça",
+      "ética política"
+    ],
+    "porque": "Diálogo fundador da filosofia política ocidental, célebre pela Alegoria da Caverna e pelo debate sobre o que é uma cidade justa.",
+    "gancho": "Alegoria da Caverna é um dos repertórios mais versáteis para alienação, desinformação, educação crítica e verdade."
+  },
+  {
+    "titulo": "O Contrato Social",
+    "autor": "Jean-Jacques Rousseau (1762)",
+    "formato": "livro",
+    "disciplinas": [
+      "Filosofia",
+      "História Geral",
+      "Redação"
+    ],
+    "eixo": "Soberania e cidadania",
+    "temas": [
+      "vontade geral",
+      "contratualismo",
+      "democracia"
+    ],
+    "porque": "Propõe que a legitimidade do poder político nasce da participação livre dos cidadãos e do bem comum ('vontade geral').",
+    "gancho": "Base direta para redações sobre participação popular, direitos civis, deveres do Estado e fortalecimento democrático."
+  },
+  {
+    "titulo": "Modernidade Líquida",
+    "autor": "Zygmunt Bauman (2000)",
+    "formato": "livro",
+    "disciplinas": [
+      "Sociologia",
+      "Filosofia",
+      "Redação"
+    ],
+    "eixo": "Relações sociais contemporâneas",
+    "temas": [
+      "laços frágeis",
+      "consumismo",
+      "incerteza"
+    ],
+    "porque": "Explica como trabalho, afetos e instituições se tornaram instáveis, passageiros e descartáveis na sociedade atual.",
+    "gancho": "Um dos conceitos mais lembrados no ENEM para saúde mental, redes sociais, solidão, consumo e crise de vínculos."
+  },
+  {
+    "titulo": "Pequeno Manual Antirracista",
+    "autor": "Djamila Ribeiro (2019)",
+    "formato": "livro",
+    "disciplinas": [
+      "Sociologia",
+      "Filosofia",
+      "Redação"
+    ],
+    "eixo": "Relações étnico-raciais",
+    "temas": [
+      "racismo estrutural",
+      "lugar de fala",
+      "ações afirmativas"
+    ],
+    "porque": "Capítulos curtos e objetivos sobre racismo estrutural, branquitude, educação e práticas cotidianas de transformação.",
+    "gancho": "Pertinente em inclusão social, educação antirracista, cotas e enfrentamento de desigualdades históricas no Brasil."
+  },
+  {
+    "titulo": "Vigiar e Punir",
+    "autor": "Michel Foucault (1975)",
+    "formato": "livro",
+    "disciplinas": [
+      "Sociologia",
+      "Filosofia",
+      "História Geral"
+    ],
+    "eixo": "Instituições e poder",
+    "temas": [
+      "poder disciplinar",
+      "panóptico",
+      "sistema prisional"
+    ],
+    "porque": "Investiga como prisões, escolas e hospitais modernizaram formas de controle dos corpos e comportamentos por meio da vigilância.",
+    "gancho": "Muito útil para debater sistema carcerário, disciplina escolar, biopolítica e controle digital contemporâneo."
+  },
+  {
+    "titulo": "A Redação no ENEM: Guia Prático",
+    "autor": "Cartilha do Participante — INEP (anual)",
+    "formato": "livro",
+    "disciplinas": [
+      "Redação"
+    ],
+    "eixo": "Competências e repertório oficial",
+    "temas": [
+      "5 competências",
+      "proposta de intervenção",
+      "projeto de texto"
+    ],
+    "porque": "Documento oficial e gratuito que explica cada uma das 5 competências da correção com redações nota 1000 comentadas.",
+    "gancho": "Leitura obrigatória para não perder pontos em detalhe formal e alinhar argumentos e intervenção ao critério real da banca."
+  },
+  {
+    "titulo": "Comunicação em Prosa Moderna",
+    "autor": "Othon M. Garcia (1967)",
+    "formato": "livro",
+    "disciplinas": [
+      "Redação"
+    ],
+    "eixo": "Coesão, clareza e argumentação",
+    "temas": [
+      "coesão textual",
+      "parágrafo padrão",
+      "argumentação"
+    ],
+    "porque": "Referência clássica de escrita clara e lógica, ensinando a estruturar parágrafos, encadear ideias e evitar vícios de linguagem.",
+    "gancho": "Eleva diretamente as notas nas Competências 1, 3 e 4 ao dar precisão vocabular e progressão fluida ao texto."
+  },
+  {
+    "titulo": "Cidadãos de Papel",
+    "autor": "Gilberto Dimenstein (1993)",
+    "formato": "livro",
+    "disciplinas": [
+      "Redação",
+      "Sociologia",
+      "História do Brasil"
+    ],
+    "eixo": "Direitos humanos e cidadania",
+    "temas": [
+      "direitos humanos",
+      "estatuto da criança",
+      "cidadania"
+    ],
+    "porque": "Clássico do jornalismo social brasileiro que mostra a distância entre o que está garantido na Constituição e a vida real de crianças e jovens.",
+    "gancho": "Repertório certeiro para praticamente qualquer eixo do ENEM: educação, infância, violência, saúde pública e cidadania."
+  },
+  {
+    "titulo": "Tempos Modernos",
+    "autor": "Charlie Chaplin (1936)",
+    "formato": "filme",
+    "classificacao": "Livre",
+    "disciplinas": [
+      "História Geral",
+      "Sociologia",
+      "História da Arte",
+      "Redação"
+    ],
+    "eixo": "Industrialização e trabalho",
+    "porque": "Comédia icônica que satiriza a repetição mecânica da linha de montagem fordista e a alienação operária após a Crise de 1929.",
+    "gancho": "Clássico coringa para discutir fordismo, saúde mental no trabalho, precarização e impactos da tecnologia no cotidiano.",
+    "temas": [
+      "fordismo",
+      "alienação",
+      "trabalho"
+    ]
+  },
+  {
+    "titulo": "Que Horas Ela Volta?",
+    "autor": "Anna Muylaert (2015)",
+    "formato": "filme",
+    "classificacao": "12 anos",
+    "disciplinas": [
+      "Sociologia",
+      "História do Brasil",
+      "Redação"
+    ],
+    "eixo": "Desigualdade e educação",
+    "porque": "Retrata com sutileza as fronteiras invisíveis entre patrões e empregada doméstica no Brasil e o impacto do acesso ao ensino superior.",
+    "gancho": "Excelente para temas sobre trabalho doméstico, mobilidade social, desigualdade de classe e democratização universitária.",
+    "temas": [
+      "desigualdade",
+      "educação",
+      "trabalho doméstico"
+    ]
+  },
+  {
+    "titulo": "Bacurau",
+    "autor": "Kleber Mendonça Filho & Juliano Dornelles (2019)",
+    "formato": "filme",
+    "classificacao": "16 anos",
+    "disciplinas": [
+      "Geografia",
+      "Sociologia",
+      "História da Arte"
+    ],
+    "eixo": "Território e soberania",
+    "porque": "Mistura distopia e crítica social no sertão brasileiro para refletir sobre memória local, apagamento cartográfico e resistência coletiva.",
+    "gancho": "Dialoga com disputas territoriais, invisibilidade regional, poder global e identidade cultural nordestina.",
+    "temas": [
+      "território",
+      "soberania"
+    ]
+  },
+  {
+    "titulo": "A Onda (Die Welle)",
+    "autor": "Dennis Gansel (2008)",
+    "formato": "filme",
+    "classificacao": "14 anos",
+    "disciplinas": [
+      "História Geral",
+      "Filosofia",
+      "Sociologia"
+    ],
+    "eixo": "Autoritarismo e conformismo",
+    "porque": "Mostra como um experimento escolar sobre autocracia escala rapidamente para exclusão e intolerância em apenas uma semana.",
+    "gancho": "Apoia discussões sobre banalidade do mal (Arendt), ascensão de extremismos, pertencimento de grupo e educação democrática.",
+    "temas": [
+      "autoritarismo",
+      "conformismo"
+    ]
+  },
+  {
+    "titulo": "Central do Brasil",
+    "autor": "Walter Salles (1998)",
+    "formato": "filme",
+    "classificacao": "12 anos",
+    "disciplinas": [
+      "Geografia",
+      "História do Brasil",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Migrações internas e cidadania",
+    "porque": "Acompanha uma travessia do Rio de Janeiro ao sertão nordestino, revelando contrastes regionais, analfabetismo e laços de solidariedade.",
+    "gancho": "Ótimo repertório para temas de êxodo rural, desigualdade regional, educação e direito à cidadania plena.",
+    "temas": [
+      "migrações internas",
+      "cidadania"
+    ]
+  },
+  {
+    "titulo": "Ilha das Flores",
+    "autor": "Jorge Furtado (1989) • Curta (13 min)",
+    "formato": "doc",
+    "classificacao": "12 anos",
+    "disciplinas": [
+      "Geografia",
+      "Sociologia",
+      "Filosofia",
+      "Redação"
+    ],
+    "eixo": "Consumo, lixo e desigualdade",
+    "porque": "Em apenas 13 minutos, acompanha o trajeto de um tomate até o lixão para expor a diferença entre liberdade, consumo e dignidade humana.",
+    "gancho": "Ideal para abrir debates sobre resíduos sólidos, sociedade de consumo e exclusão social em qualquer série.",
+    "temas": [
+      "consumo",
+      "lixo",
+      "desigualdade"
+    ]
+  },
+  {
+    "titulo": "O Dilema das Redes",
+    "autor": "Jeff Orlowski (2020)",
+    "formato": "doc",
+    "classificacao": "12 anos",
+    "disciplinas": [
+      "Sociologia",
+      "Filosofia",
+      "Geografia",
+      "Redação"
+    ],
+    "eixo": "Algoritmos e esfera pública",
+    "porque": "Entrevista ex-profissionais de tecnologia sobre economia da atenção, vício digital, desinformação e polarização política.",
+    "gancho": "Conecta-se direto a Byung-Chul Han, bolhas digitais, saúde mental juvenil e regulação das plataformas.",
+    "temas": [
+      "algoritmos",
+      "esfera pública"
+    ]
+  },
+  {
+    "titulo": "Lixo Extraordinário",
+    "autor": "Lucy Walker, João Jardim & Karen Harley (2010)",
+    "formato": "doc",
+    "classificacao": "10 anos",
+    "disciplinas": [
+      "História da Arte",
+      "Sociologia",
+      "Geografia"
+    ],
+    "eixo": "Arte social e sustentabilidade",
+    "porque": "Acompanha o artista plástico Vik Muniz criando obras monumentais com catadores do antigo aterro de Jardim Gramacho (RJ).",
+    "gancho": "Une sustentabilidade, economia solidária, ressignificação do lixo e função social da arte contemporânea.",
+    "temas": [
+      "arte social",
+      "sustentabilidade"
+    ]
+  },
+  {
+    "titulo": "Arquitetura da Destruição",
+    "autor": "Peter Cohen (1989)",
+    "formato": "doc",
+    "classificacao": "14 anos",
+    "disciplinas": [
+      "História Geral",
+      "História da Arte",
+      "Filosofia"
+    ],
+    "eixo": "Estética e propaganda nazista",
+    "porque": "Investiga como o regime nazista usou arte, arquitetura monumental e censura ('arte degenerada') para moldar a ideologia do Estado.",
+    "gancho": "Mostra na prática como regimes totalitários instrumentalizam a estética e a cultura como ferramentas de poder.",
+    "temas": [
+      "estética",
+      "propaganda nazista"
+    ]
+  },
+  {
+    "titulo": "Amazônia Eterna",
+    "autor": "Belisário Franca (2012)",
+    "formato": "doc",
+    "classificacao": "Livre",
+    "disciplinas": [
+      "Geografia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Biomas e bioeconomia",
+    "porque": "Apresenta experiências reais de manejo sustentável e debate a convivência entre conservação florestal e geração de renda local.",
+    "gancho": "Contribui para evitar clichês em redações sobre Amazônia, mudanças climáticas e desenvolvimento sustentável.",
+    "temas": [
+      "biomas",
+      "bioeconomia"
+    ]
+  },
+  {
+    "titulo": "História em Meia Hora",
+    "autor": "Podcast • Vítor Soares",
+    "formato": "podcast",
+    "disciplinas": [
+      "História Geral",
+      "História do Brasil"
+    ],
+    "eixo": "Revisão dinâmica",
+    "porque": "Episódios curtos e bem-humorados que explicam grandes processos históricos em cerca de 30 minutos.",
+    "gancho": "Ótimo para revisar temas no trajeto para a escola ou antes de um simulado.",
+    "temas": [
+      "revisão dinâmica"
+    ]
+  },
+  {
+    "titulo": "Rádio Novelo Apresenta",
+    "autor": "Podcast • Rádio Novelo",
+    "formato": "podcast",
+    "disciplinas": [
+      "Sociologia",
+      "História do Brasil",
+      "Redação"
+    ],
+    "eixo": "Reportagem e Brasil contemporâneo",
+    "porque": "Jornalismo narrativo profundo que traz histórias reais do Brasil para iluminar temas culturais, políticos e sociais.",
+    "gancho": "Fonte rica de casos concretos e contemporâneos para contextualizar introduções de redação.",
+    "temas": [
+      "reportagem",
+      "brasil contemporâneo"
+    ]
+  },
+  {
+    "titulo": "Café da Manhã",
+    "autor": "Podcast diário • Atualidades",
+    "formato": "podcast",
+    "disciplinas": [
+      "Geografia",
+      "Sociologia",
+      "Redação"
+    ],
+    "eixo": "Atualidades e geopolítica",
+    "porque": "Panorama diário enxuto dos principais debates econômicos, políticos, climáticos e internacionais.",
+    "gancho": "Mantém o repertório de atualidades sempre quente para provas do ENEM e redação.",
+    "temas": [
+      "atualidades",
+      "geopolítica"
+    ]
+  },
+  {
+    "titulo": "Nerdologia (História & Sociedade)",
+    "autor": "Canal no YouTube",
+    "formato": "podcast",
+    "disciplinas": [
+      "História Geral",
+      "História do Brasil",
+      "Geografia"
+    ],
+    "eixo": "Divulgação científica e cultura pop",
+    "porque": "Explicações visuais rápidas ligando fatos históricos, geopolítica e referências de filmes, séries e jogos.",
+    "gancho": "Ótima ponte entre cultura pop e conceitos rigorosos de Ciências Humanas.",
+    "temas": [
+      "divulgação científica",
+      "cultura pop"
+    ]
+  },
+  {
+    "titulo": "Google Arts & Culture",
+    "autor": "Plataforma gratuita online",
+    "formato": "museu",
+    "disciplinas": [
+      "História da Arte",
+      "História Geral",
+      "Geografia"
+    ],
+    "eixo": "Acervos globais em alta resolução",
+    "porque": "Reúne milhares de obras, visitas em 360º e exposições digitais de museus do mundo inteiro, incluindo instituições brasileiras.",
+    "gancho": "Permite explorar detalhes de pinceladas e contextos históricos direto do celular ou projetor da sala.",
+    "temas": [
+      "acervos globais em alta resolução"
+    ]
+  },
+  {
+    "titulo": "MASP — Museu de Arte de São Paulo",
+    "autor": "Acervo digital • São Paulo (SP)",
+    "formato": "museu",
+    "disciplinas": [
+      "História da Arte",
+      "História do Brasil"
+    ],
+    "eixo": "Arte brasileira e universal",
+    "porque": "Um dos mais importantes museus da América Latina, com fichas detalhadas de obras modernas, clássicas e exposições temáticas.",
+    "gancho": "Referência essencial para revisar Modernismo, Vanguardas e curadoria contemporânea.",
+    "temas": [
+      "arte brasileira",
+      "universal"
+    ]
+  },
+  {
+    "titulo": "Pinacoteca de São Paulo",
+    "autor": "Acervo e exposições virtuais • SP",
+    "formato": "museu",
+    "disciplinas": [
+      "História da Arte",
+      "História do Brasil"
+    ],
+    "eixo": "Século XIX ao contemporâneo",
+    "porque": "Forte coleção de pintura brasileira dos séculos XIX e XX, ideal para observar transições do academicismo ao moderno.",
+    "gancho": "Ótima fonte visual para estudar identidade nacional, paisagem e representação social na arte.",
+    "temas": [
+      "século xix ao contemporâneo"
+    ]
+  },
+  {
+    "titulo": "Museu do Louvre — Tours Virtuais",
+    "autor": "Paris, França (acesso online)",
+    "formato": "museu",
+    "disciplinas": [
+      "História da Arte",
+      "História Geral"
+    ],
+    "eixo": "Antiguidade e Renascimento",
+    "porque": "Passeios digitais pelas coleções do Egito Antigo, Antiguidade Clássica e galerias europeias.",
+    "gancho": "Apoia diretamente as aulas de Antiguidade Oriental, Grécia, Roma e Renascimento.",
+    "temas": [
+      "antiguidade",
+      "renascimento"
+    ]
+  }
+];
+
+    const SUB_IMGS = {"livro": "../assets/indicacoes/livros.jpg", "filme": "../assets/indicacoes/filmes.jpg", "doc": "../assets/indicacoes/documentarios.jpg", "podcast": "../assets/indicacoes/podcasts.jpg", "museu": "../assets/indicacoes/museu_virtual.jpg"};
+
+    const SUBMENUS = [
+      {
+        id: "livro",
+        accent: "#0284C7",
+        slug: "livros",
+        icon: "📚",
+        label: "Livros",
+        short: "Livro",
+        cls: "fmt-livro",
+        desc: "Obras clássicas e contemporâneas essenciais para aprofundar o repertório teórico, histórico e literário no Ensino Médio."
+      },
+      {
+        id: "filme",
+        accent: "#BE185D",
+        slug: "filmes-e-series",
+        icon: "🎬",
+        label: "Filmes e Séries",
+        short: "Filme/Série",
+        cls: "fmt-filme",
+        desc: "Narrativas audiovisuais marcantes para visualizar conceitos de História, Sociologia, Filosofia e Geografia — com classificação indicativa."
+      },
+      {
+        id: "doc",
+        accent: "#6D28D9",
+        slug: "documentarios",
+        icon: "🎥",
+        label: "Documentários",
+        short: "Documentário",
+        cls: "fmt-doc",
+        desc: "Curtas e longas documentais de alto rigor para debates em sala de aula e contextualização rápida de eixos temáticos."
+      },
+      {
+        id: "podcast",
+        accent: "#047857",
+        slug: "podcasts",
+        icon: "🎧",
+        label: "Podcasts",
+        short: "Podcast/Canal",
+        cls: "fmt-podcast",
+        desc: "Episódios curtos, reportagens narrativas e canais de divulgação para revisar conteúdo e manter as atualidades em dia."
+      },
+      {
+        id: "museu",
+        accent: "#D97706",
+        slug: "museu-virtual",
+        icon: "🏛️",
+        label: "Museu Virtual",
+        short: "Museu Virtual",
+        cls: "fmt-museu",
+        desc: "Acervos digitais e visitas em 360º de museus do Brasil e do mundo — ponte direta para História da Arte e História Geral."
+      }
+    ];
+
+    const DISCIPLINAS = [
+      "Todas",
+      "História Geral",
+      "História do Brasil",
+      "Geografia",
+      "História da Arte",
+      "Filosofia",
+      "Sociologia",
+      "Redação"
+    ];
+
+    const SUB_MAP = Object.fromEntries(SUBMENUS.map((s) => [s.id, s]));
+    const SLUG_TO_ID = Object.fromEntries(SUBMENUS.map((s) => [s.slug, s.id]));
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    const initialHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    let state = {
+      fmt: SLUG_TO_ID[initialHash] || "livro",
+      disc: "Todas",
+      q: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copySnippet(item) {
+      const text = `${item.titulo} (${item.autor}) — Repertório: ${item.gancho}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Repertório copiado!")).catch(() => showToast("Não foi possível copiar automaticamente."));
+      } else {
+        showToast("Copie manualmente o texto do cartão.");
+      }
+    }
+
+    function renderSubmenuNav() {
+      const nav = $("submenu-nav");
+      nav.innerHTML = "";
+      SUBMENUS.forEach((s) => {
+        const count = INDICACOES.filter((i) => i.formato === s.id).length;
+        const isActive = s.id === state.fmt;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `curtain-panel ${isActive ? "is-active" : ""}`;
+        b.style.setProperty("--panel-accent", s.accent || "#D97706");
+        b.style.backgroundImage = `url('${SUB_IMGS[s.id]}')`;
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", isActive ? "true" : "false");
+        b.innerHTML = `
+          <div class="curtain-spine"><span>${esc(s.label)}</span></div>
+          <div class="curtain-content">
+            <span class="curtain-badge">${count} ${count === 1 ? "indicação" : "indicações"}</span>
+            <h2 class="curtain-title">${esc(s.label)}</h2>
+            <p class="curtain-desc">${esc(s.desc)}</p>
+            <span class="curtain-cta">${isActive ? "Submenu aberto ↓" : "Ver seleção →"}</span>
+          </div>
+        `;
+        b.onclick = () => selectSubmenu(s.id);
+        nav.appendChild(b);
+      });
+    }
+
+    function selectSubmenu(id) {
+      if (!SUB_MAP[id]) return;
+      state.fmt = id;
+      state.disc = "Todas";
+      state.q = "";
+      $("search-input").value = "";
+      history.replaceState(null, "", `#${SUB_MAP[id].slug}`);
+      renderSubmenuNav();
+      renderSpotlight();
+      renderDiscFilterState();
+      renderCards();
+    }
+
+    function renderSectionHeader() {}
+
+    // Spotlight tailored to the active submenu
+    function renderSpotlight() {
+      const pool = INDICACOES.filter((i) => i.formato === state.fmt);
+      const feat = pool.find((i) => i.destaque) || pool[0];
+      const box = $("spotlight-box");
+      if (!feat) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "";
+      box.innerHTML = `
+        <div>
+          <div class="spotlight-kicker">Destaque em ${esc(SUB_MAP[state.fmt].label)}</div>
+          <h2>${esc(feat.titulo)}</h2>
+          <p style="font-size:12.8px;color:var(--muted);font-weight:600;margin-bottom:6px;">${esc(feat.autor)} • ${esc(feat.eixo)}</p>
+          <p>${esc(feat.porque)}</p>
+          <div class="rec-hook" style="margin-top:8px;"><strong>Como usar na prova/redação:</strong> ${esc(feat.gancho)}</div>
+        </div>
+        <div>
+          <button type="button" class="btn-copy" id="spot-copy" style="padding:10px 16px;font-size:13px;">Copiar repertório</button>
+        </div>
+      `;
+      $("spot-copy").onclick = () => copySnippet(feat);
+    }
+
+    function renderDiscFilterState() {
+      const discRow = $("disc-filters");
+      discRow.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.disc === state.disc);
+      });
+    }
+
+    function buildFilters() {
+      const discRow = $("disc-filters");
+      DISCIPLINAS.forEach((d) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `chip ${d === state.disc ? "selected" : ""}`;
+        b.dataset.disc = d;
+        b.textContent = d;
+        b.onclick = () => {
+          state.disc = d;
+          renderDiscFilterState();
+          renderCards();
+        };
+        discRow.appendChild(b);
+      });
+
+      $("search-input").oninput = (e) => {
+        state.q = e.target.value.toLowerCase().trim();
+        renderCards();
+      };
+    }
+
+    function renderCards() {
+      const grid = $("cards-grid");
+      const inSection = INDICACOES.filter((item) => item.formato === state.fmt);
+      const list = inSection.filter((item) => {
+        if (state.disc !== "Todas" && !item.disciplinas.includes(state.disc)) return false;
+        if (state.q) {
+          const hay = `${item.titulo} ${item.autor} ${item.eixo} ${(item.temas || []).join(" ")} ${item.porque} ${item.gancho} ${item.disciplinas.join(" ")}`.toLowerCase();
+          if (!hay.includes(state.q)) return false;
+        }
+        return true;
+      });
+
+      const subLabel = SUB_MAP[state.fmt].label;
+      $("result-counter").textContent = `Mostrando ${list.length} de ${inSection.length} em ${subLabel}`;
+      grid.innerHTML = "";
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Nenhuma indicação encontrada em ${esc(subLabel)} com esse filtro. Tente limpar a busca ou escolher outra disciplina.</div>`;
+        return;
+      }
+
+      list.forEach((item) => {
+        const f = SUB_MAP[item.formato];
+        const card = document.createElement("article");
+        card.className = "rec-card";
+        card.innerHTML = `
+          <div class="rec-top">
+            <span class="fmt-badge ${f.cls}">${esc(f.short)}</span>
+            ${item.classificacao ? `<span class="class-badge">Classif.: ${esc(item.classificacao)}</span>` : ""}
+          </div>
+          <h3 class="rec-title">${esc(item.titulo)}</h3>
+          <div class="rec-meta">${esc(item.autor)} • ${esc(item.eixo)}</div>
+          <p class="rec-why">${esc(item.porque)}</p>
+          <div class="rec-hook"><strong>Gancho de redação/prova:</strong> ${esc(item.gancho)}</div>
+          ${item.temas && item.temas.length ? `<div class="tema-row">${item.temas.map((t) => `<button type="button" class="tema-chip" data-tema="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : ""}
+          <div class="disc-row">
+            ${item.disciplinas.map((d) => `<span class="disc-tag">${esc(d)}</span>`).join("")}
+          </div>
+          <div class="rec-actions">
+            <button type="button" class="btn-copy">Copiar repertório</button>
+          </div>
+        `;
+        card.querySelector(".btn-copy").onclick = () => copySnippet(item);
+        card.querySelectorAll(".tema-chip").forEach((tc) => {
+          tc.onclick = () => {
+            const val = tc.dataset.tema || "";
+            $("search-input").value = val;
+            state.q = val.toLowerCase().trim();
+            renderCards();
+          };
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    renderSubmenuNav();
+    renderSectionHeader();
+    renderSpotlight();
+    buildFilters();
+    renderCards();
+  </script>
+</body>
+</html>
