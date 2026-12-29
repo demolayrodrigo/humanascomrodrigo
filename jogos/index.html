@@ -5253,13 +5253,24 @@
     /* ===== JOGO 17: DUELO DE CONCEITOS ===== */
     let dueloHits = 0, dueloTries = 0, dueloStreak = 0, dgAnswered = false;
     function initDueloGloss() {
+      const code=new URLSearchParams(location.search).get('aula');
+      if(code && v40Pool('all').filter(x=>x.m===code).length>=4){
+        const sel=document.getElementById('duelo-disc');
+        sel.options[0].textContent='Aula '+code;
+        if(!sel.querySelector('[value="global"]'))sel.add(new Option('Todas as disciplinas','global'));
+      }
       dueloHits = 0; dueloTries = 0; dueloStreak = 0;
       nextDuelo();
     }
     function nextDuelo() {
       dgAnswered = false;
       const disc = document.getElementById('duelo-disc').value;
-      const pool = v40Pool(disc);
+      let pool = v40Pool(disc==='global'?'all':disc);
+      const code=new URLSearchParams(location.search).get('aula');
+      if(code && disc==='all'){
+        const local=pool.filter(x=>x.m===code);
+        if(local.length>=4)pool=local;
+      }
       if (pool.length < 4) return;
       const target = v40Pick(pool);
       const samePool = pool.filter(x => x.d === target.d && x.t !== target.t);
