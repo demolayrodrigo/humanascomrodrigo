@@ -1,0 +1,37 @@
+name: Atualizar referências da V60
+on:
+  push:
+    branches: [preparo-v60-b27ee0a]
+    paths: ['.github/workflows/ajuste-cache-v60.yml']
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 19b4aabfce1b55f347dced5e76ac0dc1de461b38
+      - name: Atualizar somente as referências aos dois scripts modificados
+        run: |
+          set -eu
+          git switch -c portal-v60-cache
+          python3 - <<'PY'
+          from pathlib import Path
+          assert 'Próximo passo' in Path('assets/hcr55.js').read_text()
+          n=0
+          for p in Path('.').rglob('index.html'):
+              src=p.read_text()
+              out=src.replace('assets/hcr55.js"','assets/hcr55.js?v=60"').replace('./banco_questoes.js"','./banco_questoes.js?v=60"')
+              if out!=src:
+                  assert out.replace('?v=60"','"')==src
+                  p.write_text(out)
+                  n+=1
+          assert n==147,n
+          assert 'banco_questoes.js?v=60' in Path('simulados/index.html').read_text()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Atualiza o cache do painel e do banco de questões na V60'
+          git push origin portal-v60-cache
