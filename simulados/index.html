@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Simulados — HUMANAS COM RODRIGO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F5EE;
+      --surface: #FFFFFF;
+      --surface-alt: #F1ECE1;
+      --navy: #1E3A5F;
+      --navy-dark: #142842;
+      --navy-soft: #E8EEF5;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --text: #1F2937;
+      --muted: #5B6472;
+      --border: #DDD5C4;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(30, 58, 95, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 40, 66, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--amber);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 15px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--amber);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-links a.pill-amber {
+      background: var(--amber);
+      color: #0F172A;
+      font-weight: 800;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,119,6,0.28) 0%, rgba(217,119,6,0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: #E2E8F0;
+      font-size: 15px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-size: 13px;
+      color: #F1F5F9;
+    }
+    .hero-stats strong { color: #FCD34D; font-size: 15px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      color: var(--navy);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    
+    .fed-info-card {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .fed-info-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .fed-info-header strong { color: var(--navy); font-size: 15px; }
+    .fed-pill-sisu { background: #E0F2FE; color: #0369A1; border-color: #BAE6FD; }
+    .fed-pill-proprio { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .fed-pill-seriado { background: #EDE9FE; color: #5B21B6; border-color: #DDD6FE; }
+    .fed-pill-misto { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
+    .transparency-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: #FFFBEB;
+      border: 1px dashed #D97706;
+      border-radius: 8px;
+      font-size: 12.3px;
+      color: #78350F;
+      line-height: 1.45;
+    }
+
+    /* Setup Grid */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      background: var(--surface-alt);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--navy);
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .mode-btn:hover { border-color: var(--amber); background: #fff; }
+    .mode-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .mode-btn .m-title { display: block; font-weight: 800; font-size: 14px; }
+    .mode-btn .m-sub { display: block; font-size: 12px; opacity: 0.8; margin-top: 2px; }
+
+    .field-group { margin-bottom: 18px; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: var(--navy); }
+    .chip.selected {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: #92400E;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      max-width: 560px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid var(--amber);
+      border-color: var(--amber);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      margin-top: 14px;
+    }
+
+    .availability-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--navy-soft);
+      border: 1px solid #C8D6E8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 20px;
+    }
+    .availability-text {
+      font-size: 14px;
+      color: var(--navy-dark);
+    }
+    .availability-text strong { font-size: 17px; color: var(--navy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--amber); color: #0F172A; }
+    .btn-primary:hover:not(:disabled) { background: #B45309; color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-alt); }
+
+    /* Runner Header */
+    .runner-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 40;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .progress-wrap {
+      flex: 1 1 200px;
+      min-width: 180px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .timer-pill.warn { background: #B45309; }
+    .timer-pill.danger { background: var(--err); }
+
+    /* Question Navigator Grid */
+    .q-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .q-dot.current { border-color: var(--navy); box-shadow: 0 0 0 2px var(--amber); }
+    .q-dot.answered { background: var(--navy-soft); border-color: var(--navy); }
+    .q-dot.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .q-dot.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    /* Active Question Card */
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .badge-banca { background: var(--amber-light); color: #92400E; border-color: #FCD34D; }
+    .badge-disc { background: var(--navy-soft); color: var(--navy); border-color: #C8D6E8; }
+
+    .q-stem {
+      font-size: 16px;
+      line-height: 1.65;
+      margin: 0 0 18px;
+      white-space: pre-line;
+      color: #111827;
+    }
+    .opt-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text);
+      transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--bg);
+    }
+    .opt-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .opt-btn.selected {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--navy);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .opt-btn.correct .opt-letter { background: var(--ok); color: #fff; }
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+    .opt-btn.wrong .opt-letter { background: var(--err); color: #fff; }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border-left: 4px solid var(--navy);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .exp-box strong { color: var(--navy); }
+    .exp-box.is-ok { background: #F0FDF4; border-left-color: var(--ok); }
+    .exp-box.is-err { background: #FEF2F2; border-left-color: var(--err); }
+
+    .runner-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Results */
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    .score-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 8px solid rgba(252,211,77,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.06);
+    }
+    .score-pct { font-size: 30px; font-weight: 800; line-height: 1; color: #FCD34D; }
+    .score-frac { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+    .result-hero h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      margin-top: 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .bar-bg {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+    }
+    .bar-fill.high { background: var(--ok); }
+    .bar-fill.mid { background: var(--amber); }
+    .bar-fill.low { background: var(--err); }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .review-item.ok { border-left: 5px solid var(--ok); }
+    .review-item.err { border-left: 5px solid var(--err); }
+    .review-item.blank { border-left: 5px solid #94A3B8; }
+    .review-opts {
+      list-style: none;
+      margin: 10px 0;
+      padding: 0;
+      font-size: 13.5px;
+    }
+    .review-opts li {
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .review-opts li.is-ans { background: var(--ok-bg); color: #14532D; font-weight: 700; }
+    .review-opts li.is-wrong { background: var(--err-bg); color: #7F1D1D; text-decoration: line-through; }
+
+    .hidden { display: none !important; }
+
+    .site-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 24px 20px; }
+      .card { padding: 18px; }
+      .result-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .stat-row { grid-template-columns: 120px 1fr 64px; gap: 8px; font-size: 12.5px; }
+      .runner-bar { top: 0; position: static; }
+    }
+
+    /* Print styling */
+    @media print {
+      body { background: #fff; color: #000; font-size: 11pt; }
+      .topbar, .no-print, .runner-bar, .q-grid, .runner-actions, .site-footer { display: none !important; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .card, .review-item, .result-hero { box-shadow: none; border: 1px solid #ccc; }
+      .result-hero { background: #fff !important; color: #000 !important; }
+      .score-pct { color: #000 !important; }
+      .print-only-header { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #1E3A5F; padding-bottom: 8px; }
+    }
+    .print-only-header { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>HUMANAS COM RODRIGO</a>
+      <nav class="nav-links">
+        <a href="../index.html">Menu Total</a>
+        <a href="../jogos/index.html">Arena de Jogos</a>
+        <a href="./index.html" class="pill-amber">Simulados</a>
+        <a href="../infograficos/">Infográficos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-only-header">
+      <strong>HUMANAS COM RODRIGO • Gerador de Simulados</strong><br>
+      <span id="print-subtitle"></span><br>
+      <small>Professor Rodrigo • @professorrodrigo_cn • humanascomrodrigo.netlify.app</small>
+    </div>
+
+    <!-- SETUP VIEW -->
+    <section id="view-setup">
+      <div class="hero">
+        <span class="hero-kicker">Central de Provas e Revisão</span>
+        <h1>Gerador de Simulados</h1>
+        <p>Monte simulados personalizados em segundos com o banco completo do portal — por assunto, período histórico, disciplina, banca ou prova geral — com correção comentada e versão pronta para imprimir.</p>
+        <div class="hero-stats">
+          <div><strong id="stat-total-q">7.418</strong> questões objetivas</div>
+          <div><strong id="stat-total-m">145</strong> módulos / assuntos</div>
+          <div><strong>7</strong> disciplinas de Humanas</div>
+          <div><strong>69</strong> federais no seletor • <strong>17</strong> estilos/bancas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. Escolha o recorte do simulado</h2>
+        <div class="mode-tabs" id="mode-tabs">
+          <button type="button" class="mode-btn active" data-mode="geral">
+            <span class="m-title">Geral</span>
+            <span class="m-sub">Mistura todas as disciplinas</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="disciplina">
+            <span class="m-title">Por Disciplina</span>
+            <span class="m-sub">Escolha 1 ou mais matérias</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="eixo">
+            <span class="m-title">Período / Eixo</span>
+            <span class="m-sub">Ex.: Antiguidade, Era Vargas</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="modulo">
+            <span class="m-title">Módulo / Assunto</span>
+            <span class="m-sub">Foco em uma aula específica</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="federal">
+            <span class="m-title">Universidade Federal</span>
+            <span class="m-sub">Todas as 69 federais</span>
+          </button>
+        </div>
+
+        <!-- Dynamic filters -->
+        <div id="filter-disciplina" class="field-group hidden">
+          <span class="field-label">Selecione as disciplinas:</span>
+          <div class="chip-row" id="disc-chips"></div>
+        </div>
+
+        <div id="filter-eixo" class="field-group hidden">
+          <label class="field-label" for="eixo-select">Selecione o período histórico ou eixo temático:</label>
+          <select id="eixo-select"></select>
+        </div>
+
+        <div id="filter-modulo" class="field-group hidden">
+          <label class="field-label" for="mod-search">Filtrar módulo (código ou palavra-chave):</label>
+          <input type="text" id="mod-search" placeholder="Ex.: Revolução Francesa, B12, Kant, Cartografia..." style="margin-bottom:8px;">
+          <select id="mod-select" size="1"></select>
+        </div>
+
+        <div id="filter-federal" class="field-group hidden">
+          <label class="field-label" for="fed-search">Escolha a universidade federal alvo (69 instituições agrupadas por região):</label>
+          <input type="text" id="fed-search" placeholder="Buscar por sigla, nome ou estado — ex.: UFG, UnB, UFRGS, Bahia, MG..." style="margin-bottom:8px;">
+          <select id="fed-select" size="1"></select>
+          <div id="fed-info" class="fed-info-card"></div>
+          <div class="transparency-note">
+            <strong>Transparência sobre o banco de questões:</strong> este portal reúne <strong>7.418 questões objetivas inéditas/adaptadas</strong>: as 7.250 do banco base (<em>Base, ENEM, UFG/UFU, FUVEST e UNICAMP</em>) + <strong>168 questões inéditas</strong> em 12 bancas adicionais (<em>UFPR, UFRGS, UFSC, UNESP, UERJ, UEG, UnB/Cebraspe [Certo/Errado], UFJF/PISM, UFPA, UFGD/UFMS, UECE e UEL/UEM</em>). Elas <strong>não</strong> são cadernos anteriores literais de cada universidade federal. Ao escolher uma federal, o gerador sugere automaticamente os estilos mais compatíveis com o formato de ingresso dela — e você pode ajustar os botões abaixo livremente.
+          </div>
+          <small style="display:block;margin-top:6px;color:var(--muted);font-size:11.8px;">
+            Base: 69 universidades federais em atividade (Censo da Educação Superior / Inep). As 5 novas federais sancionadas em 2026 (Unind, UFEsporte, UFFN, UFCI/MG e UFCI/RJ) ainda estão em fase de implantação.
+          </small>
+        </div>
+
+        <div id="filter-banca-row" class="field-group">
+          <span class="field-label">Estilo / nível das questões do banco <small style="font-weight:500;color:var(--muted);">(deixe todas marcadas para prova mista)</small>:</span>
+          <div class="chip-row" id="banca-chips"></div>
+        </div>
+
+        <div class="options-grid">
+          <div class="field-group" style="margin-bottom:0;">
+            <span class="field-label">2. Quantidade de questões</span>
+            <div class="chip-row" id="qty-chips">
+              <button type="button" class="chip" data-qty="10">10</button>
+              <button type="button" class="chip selected" data-qty="15">15</button>
+              <button type="button" class="chip" data-qty="20">20</button>
+              <button type="button" class="chip" data-qty="30">30</button>
+              <button type="button" class="chip" data-qty="45">45</button>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <span class="field-label">3. Cronômetro opcional</span>
+            <div class="chip-row" id="timer-chips">
+              <button type="button" class="chip selected" data-min="0">Sem tempo</button>
+              <button type="button" class="chip" data-min="2">2 min/q</button>
+              <button type="button" class="chip" data-min="3">3 min/q</button>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <span class="field-label">4. Correção</span>
+            <div class="chip-row" id="feedback-chips">
+              <button type="button" class="chip selected" data-fb="prova">Modo Prova</button>
+              <button type="button" class="chip" data-fb="treino">Correção imediata</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="availability-bar">
+          <div class="availability-text">
+            Pool disponível neste recorte: <strong id="pool-count">0</strong> questões
+            <div id="pool-hint" style="font-size:12.5px;color:var(--muted);"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="btn-print-blank" title="Imprimir prova em branco com gabarito ao final">🖨️ Gerar Prova p/ Impressão</button>
+            <button type="button" class="btn btn-primary" id="btn-start">▶ Iniciar Simulado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUNNER VIEW -->
+    <section id="view-runner" class="hidden">
+      <div class="runner-bar no-print">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="run-label">Questão 1 de 15</span>
+            <span id="run-answered">0 respondidas</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="run-progress"></div></div>
+        </div>
+        <div id="timer-display" class="timer-pill hidden">00:00</div>
+        <button type="button" class="btn btn-navy" id="btn-finish">Encerrar e Corrigir</button>
+      </div>
+
+      <div class="q-grid no-print" id="q-grid"></div>
+
+      <div class="card" id="question-card">
+        <div class="q-badges" id="q-badges"></div>
+        <p class="q-stem" id="q-stem"></p>
+        <ul class="opt-list" id="q-opts"></ul>
+        <div id="q-exp" class="exp-box hidden"></div>
+
+        <div class="runner-actions no-print">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-ghost" id="btn-prev">← Anterior</button>
+            <button type="button" class="btn btn-navy" id="btn-next">Próxima →</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-abort">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="hidden">
+      <div class="result-hero">
+        <div class="score-ring">
+          <span class="score-pct" id="res-pct">0%</span>
+          <span class="score-frac" id="res-frac">0 / 0</span>
+        </div>
+        <div>
+          <h2 id="res-headline">Resultado do Simulado</h2>
+          <p id="res-sub" style="margin:0;color:#E2E8F0;font-size:14.5px;"></p>
+          <div class="result-meta" id="res-meta"></div>
+        </div>
+      </div>
+
+      <div class="card no-print" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-primary" id="btn-new-sim">↺ Novo Simulado</button>
+          <button type="button" class="btn btn-navy" id="btn-retry-wrong">Refazer Erros</button>
+          <button type="button" class="btn btn-ghost" id="btn-print-results">🖨️ Imprimir / Salvar PDF</button>
+        </div>
+        <div class="chip-row" id="review-filter">
+          <button type="button" class="chip selected" data-rf="all">Todas</button>
+          <button type="button" class="chip" data-rf="wrong">Erros</button>
+          <button type="button" class="chip" data-rf="ok">Acertos</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Desempenho por Disciplina</h3>
+        <div id="breakdown-disc"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Desempenho por Estilo / Nível</h3>
+        <div id="breakdown-banca" class="chip-row"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Revisão Comentada</h3>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer no-print">
+      Professor Rodrigo • @professorrodrigo_cn • humanascomrodrigo.netlify.app
+    </footer>
+  </main>
+
+  <script src="./banco_questoes.js"></script>
+  <script>
+    (function () {
+      const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const DISC = window.SIMULADOS_DISCIPLINAS || {};
+      const MODS = window.SIMULADOS_MODULOS || []; // [code, disc, title, eixo]
+      const BANCAS = window.SIMULADOS_BANCAS || [];
+      const BANK = window.BANCO_QUESTOES || [];
+      const FEDERAIS = [["UFAM","AM","Norte","Universidade Federal do Amazonas","proprio","SiSU/ENEM e Processo Seletivo Contínuo (PSC) / próprio",["ENEM","UFG / UFU"]],["UFAC","AC","Norte","Universidade Federal do Acre","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIFAP","AP","Norte","Universidade Federal do Amapá","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFPA","PA","Norte","Universidade Federal do Pará","proprio","SiSU/ENEM e Processo Seletivo próprio (PS UFPA)",["UFPA","ENEM","UFG / UFU"]],["UFRA","PA","Norte","Universidade Federal Rural da Amazônia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFOPA","PA","Norte","Universidade Federal do Oeste do Pará","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIFESSPA","PA","Norte","Universidade Federal do Sul e Sudeste do Pará","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIR","RO","Norte","Universidade Federal de Rondônia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRR","RR","Norte","Universidade Federal de Roraima","proprio","SiSU/ENEM e Vestibular próprio (incluindo prova integral e seriado)",["ENEM","UFG / UFU"]],["UFT","TO","Norte","Universidade Federal do Tocantins","proprio","SiSU/ENEM e Vestibular próprio (UFT)",["ENEM","UFG / UFU"]],["UFNT","TO","Norte","Universidade Federal do Norte do Tocantins","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFAL","AL","Nordeste","Universidade Federal de Alagoas","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFBA","BA","Nordeste","Universidade Federal da Bahia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRB","BA","Nordeste","Universidade Federal do Recôncavo da Bahia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFOB","BA","Nordeste","Universidade Federal do Oeste da Bahia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFSB","BA","Nordeste","Universidade Federal do Sul da Bahia","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFC","CE","Nordeste","Universidade Federal do Ceará","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFCA","CE","Nordeste","Universidade Federal do Cariri","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNILAB","CE/BA","Nordeste","Universidade da Integração Internacional da Lusofonia Afro-Brasileira","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFMA","MA","Nordeste","Universidade Federal do Maranhão","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFPB","PB","Nordeste","Universidade Federal da Paraíba","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFCG","PB","Nordeste","Universidade Federal de Campina Grande","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFPE","PE","Nordeste","Universidade Federal de Pernambuco","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRPE","PE","Nordeste","Universidade Federal Rural de Pernambuco","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFAPE","PE","Nordeste","Universidade Federal do Agreste de Pernambuco","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIVASF","PE/BA/PI","Nordeste","Universidade Federal do Vale do São Francisco","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFPI","PI","Nordeste","Universidade Federal do Piauí","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFDPar","PI","Nordeste","Universidade Federal do Delta do Parnaíba","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRN","RN","Nordeste","Universidade Federal do Rio Grande do Norte","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFERSA","RN","Nordeste","Universidade Federal Rural do Semi-Árido","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFS","SE","Nordeste","Universidade Federal de Sergipe","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UnB","DF","Centro-Oeste","Universidade de Brasília","proprio","Vestibular próprio (Cebraspe — Certo/Errado), PAS seriado e acesso ENEM",["UnB / Cebraspe","FUVEST","UNICAMP"]],["UFG","GO","Centro-Oeste","Universidade Federal de Goiás","proprio","SiSU/ENEM e Vestibular próprio (Instituto Verbena/UFG)",["UFG / UFU","ENEM"]],["UFCAT","GO","Centro-Oeste","Universidade Federal de Catalão","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFJ","GO","Centro-Oeste","Universidade Federal de Jataí","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFMT","MT","Centro-Oeste","Universidade Federal de Mato Grosso","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFR","MT","Centro-Oeste","Universidade Federal de Rondonópolis","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFMS","MS","Centro-Oeste","Universidade Federal de Mato Grosso do Sul","proprio","SiSU/ENEM e Vestibular / PASSE próprios",["UFGD / UFMS","UFG / UFU","ENEM"]],["UFGD","MS","Centro-Oeste","Universidade Federal da Grande Dourados","proprio","SiSU/ENEM e Vestibular próprio (PSV/UFGD)",["UFGD / UFMS","UFG / UFU","ENEM"]],["UFES","ES","Sudeste","Universidade Federal do Espírito Santo","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFMG","MG","Sudeste","Universidade Federal de Minas Gerais","sisu","Ingresso principal via ENEM / SiSU",["ENEM","FUVEST"]],["UFOP","MG","Sudeste","Universidade Federal de Ouro Preto","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFU","MG","Sudeste","Universidade Federal de Uberlândia","proprio","SiSU/ENEM e Vestibular próprio UFU (duas fases)",["UFG / UFU","FUVEST","UNICAMP"]],["UFV","MG","Sudeste","Universidade Federal de Viçosa","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFLA","MG","Sudeste","Universidade Federal de Lavras","seriado","SiSU/ENEM e Processo Seletivo de Avaliação Seriada (PAS)",["ENEM","UFG / UFU"]],["UFJF","MG","Sudeste","Universidade Federal de Juiz de Fora","seriado","SiSU/ENEM e PISM (Programa de Ingresso Seletivo Misto)",["UFJF / PISM","ENEM","UFG / UFU"]],["UFSJ","MG","Sudeste","Universidade Federal de São João del-Rei","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFTM","MG","Sudeste","Universidade Federal do Triângulo Mineiro","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFVJM","MG","Sudeste","Universidade Federal dos Vales do Jequitinhonha e Mucuri","seriado","SiSU/ENEM e SASI (avaliação seriada)",["ENEM","UFG / UFU"]],["UNIFAL-MG","MG","Sudeste","Universidade Federal de Alfenas","proprio","SiSU/ENEM e processos próprios específicos",["ENEM","UFG / UFU"]],["UNIFEI","MG","Sudeste","Universidade Federal de Itajubá","seriado","SiSU/ENEM e Processo Seletivo Seriado",["ENEM","UFG / UFU"]],["UFRJ","RJ","Sudeste","Universidade Federal do Rio de Janeiro","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFF","RJ","Sudeste","Universidade Federal Fluminense","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIRIO","RJ","Sudeste","Universidade Federal do Estado do Rio de Janeiro","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRRJ","RJ","Sudeste","Universidade Federal Rural do Rio de Janeiro","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFSCar","SP","Sudeste","Universidade Federal de São Carlos","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIFESP","SP","Sudeste","Universidade Federal de São Paulo","misto","SiSU/ENEM e Vestibular Misto próprio (ex.: Medicina, Letras)",["FUVEST","UNICAMP","ENEM"]],["UFABC","SP","Sudeste","Universidade Federal do ABC","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFPR","PR","Sul","Universidade Federal do Paraná","proprio","Vestibular próprio em 2 fases e ENEM/SiSU",["UFPR","FUVEST","UNICAMP"]],["UTFPR","PR","Sul","Universidade Tecnológica Federal do Paraná","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNILA","PR","Sul","Universidade Federal da Integração Latino-Americana","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFSC","SC","Sul","Universidade Federal de Santa Catarina","proprio","Vestibular Unificado próprio e ENEM/SiSU",["UFSC","FUVEST","ENEM"]],["UFFS","SC/PR/RS","Sul","Universidade Federal da Fronteira Sul","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFRGS","RS","Sul","Universidade Federal do Rio Grande do Sul","proprio","Vestibular próprio (COPERSE) e ENEM/SiSU",["UFRGS","FUVEST","ENEM"]],["UFSM","RS","Sul","Universidade Federal de Santa Maria","proprio","Vestibular próprio / PSS e ENEM/SiSU",["ENEM","UFG / UFU"]],["UFPel","RS","Sul","Universidade Federal de Pelotas","sisu","Ingresso principal via ENEM / SiSU (e PAVE seriado)",["ENEM"]],["FURG","RS","Sul","Universidade Federal do Rio Grande","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UFCSPA","RS","Sul","Universidade Federal de Ciências da Saúde de Porto Alegre","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]],["UNIPAMPA","RS","Sul","Universidade Federal do Pampa","sisu","Ingresso principal via ENEM / SiSU",["ENEM"]]];
+      const REGIOES_ORDEM = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
+      const TIPO_LABEL = {
+        sisu: ['SiSU / ENEM', 'fed-pill-sisu'],
+        proprio: ['SiSU + Vestibular Próprio', 'fed-pill-proprio'],
+        seriado: ['SiSU + Processo Seriado', 'fed-pill-seriado'],
+        misto: ['SiSU + Vestibular Misto', 'fed-pill-misto'],
+      };
+
+      // State
+      let state = {
+        mode: 'geral',
+        selectedDiscs: new Set(Object.keys(DISC)),
+        selectedEixo: '',
+        selectedModIdx: 0,
+        selectedFedIdx: FEDERAIS.findIndex((f) => f[0] === 'UFG'),
+        selectedBancas: new Set(BANCAS),
+        qty: 15,
+        minPerQ: 0,
+        feedback: 'prova', // 'prova' | 'treino'
+        // Active run
+        exam: [],
+        examTitle: '',
+        answers: [],
+        curIdx: 0,
+        startTime: 0,
+        timerId: null,
+        remainingSec: 0,
+        elapsedSec: 0,
+        reviewFilter: 'all',
+        lastWrong: [],
+        printBlankMode: false,
+      };
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+      // Populate stats
+      $('stat-total-q').textContent = BANK.length.toLocaleString('pt-BR');
+      $('stat-total-m').textContent = MODS.length.toLocaleString('pt-BR');
+
+      // Build discipline chips
+      const discChipsEl = $('disc-chips');
+      Object.entries(DISC).forEach(([code, name]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip selected';
+        b.dataset.disc = code;
+        b.textContent = name;
+        b.onclick = () => {
+          if (state.selectedDiscs.has(code) && state.selectedDiscs.size > 1) {
+            state.selectedDiscs.delete(code);
+            b.classList.remove('selected');
+          } else {
+            state.selectedDiscs.add(code);
+            b.classList.add('selected');
+          }
+          updatePool();
+        };
+        discChipsEl.appendChild(b);
+      });
+
+      // Build eixo select grouped by discipline
+      const eixosByDisc = {};
+      MODS.forEach(([code, d, title, eixo]) => {
+        const key = `${d}::${eixo}`;
+        if (!eixosByDisc[d]) eixosByDisc[d] = new Set();
+        eixosByDisc[d].add(eixo);
+      });
+      const eixoSel = $('eixo-select');
+      Object.entries(DISC).forEach(([d, dName]) => {
+        const og = document.createElement('optgroup');
+        og.label = dName;
+        Array.from(eixosByDisc[d] || []).forEach((eixo) => {
+          const opt = document.createElement('option');
+          opt.value = `${d}::${eixo}`;
+          opt.textContent = `${dName} — ${eixo}`;
+          og.appendChild(opt);
+        });
+        eixoSel.appendChild(og);
+      });
+      state.selectedEixo = eixoSel.value;
+      eixoSel.onchange = () => {
+        state.selectedEixo = eixoSel.value;
+        updatePool();
+      };
+
+      // Build module select with live search
+      const modSel = $('mod-select');
+      function renderModOptions(filterText) {
+        const q = (filterText || '').toLowerCase().trim();
+        modSel.innerHTML = '';
+        let firstVal = null;
+        MODS.forEach(([code, d, title, eixo], idx) => {
+          const hay = `${code} ${DISC[d]} ${title} ${eixo}`.toLowerCase();
+          if (q && !hay.includes(q)) return;
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `[${code}] ${DISC[d]} — ${title}`;
+          modSel.appendChild(opt);
+          if (firstVal === null) firstVal = idx;
+        });
+        if (firstVal !== null) {
+          modSel.value = String(firstVal);
+          state.selectedModIdx = firstVal;
+        }
+        updatePool();
+      }
+      $('mod-search').oninput = (e) => renderModOptions(e.target.value);
+      modSel.onchange = () => {
+        state.selectedModIdx = Number(modSel.value);
+        updatePool();
+      };
+
+      // Build banca chips
+      const bancaChipsEl = $('banca-chips');
+      BANCAS.forEach((banca) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip selected';
+        b.dataset.banca = banca;
+        b.textContent = banca;
+        b.onclick = () => {
+          if (state.selectedBancas.has(banca) && state.selectedBancas.size > 1) {
+            state.selectedBancas.delete(banca);
+            b.classList.remove('selected');
+          } else {
+            state.selectedBancas.add(banca);
+            b.classList.add('selected');
+          }
+          updatePool();
+        };
+        bancaChipsEl.appendChild(b);
+      });
+
+      // Mode tabs
+      document.querySelectorAll('#mode-tabs .mode-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('#mode-tabs .mode-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          $('filter-disciplina').classList.toggle('hidden', state.mode !== 'disciplina');
+          $('filter-eixo').classList.toggle('hidden', state.mode !== 'eixo');
+          $('filter-modulo').classList.toggle('hidden', state.mode !== 'modulo');
+          $('filter-federal').classList.toggle('hidden', state.mode !== 'federal');
+          if (state.mode === 'federal') applyFederalPreset(state.selectedFedIdx);
+          updatePool();
+        };
+      });
+
+      // Quantity, Timer, Feedback chips
+      function wireSingleChipGroup(containerId, attr, cb) {
+        const el = $(containerId);
+        el.querySelectorAll('.chip').forEach((c) => {
+          c.onclick = () => {
+            el.querySelectorAll('.chip').forEach((x) => x.classList.remove('selected'));
+            c.classList.add('selected');
+            cb(c.dataset[attr]);
+          };
+        });
+      }
+      wireSingleChipGroup('qty-chips', 'qty', (v) => { state.qty = Number(v); updatePool(); });
+      wireSingleChipGroup('timer-chips', 'min', (v) => { state.minPerQ = Number(v); });
+      wireSingleChipGroup('feedback-chips', 'fb', (v) => { state.feedback = v; });
+
+      // Filtering pool
+      function getFilteredPool() {
+        return BANK.filter((item) => {
+          const mod = MODS[item.m];
+          const d = mod[1];
+          const eixo = mod[3];
+          if (!state.selectedBancas.has(item.b)) return false;
+          if (state.mode === 'disciplina' && !state.selectedDiscs.has(d)) return false;
+          if (state.mode === 'eixo' && `${d}::${eixo}` !== state.selectedEixo) return false;
+          if (state.mode === 'modulo' && item.m !== state.selectedModIdx) return false;
+          return true;
+        });
+      }
+
+      function buildExamTitle(count) {
+        if (state.mode === 'geral') return `Simulado Geral (${count} questões)`;
+        if (state.mode === 'disciplina') {
+          const names = Array.from(state.selectedDiscs).map((c) => DISC[c]);
+          return `Simulado • ${names.join(', ')} (${count} questões)`;
+        }
+        if (state.mode === 'eixo') {
+          const [d, eixo] = state.selectedEixo.split('::');
+          return `Simulado • ${DISC[d]}: ${eixo} (${count} questões)`;
+        }
+        if (state.mode === 'modulo') {
+          const m = MODS[state.selectedModIdx];
+          return `Simulado • [${m[0]}] ${m[2]} (${count} questões)`;
+        }
+        if (state.mode === 'federal') {
+          const f = FEDERAIS[state.selectedFedIdx];
+          return `Simulado Meta ${f[0]} (${f[1]}) — ${count} questões • Estilo: ${Array.from(state.selectedBancas).join(', ')}`;
+        }
+        return `Simulado por Estilo • ${Array.from(state.selectedBancas).join(', ')} (${count} questões)`;
+      }
+
+      function updatePool() {
+        const pool = getFilteredPool();
+        $('pool-count').textContent = pool.length.toLocaleString('pt-BR');
+        const actual = Math.min(state.qty, pool.length);
+        const hint = $('pool-hint');
+        if (pool.length === 0) {
+          hint.textContent = 'Nenhuma questão encontrada para essa combinação de filtros.';
+        } else if (pool.length < state.qty) {
+          hint.textContent = `O simulado usará todas as ${actual} questões disponíveis neste recorte.`;
+        } else {
+          hint.textContent = `Serão sorteadas ${actual} questões de forma equilibrada.`;
+        }
+        $('btn-start').disabled = pool.length === 0;
+        $('btn-print-blank').disabled = pool.length === 0;
+      }
+
+      // Fisher-Yates shuffle
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Balanced sample across disciplines when in 'geral' or multi-discipline
+      function pickExam(pool, qty) {
+        if (pool.length <= qty) return shuffle(pool);
+        if (state.mode === 'geral' || (state.mode === 'disciplina' && state.selectedDiscs.size > 1) || state.mode === 'banca' || state.mode === 'federal') {
+          const groups = {};
+          pool.forEach((q) => {
+            const d = MODS[q.m][1];
+            if (!groups[d]) groups[d] = [];
+            groups[d].push(q);
+          });
+          Object.keys(groups).forEach((k) => { groups[k] = shuffle(groups[k]); });
+          const keys = shuffle(Object.keys(groups));
+          const picked = [];
+          let round = 0;
+          while (picked.length < qty) {
+            let added = false;
+            for (const k of keys) {
+              if (picked.length >= qty) break;
+              if (round < groups[k].length) {
+                picked.push(groups[k][round]);
+                added = true;
+              }
+            }
+            if (!added) break;
+            round++;
+          }
+          return shuffle(picked);
+        }
+        return shuffle(pool).slice(0, qty);
+      }
+
+      function showView(name) {
+        $('view-setup').classList.toggle('hidden', name !== 'setup');
+        $('view-runner').classList.toggle('hidden', name !== 'runner');
+        $('view-results').classList.toggle('hidden', name !== 'results');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(Math.max(0, sec) / 60);
+        const s = Math.max(0, sec) % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function stopTimer() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startExam(customPool, customTitle) {
+        const pool = customPool || getFilteredPool();
+        if (!pool.length) return;
+        const qty = customPool ? pool.length : Math.min(state.qty, pool.length);
+        state.exam = customPool ? shuffle(pool) : pickExam(pool, qty);
+        state.examTitle = customTitle || buildExamTitle(state.exam.length);
+        state.answers = new Array(state.exam.length).fill(null);
+        state.curIdx = 0;
+        state.startTime = Date.now();
+        state.elapsedSec = 0;
+        state.printBlankMode = false;
+
+        stopTimer();
+        const timerEl = $('timer-display');
+        if (state.minPerQ > 0) {
+          state.remainingSec = state.exam.length * state.minPerQ * 60;
+          timerEl.classList.remove('hidden', 'warn', 'danger');
+          timerEl.textContent = formatTime(state.remainingSec);
+          state.timerId = setInterval(() => {
+            state.remainingSec--;
+            timerEl.textContent = formatTime(state.remainingSec);
+            if (state.remainingSec <= 120) timerEl.classList.add('warn');
+            if (state.remainingSec <= 30) timerEl.classList.add('danger');
+            if (state.remainingSec <= 0) {
+              stopTimer();
+              finishExam(true);
+            }
+          }, 1000);
+        } else {
+          timerEl.classList.add('hidden');
+        }
+
+        $('print-subtitle').textContent = state.examTitle;
+        renderQuestionGrid();
+        renderCurrentQuestion();
+        showView('runner');
+      }
+
+      function renderQuestionGrid() {
+        const grid = $('q-grid');
+        grid.innerHTML = '';
+        state.exam.forEach((q, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'q-dot';
+          if (idx === state.curIdx) b.classList.add('current');
+          const a = state.answers[idx];
+          if (a !== null) {
+            if (state.feedback === 'treino') {
+              b.classList.add(a === q.a ? 'correct' : 'wrong');
+            } else {
+              b.classList.add('answered');
+            }
+          }
+          b.textContent = String(idx + 1);
+          b.onclick = () => {
+            state.curIdx = idx;
+            renderCurrentQuestion();
+            renderQuestionGrid();
+          };
+          grid.appendChild(b);
+        });
+      }
+
+      function renderCurrentQuestion() {
+        const idx = state.curIdx;
+        const q = state.exam[idx];
+        const mod = MODS[q.m]; // [code, disc, title, eixo]
+        const total = state.exam.length;
+        const answered = state.answers.filter((x) => x !== null).length;
+
+        $('run-label').textContent = `Questão ${idx + 1} de ${total}`;
+        $('run-answered').textContent = `${answered} de ${total} respondidas`;
+        $('run-progress').style.width = `${Math.round((answered / total) * 100)}%`;
+
+        $('q-badges').innerHTML = `
+          <span class="badge badge-disc">${esc(DISC[mod[1]])}</span>
+          <span class="badge">[${esc(mod[0])}] ${esc(mod[2])}</span>
+          <span class="badge badge-banca">${esc(q.b)}</span>
+        `;
+        $('q-stem').textContent = q.q;
+
+        const chosen = state.answers[idx];
+        const locked = state.feedback === 'treino' && chosen !== null;
+        const optsEl = $('q-opts');
+        optsEl.innerHTML = '';
+
+        q.o.forEach((optText, oIdx) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.disabled = locked;
+          if (locked) {
+            if (oIdx === q.a) btn.classList.add('correct');
+            else if (oIdx === chosen) btn.classList.add('wrong');
+          } else if (chosen === oIdx) {
+            btn.classList.add('selected');
+          }
+          const optLbl = (q.o.length === 2 && q.o[0] === 'Certo') ? (oIdx === 0 ? 'C' : 'E') : LETTERS[oIdx];
+          btn.innerHTML = `<span class="opt-letter">${optLbl}</span><span>${esc(optText)}</span>`;
+          btn.onclick = () => {
+            state.answers[idx] = oIdx;
+            renderCurrentQuestion();
+            renderQuestionGrid();
+          };
+          li.appendChild(btn);
+          optsEl.appendChild(li);
+        });
+
+        const expEl = $('q-exp');
+        if (locked) {
+          const ok = chosen === q.a;
+          expEl.className = `exp-box ${ok ? 'is-ok' : 'is-err'}`;
+          const gabLbl = (q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a];
+          expEl.innerHTML = `<strong>${ok ? '✔ Resposta correta!' : '✘ Resposta incorreta.'} Gabarito: ${gabLbl}.</strong> ${esc(q.e)}`;
+        } else {
+          expEl.className = 'exp-box hidden';
+        }
+
+        $('btn-prev').disabled = idx === 0;
+        $('btn-next').textContent = idx === total - 1 ? 'Ir para Correção →' : 'Próxima →';
+      }
+
+      function finishExam(autoTimeout) {
+        if (!autoTimeout) {
+          const blanks = state.answers.filter((x) => x === null).length;
+          if (blanks > 0) {
+            const ok = confirm(`Você deixou ${blanks} questão(ões) sem resposta. Deseja encerrar e corrigir mesmo assim?`);
+            if (!ok) return;
+          }
+        }
+        stopTimer();
+        state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+        renderResults();
+        showView('results');
+      }
+
+      function renderResults() {
+        const total = state.exam.length;
+        let hits = 0;
+        let blanks = 0;
+        const byDisc = {};
+        const byBanca = {};
+        state.lastWrong = [];
+
+        state.exam.forEach((q, i) => {
+          const a = state.answers[i];
+          const ok = a === q.a;
+          if (a === null) blanks++;
+          if (ok) hits++;
+          else state.lastWrong.push(q);
+
+          const d = MODS[q.m][1];
+          if (!byDisc[d]) byDisc[d] = { hit: 0, tot: 0 };
+          byDisc[d].tot++;
+          if (ok) byDisc[d].hit++;
+
+          if (!byBanca[q.b]) byBanca[q.b] = { hit: 0, tot: 0 };
+          byBanca[q.b].tot++;
+          if (ok) byBanca[q.b].hit++;
+        });
+
+        const pct = Math.round((hits / total) * 100);
+        $('res-pct').textContent = `${pct}%`;
+        $('res-frac').textContent = `${hits} / ${total}`;
+        $('res-headline').textContent = state.examTitle;
+        let msg = 'Excelente domínio! Continue mantendo esse ritmo de revisões.';
+        if (pct < 50) msg = 'Bom ponto de partida para mapear lacunas. Revise os comentários abaixo!';
+        else if (pct < 75) msg = 'Desempenho consistente! Foque nos erros abaixo para subir de faixa.';
+        $('res-sub').textContent = msg;
+
+        $('res-meta').innerHTML = `
+          <span>Acertos: <strong>${hits}</strong></span>
+          <span>Erros: <strong>${total - hits - blanks}</strong></span>
+          <span>Em branco: <strong>${blanks}</strong></span>
+          <span>Tempo: <strong>${formatTime(state.elapsedSec)}</strong></span>
+        `;
+
+        // Breakdown by discipline
+        const bdEl = $('breakdown-disc');
+        bdEl.innerHTML = '';
+        Object.entries(byDisc).sort((a, b) => (b[1].hit / b[1].tot) - (a[1].hit / a[1].tot)).forEach(([d, st]) => {
+          const p = Math.round((st.hit / st.tot) * 100);
+          const cls = p >= 75 ? 'high' : p >= 50 ? 'mid' : 'low';
+          const row = document.createElement('div');
+          row.className = 'stat-row';
+          row.innerHTML = `
+            <strong>${esc(DISC[d])}</strong>
+            <div class="bar-bg"><div class="bar-fill ${cls}" style="width:${p}%"></div></div>
+            <span style="text-align:right;font-weight:700;">${st.hit}/${st.tot} (${p}%)</span>
+          `;
+          bdEl.appendChild(row);
+        });
+
+        // Breakdown by banca
+        const bbEl = $('breakdown-banca');
+        bbEl.innerHTML = '';
+        Object.entries(byBanca).forEach(([banca, st]) => {
+          const p = Math.round((st.hit / st.tot) * 100);
+          const chip = document.createElement('span');
+          chip.className = 'badge badge-banca';
+          chip.style.fontSize = '13px';
+          chip.style.padding = '6px 12px';
+          chip.textContent = `${banca}: ${st.hit}/${st.tot} (${p}%)`;
+          bbEl.appendChild(chip);
+        });
+
+        $('btn-retry-wrong').disabled = state.lastWrong.length === 0;
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        const listEl = $('review-list');
+        listEl.innerHTML = '';
+        let shown = 0;
+
+        state.exam.forEach((q, idx) => {
+          const a = state.answers[idx];
+          const ok = a === q.a;
+          const blank = a === null;
+          if (state.reviewFilter === 'ok' && !ok) return;
+          if (state.reviewFilter === 'wrong' && ok) return;
+          shown++;
+
+          const mod = MODS[q.m];
+          const div = document.createElement('div');
+          div.className = `review-item ${ok ? 'ok' : blank ? 'blank' : 'err'}`;
+          const statusLabel = ok ? '✔ Acerto' : blank ? '○ Em branco' : '✘ Erro';
+
+          const optsHtml = q.o.map((ot, oi) => {
+            const cls = oi === q.a ? 'is-ans' : (oi === a && !ok ? 'is-wrong' : '');
+            const rl = (q.o.length === 2 && q.o[0] === 'Certo') ? (oi === 0 ? 'C' : 'E') : LETTERS[oi];
+            return `<li class="${cls}"><strong>${rl})</strong> ${esc(ot)}</li>`;
+          }).join('');
+
+          div.innerHTML = `
+            <div class="q-badges">
+              <span class="badge"><strong>Q${idx + 1}</strong> • ${statusLabel}</span>
+              <span class="badge badge-disc">${esc(DISC[mod[1]])}</span>
+              <span class="badge">[${esc(mod[0])}]</span>
+              <span class="badge badge-banca">${esc(q.b)}</span>
+            </div>
+            <p style="margin:6px 0 8px;white-space:pre-line;font-weight:500;">${esc(q.q)}</p>
+            <ul class="review-opts">${optsHtml}</ul>
+            <div style="font-size:13px;background:#F8FAFC;padding:10px 12px;border-radius:8px;border-left:3px solid var(--navy);">
+              <strong>Gabarito: ${(q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a]}.</strong> ${esc(q.e)}
+            </div>
+          `;
+          listEl.appendChild(div);
+        });
+
+        if (shown === 0) {
+          listEl.innerHTML = '<p style="color:var(--muted);margin:0;">Nenhuma questão neste filtro.</p>';
+        }
+      }
+
+      // Print blank exam in a clean popup/tab
+      function printBlankExam() {
+        const pool = getFilteredPool();
+        if (!pool.length) return;
+        const qty = Math.min(state.qty, pool.length);
+        const exam = pickExam(pool, qty);
+        const title = buildExamTitle(exam.length);
+
+        const qHtml = exam.map((q, i) => {
+          const mod = MODS[q.m];
+          const opts = q.o.map((o, oi) => `<div style="margin:3px 0 3px 18px;"><strong>${LETTERS[oi]})</strong> ${esc(o)}</div>`).join('');
+          return `<div style="margin-bottom:14px;page-break-inside:avoid;">
+            <div style="font-size:10pt;font-weight:700;color:#1E3A5F;margin-bottom:3px;">Questão ${String(i+1).padStart(2,'0')} • [${esc(mod[0])}] ${esc(DISC[mod[1]])} • ${esc(q.b)}</div>
+            <div style="white-space:pre-line;margin-bottom:4px;">${esc(q.q)}</div>
+            ${opts}
+          </div>`;
+        }).join('');
+
+        const keyHtml = exam.map((q, i) => `<div style="display:inline-block;width:19%;margin:4px 0;font-size:10pt;"><strong>${String(i+1).padStart(2,'0')}:</strong> ${LETTERS[q.a]}</div>`).join('');
+
+        const win = window.open('', '_blank');
+        if (!win) {
+          alert('Permita pop-ups para gerar a versão de impressão.');
+          return;
+        }
+        win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+          <style>body{font-family:Georgia,serif;font-size:10.5pt;line-height:1.45;color:#111;margin:20mm;} h1{font-size:16pt;margin:0 0 4px;color:#1E3A5F;} .meta{font-size:9.5pt;color:#444;border-bottom:2px solid #1E3A5F;padding-bottom:8px;margin-bottom:16px;} .gab{page-break-before:always;margin-top:20px;}</style>
+          </head><body>
+          <h1>${esc(title)}</h1>
+          <div class="meta">HUMANAS COM RODRIGO • Nome: ______________________________________ Turma: _______ Data: ___/___/_____<br>Professor Rodrigo • @professorrodrigo_cn • humanascomrodrigo.netlify.app</div>
+          ${qHtml}
+          <div class="gab"><h1>Gabarito Oficial — ${esc(title)}</h1><div class="meta">Conferência rápida • Uso do professor / autoavaliação</div>${keyHtml}</div>
+          <script>window.onload=()=>window.print();<\/script></body></html>`);
+        win.document.close();
+      }
+
+      // Wire action buttons
+      $('btn-start').onclick = () => startExam();
+      $('btn-print-blank').onclick = () => printBlankExam();
+      $('btn-prev').onclick = () => {
+        if (state.curIdx > 0) {
+          state.curIdx--;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        }
+      };
+      $('btn-next').onclick = () => {
+        if (state.curIdx < state.exam.length - 1) {
+          state.curIdx++;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        } else {
+          finishExam(false);
+        }
+      };
+      $('btn-finish').onclick = () => finishExam(false);
+      $('btn-abort').onclick = () => {
+        if (confirm('Deseja cancelar este simulado e voltar ao gerador?')) {
+          stopTimer();
+          showView('setup');
+        }
+      };
+      $('btn-new-sim').onclick = () => showView('setup');
+      $('btn-retry-wrong').onclick = () => {
+        if (state.lastWrong.length) {
+          startExam(state.lastWrong, `Revisão de Erros (${state.lastWrong.length} questões)`);
+        }
+      };
+      $('btn-print-results').onclick = () => window.print();
+
+      wireSingleChipGroup('review-filter', 'rf', (v) => {
+        state.reviewFilter = v;
+        renderReviewList();
+      });
+
+
+      // Build federal universities select grouped by region with search
+      const fedSel = $('fed-select');
+      function renderFedInfo(idx) {
+        const f = FEDERAIS[idx];
+        if (!f) return;
+        const [sigla, uf, regiao, nome, tipo, detalhe, estilos] = f;
+        const [tLabel, tCls] = TIPO_LABEL[tipo] || ['SiSU / ENEM', 'fed-pill-sisu'];
+        $('fed-info').innerHTML = `
+          <div class="fed-info-header">
+            <strong>${esc(sigla)} (${esc(uf)})</strong>
+            <span class="badge ${tCls}">${esc(tLabel)}</span>
+            <span class="badge">${esc(regiao)}</span>
+          </div>
+          <div style="margin-bottom:4px;"><strong>${esc(nome)}</strong></div>
+          <div style="color:var(--muted);margin-bottom:6px;">Forma de ingresso: ${esc(detalhe)}</div>
+          <div style="font-size:12.5px;">Estilos do banco aplicados automaticamente: <strong>${esc(estilos.join(' • '))}</strong></div>
+        `;
+      }
+
+      function applyFederalPreset(idx) {
+        const f = FEDERAIS[idx];
+        if (!f) return;
+        state.selectedFedIdx = idx;
+        const estilos = f[6] || ['ENEM'];
+        state.selectedBancas = new Set(estilos.filter((e) => BANCAS.includes(e)));
+        if (state.selectedBancas.size === 0) state.selectedBancas = new Set(['ENEM']);
+        document.querySelectorAll('#banca-chips .chip').forEach((chip) => {
+          chip.classList.toggle('selected', state.selectedBancas.has(chip.dataset.banca));
+        });
+        renderFedInfo(idx);
+        updatePool();
+      }
+
+      function renderFedOptions(filterText) {
+        const q = (filterText || '').toLowerCase().trim();
+        fedSel.innerHTML = '';
+        let firstVal = null;
+        let currentFound = false;
+        REGIOES_ORDEM.forEach((regiao) => {
+          const items = FEDERAIS
+            .map((f, idx) => ({ f, idx }))
+            .filter(({ f }) => {
+              if (f[2] !== regiao) return false;
+              if (!q) return true;
+              const hay = `${f[0]} ${f[1]} ${f[2]} ${f[3]} ${f[4]} ${f[5]}`.toLowerCase();
+              return hay.includes(q);
+            });
+          if (!items.length) return;
+          const og = document.createElement('optgroup');
+          og.label = `${regiao} (${items.length})`;
+          items.forEach(({ f, idx }) => {
+            const [sigla, uf, , nome, tipo] = f;
+            const shortTipo = tipo === 'sisu' ? 'SiSU/ENEM' : (tipo === 'seriado' ? 'SiSU + Seriado' : (tipo === 'misto' ? 'SiSU + Misto' : 'SiSU + Vest. Próprio'));
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${sigla} (${uf}) — ${nome} [${shortTipo}]`;
+            og.appendChild(opt);
+            if (firstVal === null) firstVal = idx;
+            if (idx === state.selectedFedIdx) currentFound = true;
+          });
+          fedSel.appendChild(og);
+        });
+        if (currentFound) {
+          fedSel.value = String(state.selectedFedIdx);
+        } else if (firstVal !== null) {
+          fedSel.value = String(firstVal);
+          state.selectedFedIdx = firstVal;
+        }
+        renderFedInfo(state.selectedFedIdx);
+      }
+      $('fed-search').oninput = (e) => renderFedOptions(e.target.value);
+      fedSel.onchange = () => {
+        applyFederalPreset(Number(fedSel.value));
+      };
+
+      // Init
+      renderFedOptions('');
+      renderModOptions('');
+      updatePool();
+    })();
+  </script>
+</body>
+</html>

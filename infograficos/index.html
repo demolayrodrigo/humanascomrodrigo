@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infográficos de Revisão • Humanas com Rodrigo</title>
+  <style>
+    :root {
+      --bg: #F4EDE0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #D97706;
+      --navy: #1E3A5F;
+      --card: #FFFDF8;
+      --border: #DDD3C2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #0F172A 0%, #1E3A5F 75%, #B45309 100%);
+      color: #fff; padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar a { color: #FDE68A; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 14px; text-transform: uppercase; }
+    main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 56px; }
+    header.hero { text-align: center; margin-bottom: 24px; }
+    header.hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    header.hero p { color: var(--muted); max-width: 680px; margin: 8px auto 0; font-size: 15px; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 28px; }
+    .f-btn {
+      border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 8px 15px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .f-btn:hover { border-color: var(--navy); }
+    .f-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px;
+    }
+    .ig-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, .06); display: flex; flex-direction: column;
+    }
+    .ig-card.hidden { display: none; }
+    .ig-thumb { position: relative; cursor: zoom-in; background: #EAE2D3; aspect-ratio: 16 / 9; overflow: hidden; }
+    .ig-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+    .ig-thumb:hover img { transform: scale(1.03); }
+    .ig-zoom {
+      position: absolute; right: 10px; bottom: 10px; background: rgba(15,23,42,.82); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .ig-meta { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ig-kicker { font-size: 11px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: .04em; }
+    .ig-meta h3 { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .ig-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+    .ig-btn {
+      flex: 1; text-align: center; background: var(--navy); color: #fff; border: none;
+      padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .ig-btn-alt { background: #EAE2D3; color: var(--ink); }
+    .lb {
+      position: fixed; inset: 0; background: rgba(15,23,42,.92); display: none;
+      align-items: center; justify-content: center; flex-direction: column; padding: 20px; z-index: 999;
+    }
+    .lb.open { display: flex; }
+    .lb img { max-width: 96vw; max-height: 80vh; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .lb-cap { color: #F8FAFC; margin-top: 12px; font-size: 14px; font-weight: 700; text-align: center; }
+    .lb-close {
+      position: absolute; top: 18px; right: 24px; background: #fff; color: #0F172A; border: none;
+      border-radius: 999px; width: 38px; height: 38px; font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    footer {
+      text-align: center; padding: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); font-weight: 600;
+    }
+    footer b { color: var(--navy); }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">Humanas com Rodrigo • Infográficos</div>
+    <a href="../index.html">← Voltar ao Portal</a>
+  </nav>
+  <main>
+    <header class="hero">
+      <h1>20 Infográficos Autorais de Revisão</h1>
+      <p>Sínteses visuais em alta resolução de História Geral, História do Brasil, Filosofia, Sociologia e História da Arte — clique para ampliar ou baixe para estudar offline.</p>
+    </header>
+    <div class="filters" role="tablist" aria-label="Filtrar por disciplina">
+      <button type="button" class="f-btn active" data-filter="all">Todos (20)</button>
+      <button type="button" class="f-btn" data-filter="hg">História Geral (4)</button>
+      <button type="button" class="f-btn" data-filter="hb">História do Brasil (4)</button>
+      <button type="button" class="f-btn" data-filter="filo">Filosofia (4)</button>
+      <button type="button" class="f-btn" data-filter="soc">Sociologia (4)</button>
+      <button type="button" class="f-btn" data-filter="arte">História da Arte (4)</button>
+    </div>
+    <section class="grid" id="igGrid">
+      <article class="ig-card" data-disc="hg">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hg_m01.jpg', 'História Geral — Antiguidade e Idade Média', 'Módulo 01 • G01–G05')">
+          <img src="../assets/infograficos/hg_m01.jpg" alt="História Geral: Antiguidade e Idade Média" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História Geral • Módulo 01 • G01–G05</div>
+          <h3>Antiguidade e Idade Média</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hg_m01.jpg', 'História Geral — Antiguidade e Idade Média', 'Módulo 01 • G01–G05')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hg_m01.jpg" download="Infografico_hg_m01_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hg">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hg_m02.jpg', 'História Geral — Idade Moderna e Revoluções', 'Módulo 02 • G06–G10')">
+          <img src="../assets/infograficos/hg_m02.jpg" alt="História Geral: Idade Moderna e Revoluções" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História Geral • Módulo 02 • G06–G10</div>
+          <h3>Idade Moderna e Revoluções</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hg_m02.jpg', 'História Geral — Idade Moderna e Revoluções', 'Módulo 02 • G06–G10')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hg_m02.jpg" download="Infografico_hg_m02_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hg">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hg_m03.jpg', 'História Geral — Século XIX e 1ª Guerra Mundial', 'Módulo 03 • G11–G15')">
+          <img src="../assets/infograficos/hg_m03.jpg" alt="História Geral: Século XIX e 1ª Guerra Mundial" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História Geral • Módulo 03 • G11–G15</div>
+          <h3>Século XIX e 1ª Guerra Mundial</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hg_m03.jpg', 'História Geral — Século XIX e 1ª Guerra Mundial', 'Módulo 03 • G11–G15')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hg_m03.jpg" download="Infografico_hg_m03_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hg">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hg_m04.jpg', 'História Geral — Entre-Guerras, Guerra Fria e Globalização', 'Módulo 04 • G16–G19')">
+          <img src="../assets/infograficos/hg_m04.jpg" alt="História Geral: Entre-Guerras, Guerra Fria e Globalização" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História Geral • Módulo 04 • G16–G19</div>
+          <h3>Entre-Guerras, Guerra Fria e Globalização</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hg_m04.jpg', 'História Geral — Entre-Guerras, Guerra Fria e Globalização', 'Módulo 04 • G16–G19')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hg_m04.jpg" download="Infografico_hg_m04_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hb">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hb_m01.jpg', 'História do Brasil — Povos Originários e Brasil Colônia', 'Módulo 01 • B01–B05')">
+          <img src="../assets/infograficos/hb_m01.jpg" alt="História do Brasil: Povos Originários e Brasil Colônia" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História do Brasil • Módulo 01 • B01–B05</div>
+          <h3>Povos Originários e Brasil Colônia</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hb_m01.jpg', 'História do Brasil — Povos Originários e Brasil Colônia', 'Módulo 01 • B01–B05')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hb_m01.jpg" download="Infografico_hb_m01_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hb">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hb_m02.jpg', 'História do Brasil — Do Ouro ao Império do Brasil', 'Módulo 02 • B06–B10')">
+          <img src="../assets/infograficos/hb_m02.jpg" alt="História do Brasil: Do Ouro ao Império do Brasil" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História do Brasil • Módulo 02 • B06–B10</div>
+          <h3>Do Ouro ao Império do Brasil</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hb_m02.jpg', 'História do Brasil — Do Ouro ao Império do Brasil', 'Módulo 02 • B06–B10')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hb_m02.jpg" download="Infografico_hb_m02_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hb">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hb_m03.jpg', 'História do Brasil — Primeira República e Era Vargas', 'Módulo 03 • B11–B14')">
+          <img src="../assets/infograficos/hb_m03.jpg" alt="História do Brasil: Primeira República e Era Vargas" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História do Brasil • Módulo 03 • B11–B14</div>
+          <h3>Primeira República e Era Vargas</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hb_m03.jpg', 'História do Brasil — Primeira República e Era Vargas', 'Módulo 03 • B11–B14')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hb_m03.jpg" download="Infografico_hb_m03_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="hb">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/hb_m04.jpg', 'História do Brasil — Democracia, Ditadura e Nova República', 'Módulo 04 • B15–B18')">
+          <img src="../assets/infograficos/hb_m04.jpg" alt="História do Brasil: Democracia, Ditadura e Nova República" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História do Brasil • Módulo 04 • B15–B18</div>
+          <h3>Democracia, Ditadura e Nova República</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/hb_m04.jpg', 'História do Brasil — Democracia, Ditadura e Nova República', 'Módulo 04 • B15–B18')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/hb_m04.jpg" download="Infografico_hb_m04_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="filo">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/filo_m01.jpg', 'Filosofia — Filosofia Antiga', 'Módulo 01 • F01–F08')">
+          <img src="../assets/infograficos/filo_m01.jpg" alt="Filosofia: Filosofia Antiga" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Filosofia • Módulo 01 • F01–F08</div>
+          <h3>Filosofia Antiga</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/filo_m01.jpg', 'Filosofia — Filosofia Antiga', 'Módulo 01 • F01–F08')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/filo_m01.jpg" download="Infografico_filo_m01_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="filo">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/filo_m02.jpg', 'Filosofia — Moderna e Contratualismo', 'Módulo 02 • F09–F16')">
+          <img src="../assets/infograficos/filo_m02.jpg" alt="Filosofia: Moderna e Contratualismo" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Filosofia • Módulo 02 • F09–F16</div>
+          <h3>Moderna e Contratualismo</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/filo_m02.jpg', 'Filosofia — Moderna e Contratualismo', 'Módulo 02 • F09–F16')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/filo_m02.jpg" download="Infografico_filo_m02_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="filo">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/filo_m03.jpg', 'Filosofia — Filosofia do Século XIX', 'Módulo 03 • F17–F24')">
+          <img src="../assets/infograficos/filo_m03.jpg" alt="Filosofia: Filosofia do Século XIX" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Filosofia • Módulo 03 • F17–F24</div>
+          <h3>Filosofia do Século XIX</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/filo_m03.jpg', 'Filosofia — Filosofia do Século XIX', 'Módulo 03 • F17–F24')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/filo_m03.jpg" download="Infografico_filo_m03_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="filo">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/filo_m04.jpg', 'Filosofia — Filosofia Contemporânea e Bioética', 'Módulo 04 • F25–F32')">
+          <img src="../assets/infograficos/filo_m04.jpg" alt="Filosofia: Filosofia Contemporânea e Bioética" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Filosofia • Módulo 04 • F25–F32</div>
+          <h3>Filosofia Contemporânea e Bioética</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/filo_m04.jpg', 'Filosofia — Filosofia Contemporânea e Bioética', 'Módulo 04 • F25–F32')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/filo_m04.jpg" download="Infografico_filo_m04_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="soc">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/soc_m01.jpg', 'Sociologia — Os Clássicos da Sociologia', 'Módulo 01 • S01–S08')">
+          <img src="../assets/infograficos/soc_m01.jpg" alt="Sociologia: Os Clássicos da Sociologia" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Sociologia • Módulo 01 • S01–S08</div>
+          <h3>Os Clássicos da Sociologia</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/soc_m01.jpg', 'Sociologia — Os Clássicos da Sociologia', 'Módulo 01 • S01–S08')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/soc_m01.jpg" download="Infografico_soc_m01_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="soc">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/soc_m02.jpg', 'Sociologia — Cultura, Mídia e Trabalho', 'Módulo 02 • S09–S16')">
+          <img src="../assets/infograficos/soc_m02.jpg" alt="Sociologia: Cultura, Mídia e Trabalho" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Sociologia • Módulo 02 • S09–S16</div>
+          <h3>Cultura, Mídia e Trabalho</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/soc_m02.jpg', 'Sociologia — Cultura, Mídia e Trabalho', 'Módulo 02 • S09–S16')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/soc_m02.jpg" download="Infografico_soc_m02_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="soc">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/soc_m03.jpg', 'Sociologia — Estado, Democracia e Espaço Urbano', 'Módulo 03 • S17–S24')">
+          <img src="../assets/infograficos/soc_m03.jpg" alt="Sociologia: Estado, Democracia e Espaço Urbano" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Sociologia • Módulo 03 • S17–S24</div>
+          <h3>Estado, Democracia e Espaço Urbano</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/soc_m03.jpg', 'Sociologia — Estado, Democracia e Espaço Urbano', 'Módulo 03 • S17–S24')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/soc_m03.jpg" download="Infografico_soc_m03_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="soc">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/soc_m04.jpg', 'Sociologia — Desigualdades e Intérpretes do Brasil', 'Módulo 04 • S25–S32')">
+          <img src="../assets/infograficos/soc_m04.jpg" alt="Sociologia: Desigualdades e Intérpretes do Brasil" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">Sociologia • Módulo 04 • S25–S32</div>
+          <h3>Desigualdades e Intérpretes do Brasil</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/soc_m04.jpg', 'Sociologia — Desigualdades e Intérpretes do Brasil', 'Módulo 04 • S25–S32')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/soc_m04.jpg" download="Infografico_soc_m04_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="arte">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/arte_m01.jpg', 'História da Arte — Da Pré-História ao Renascimento', 'Módulo 01 • A01–A04')">
+          <img src="../assets/infograficos/arte_m01.jpg" alt="História da Arte: Da Pré-História ao Renascimento" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História da Arte • Módulo 01 • A01–A04</div>
+          <h3>Da Pré-História ao Renascimento</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/arte_m01.jpg', 'História da Arte — Da Pré-História ao Renascimento', 'Módulo 01 • A01–A04')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/arte_m01.jpg" download="Infografico_arte_m01_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="arte">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/arte_m02.jpg', 'História da Arte — Barroco ao Impressionismo', 'Módulo 02 • A05–A08')">
+          <img src="../assets/infograficos/arte_m02.jpg" alt="História da Arte: Barroco ao Impressionismo" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História da Arte • Módulo 02 • A05–A08</div>
+          <h3>Barroco ao Impressionismo</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/arte_m02.jpg', 'História da Arte — Barroco ao Impressionismo', 'Módulo 02 • A05–A08')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/arte_m02.jpg" download="Infografico_arte_m02_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="arte">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/arte_m03.jpg', 'História da Arte — Vanguardas e Modernismo no Brasil', 'Módulo 03 • A09–A12')">
+          <img src="../assets/infograficos/arte_m03.jpg" alt="História da Arte: Vanguardas e Modernismo no Brasil" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História da Arte • Módulo 03 • A09–A12</div>
+          <h3>Vanguardas e Modernismo no Brasil</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/arte_m03.jpg', 'História da Arte — Vanguardas e Modernismo no Brasil', 'Módulo 03 • A09–A12')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/arte_m03.jpg" download="Infografico_arte_m03_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+      <article class="ig-card" data-disc="arte">
+        <div class="ig-thumb" onclick="openLb('../assets/infograficos/arte_m04.jpg', 'História da Arte — Arte Contemporânea e Plural', 'Módulo 04 • A13–A16')">
+          <img src="../assets/infograficos/arte_m04.jpg" alt="História da Arte: Arte Contemporânea e Plural" loading="lazy">
+          <span class="ig-zoom">Ampliar</span>
+        </div>
+        <div class="ig-meta">
+          <div class="ig-kicker">História da Arte • Módulo 04 • A13–A16</div>
+          <h3>Arte Contemporânea e Plural</h3>
+          <div class="ig-actions">
+            <button type="button" class="ig-btn" onclick="openLb('../assets/infograficos/arte_m04.jpg', 'História da Arte — Arte Contemporânea e Plural', 'Módulo 04 • A13–A16')">Visualizar</button>
+            <a class="ig-btn ig-btn-alt" href="../assets/infograficos/arte_m04.jpg" download="Infografico_arte_m04_Professor_Rodrigo.jpg">Baixar</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
+    <button type="button" class="lb-close" onclick="closeLb()" aria-label="Fechar">×</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <footer><b>Professor Rodrigo</b> • @professorrodrigo_cn • humanascomrodrigo.netlify.app</footer>
+  <script>
+    const buttons = document.querySelectorAll('.f-btn');
+    const cards = document.querySelectorAll('.ig-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.disc !== f));
+      });
+    });
+    function openLb(src, title, meta) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = title + ' (' + meta + ')';
+      document.getElementById('lb').classList.add('open');
+    }
+    function closeLb() {
+      document.getElementById('lb').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>

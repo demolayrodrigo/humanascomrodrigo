@@ -5,6 +5,214 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HUMANAS COM RODRIGO — Portal Complementar</title>
   <link rel="stylesheet" href="./styles.css">
+
+  <style id="curtain-menu-style">
+    /* === MENU CORTINA (v38) — 7 disciplinas + Arena de Jogos por último === */
+    .curtain-menu-section {
+      margin: 18px auto 26px;
+      max-width: 1220px;
+      width: 100%;
+    }
+    .curtain-strip {
+      display: flex;
+      gap: 10px;
+      height: 360px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .curtain-panel {
+      position: relative;
+      flex: 0.78 1 0%;
+      min-width: 58px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #0F172A;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      transition: flex 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.32s ease,
+                  box-shadow 0.32s ease,
+                  border-color 0.32s ease;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      outline: none;
+    }
+    .curtain-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.52) 45%, var(--panel-dark, rgba(15,23,42,0.92)) 100%);
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+    .curtain-panel::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--panel-accent, #D97706);
+      z-index: 2;
+      opacity: 0.9;
+    }
+    .curtain-panel:hover,
+    .curtain-panel:focus-visible,
+    .curtain-panel.is-active {
+      flex: 3.9 1 0%;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      border-color: var(--panel-accent, #D97706);
+    }
+    .curtain-panel.is-arena {
+      border-color: rgba(217, 119, 6, 0.55);
+    }
+    .curtain-panel.is-arena::before {
+      background: linear-gradient(180deg, rgba(15,23,42,0.16) 0%, rgba(120,53,15,0.48) 45%, rgba(15,23,42,0.95) 100%);
+    }
+    .curtain-spine {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 6px;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .curtain-spine span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+    .curtain-panel.is-active .curtain-spine,
+    .curtain-panel:hover .curtain-spine,
+    .curtain-panel:focus-visible .curtain-spine {
+      opacity: 0;
+    }
+    .curtain-content {
+      position: relative;
+      z-index: 4;
+      padding: 22px 22px 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease 0.1s, transform 0.34s ease 0.08s;
+      pointer-events: none;
+    }
+    .curtain-panel.is-active .curtain-content,
+    .curtain-panel:hover .curtain-content,
+    .curtain-panel:focus-visible .curtain-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .curtain-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--panel-accent, #D97706);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .curtain-panel.is-arena .curtain-badge {
+      background: #F59E0B;
+      color: #0F172A;
+    }
+    .curtain-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.12;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+    .curtain-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(248, 250, 252, 0.92);
+      max-width: 290px;
+    }
+    .curtain-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .curtain-cta:hover {
+      transform: translateY(-1px);
+      background: #FEF3C7;
+    }
+    .curtain-panel.is-arena .curtain-cta {
+      background: #F59E0B;
+      color: #0F172A;
+    }
+    .curtain-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    /* Tablet / Mobile: cortina vertical compacta */
+    @media (max-width: 900px) {
+      .curtain-strip {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+      }
+      .curtain-panel {
+        flex: none !important;
+        min-width: 0;
+        min-height: 62px;
+        border-radius: 14px;
+        transition: min-height 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      }
+      .curtain-panel.is-active {
+        min-height: 195px;
+      }
+      .curtain-spine {
+        justify-content: flex-start;
+        padding: 0 18px;
+      }
+      .curtain-spine span {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+      .curtain-content {
+        padding: 16px 18px;
+      }
+      .curtain-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+
 </head>
 <body>
   <nav class="topbar">
@@ -19,7 +227,7 @@
         <a data-color="fil" href="#sec-filosofia" onclick="jumpTo('filosofia', this)">Filosofia</a>
         <a data-color="soc" href="#sec-sociologia" onclick="jumpTo('sociologia', this)">Sociologia</a>
         <a data-color="red" href="#sec-redacao" onclick="jumpTo('redacao', this)">Redação</a>
-        <a href="./jogos/index.html">Arena de Jogos</a>
+        <a href="./jogos/index.html">Arena de Jogos</a> <a href="./simulados/index.html" style="margin-left:4px;padding:7px 14px;border-radius:999px;background:#1E3A5F;border:1px solid #D97706;color:#FCD34D;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Simulados</a> <a href="./indicacoes/index.html" style="margin-left:4px;padding:7px 14px;border-radius:999px;background:#047857;color:#FFFFFF;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Indicações</a> <a href="infograficos/" style="margin-left:8px;padding:7px 14px;border-radius:999px;background:#D97706;color:#0F172A;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Infográficos</a>
       </div>
     </div>
   </nav>
@@ -33,24 +241,9 @@
       </a>
     </section>
 
-    <section class="arc-menu-section animate-in" aria-label="Menu em Anel Contínuo das Disciplinas e Arena de Jogos">
-      <div class="arc-stage" id="arcStage">
-        <svg class="arc-svg" id="arcSvg" viewBox="0 0 560 560" role="img" aria-label="Circunferência contínua com 8 áreas: História Geral, História do Brasil, Geografia, História da Arte, Filosofia, Sociologia, Redação e Arena de Jogos">
-          <defs id="arcDefs"></defs>
-          <g id="arcWedges"></g>
-          <g id="arcArenaAccent" aria-hidden="true"></g>
-          <g id="arcLabels" aria-hidden="true"></g>
-        </svg>
-
-        <div class="arc-center" id="arcCenter" style="background-image: url('./assets/img/historia-geral.jpg'); --center-overlay: linear-gradient(180deg, rgba(27,54,93,0.46) 0%, rgba(15,23,42,0.90) 100%); --center-ring: #1B365D;">
-          <span class="arc-center-meta" id="arcCenterMeta">19 Módulos</span>
-          <h2 class="arc-center-title" id="arcCenterTitle">História Geral</h2>
-          <a class="arc-center-btn" id="arcCenterBtn" href="#sec-hist-geral" onclick="return arcExplore(event)">Explorar &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Grade compacta apenas em telas pequenas (mobile) -->
-      <div class="arc-mobile-grid" id="arcMobileGrid" aria-label="Acesso rápido às áreas"></div>
+    <section class="curtain-menu-section animate-in" aria-label="Menu Cortina das Disciplinas e Arena de Jogos">
+      <div class="curtain-strip" id="curtainStrip"></div>
+      <div class="curtain-hint">Passe o mouse ou toque para abrir uma área • Clique novamente para acessar</div>
     </section>
 
     <div class="filter-bar">
@@ -569,195 +762,191 @@
   </script>
 
   <script>
-    (function initArcWheel() {
-      // Ordem horária iniciando no topo-esquerda; História Geral nasce ativa no centro
-      const AREAS = [
-        { id: 'hist-geral',  label: ['HISTÓRIA', 'GERAL'],      title: 'História Geral',     meta: '19 Módulos',    img: './assets/img/historia-geral.jpg',  color: '#1B365D', tint: 'rgba(27,54,93,0.58)',  overlay: 'linear-gradient(180deg, rgba(27,54,93,0.46) 0%, rgba(15,23,42,0.90) 100%)',  href: '#sec-hist-geral',  type: 'disc' },
-        { id: 'hist-brasil', label: ['HISTÓRIA', 'DO BRASIL'],  title: 'História do Brasil', meta: '18 Módulos',    img: './assets/img/historia-brasil.jpg', color: '#0369A1', tint: 'rgba(3,105,161,0.54)', overlay: 'linear-gradient(180deg, rgba(3,105,161,0.44) 0%, rgba(12,74,110,0.90) 100%)', href: '#sec-hist-brasil', type: 'disc' },
-        { id: 'geografia',   label: ['GEOGRAFIA'],              title: 'Geografia',          meta: '16 Módulos',    img: './assets/img/geografia.jpg',       color: '#15803D', tint: 'rgba(21,128,61,0.54)', overlay: 'linear-gradient(180deg, rgba(20,83,45,0.44) 0%, rgba(21,128,61,0.90) 100%)',  href: '#sec-geografia',   type: 'disc' },
-        { id: 'arte',        label: ['HISTÓRIA', 'DA ARTE'],    title: 'História da Arte',   meta: '16 Módulos',    img: './assets/img/historia-arte.jpg',   color: '#B45309', tint: 'rgba(180,83,9,0.52)',  overlay: 'linear-gradient(180deg, rgba(180,83,9,0.44) 0%, rgba(120,53,15,0.90) 100%)',  href: '#sec-arte',        type: 'disc' },
-        { id: 'filosofia',   label: ['FILOSOFIA'],              title: 'Filosofia',          meta: '32 Módulos',    img: './assets/img/filosofia.jpg',       color: '#6D28D9', tint: 'rgba(109,40,217,0.56)',overlay: 'linear-gradient(180deg, rgba(109,40,217,0.46) 0%, rgba(76,29,149,0.90) 100%)',href: '#sec-filosofia',   type: 'disc' },
-        { id: 'sociologia',  label: ['SOCIOLOGIA'],             title: 'Sociologia',         meta: '32 Módulos',    img: './assets/img/sociologia.jpg',      color: '#0F766E', tint: 'rgba(15,118,110,0.56)',overlay: 'linear-gradient(180deg, rgba(15,118,110,0.46) 0%, rgba(17,94,89,0.90) 100%)', href: '#sec-sociologia',  type: 'disc' },
-        { id: 'redacao',     label: ['REDAÇÃO'],                title: 'Redação',            meta: '12 Módulos',    img: './assets/img/redacao.jpg',         color: '#B91C1C', tint: 'rgba(153,27,27,0.58)', overlay: 'linear-gradient(180deg, rgba(127,29,29,0.46) 0%, rgba(185,28,28,0.90) 100%)', href: '#sec-redacao',     type: 'disc' },
-        { id: 'arena',       label: ['ARENA DE', 'JOGOS'],      title: 'Arena de Jogos',     meta: '17 Atividades', img: './assets/img/arena-jogos.jpg',     color: '#B45309', tint: 'rgba(15,23,42,0.68)',  overlay: 'linear-gradient(180deg, rgba(15,23,42,0.54) 0%, rgba(30,41,59,0.94) 100%)',   href: './jogos/index.html', type: 'link' }
+    (function initCurtainMenu() {
+      const strip = document.getElementById('curtainStrip');
+      if (!strip) return;
+
+      const ITEMS = [
+        {
+          id: 'hist-geral',
+          spine: 'História Geral',
+          title: 'História Geral',
+          meta: '19 Módulos',
+          desc: 'Da Antiguidade ao Tempo Presente: síntese teórica, fontes e 950 questões.',
+          img: './assets/img/historia-geral.jpg',
+          accent: '#1E3A5F',
+          dark: 'rgba(15, 23, 42, 0.92)',
+          href: '#sec-hist-geral',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'hist-brasil',
+          spine: 'História do Brasil',
+          title: 'História do Brasil',
+          meta: '18 Módulos',
+          desc: 'Povos originários, Colônia, Império, República e atualidades com 900 questões.',
+          img: './assets/img/historia-brasil.jpg',
+          accent: '#047857',
+          dark: 'rgba(6, 46, 35, 0.92)',
+          href: '#sec-hist-brasil',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'geografia',
+          spine: 'Geografia',
+          title: 'Geografia',
+          meta: '16 Módulos',
+          desc: 'Cartografia, clima, urbano, agrário, geopolítica e meio ambiente.',
+          img: './assets/img/geografia.jpg',
+          accent: '#0369A1',
+          dark: 'rgba(12, 50, 74, 0.92)',
+          href: '#sec-geografia',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'arte',
+          spine: 'História da Arte',
+          title: 'História da Arte',
+          meta: '16 Módulos',
+          desc: 'Da arte rupestre às vanguardas, modernismo brasileiro e patrimônio digital.',
+          img: './assets/img/historia-arte.jpg',
+          accent: '#881337',
+          dark: 'rgba(56, 12, 26, 0.92)',
+          href: '#sec-arte',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'filosofia',
+          spine: 'Filosofia',
+          title: 'Filosofia',
+          meta: '32 Módulos',
+          desc: 'Do Mito ao Logos à Filosofia Política Contemporânea: ética, lógica e crítica.',
+          img: './assets/img/filosofia.jpg',
+          accent: '#4C1D95',
+          dark: 'rgba(32, 13, 66, 0.92)',
+          href: '#sec-filosofia',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'sociologia',
+          spine: 'Sociologia',
+          title: 'Sociologia',
+          meta: '32 Módulos',
+          desc: 'Clássicos, cultura, trabalho, desigualdade, cidadania e pensamento brasileiro.',
+          img: './assets/img/sociologia.jpg',
+          accent: '#B45309',
+          dark: 'rgba(69, 26, 3, 0.92)',
+          href: '#sec-sociologia',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'redacao',
+          spine: 'Redação',
+          title: 'Redação',
+          meta: '12 Módulos',
+          desc: 'Estrutura dissertativa, 5 competências, eixos temáticos e oficina nota 1000.',
+          img: './assets/img/redacao.jpg',
+          accent: '#BE123C',
+          dark: 'rgba(66, 11, 27, 0.92)',
+          href: '#sec-redacao',
+          cta: 'Abrir módulos →',
+          type: 'disc'
+        },
+        {
+          id: 'arena',
+          spine: 'Arena de Jogos',
+          title: 'Arena de Jogos',
+          meta: 'Desafios Interativos',
+          desc: 'Revisão ativa com desafios de memória, termos-chave, cronologia e raciocínio.',
+          img: './assets/img/arena-jogos.jpg',
+          accent: '#D97706',
+          dark: 'rgba(15, 23, 42, 0.94)',
+          href: './jogos/index.html',
+          cta: 'Jogar agora →',
+          type: 'link'
+        }
       ];
 
-      // Pré-carrega todas as 8 imagens para troca instantânea e sincronizada
-      AREAS.forEach(a => { const im = new Image(); im.src = a.img; });
+      let activeIdx = 0;
+      const panels = [];
 
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const defs = document.getElementById('arcDefs');
-      const wedgesG = document.getElementById('arcWedges');
-      const accentG = document.getElementById('arcArenaAccent');
-      const labelsG = document.getElementById('arcLabels');
-      const centerEl = document.getElementById('arcCenter');
-      const metaEl = document.getElementById('arcCenterMeta');
-      const titleEl = document.getElementById('arcCenterTitle');
-      const btnEl = document.getElementById('arcCenterBtn');
-      const mobileGrid = document.getElementById('arcMobileGrid');
-      if (!defs || !wedgesG || !centerEl) return;
-
-      const CX = 280, CY = 280, R_IN = 128, R_OUT = 252, R_MID = (R_IN + R_OUT) / 2;
-      const STEP = 360 / AREAS.length; // 45 deg
-      const START_OFFSET = -135; // -135..-90 = topo-esquerda (História Geral)
-      let activeIdx = 0; // História Geral nativa no centro
-
-      function polar(r, deg) {
-        const rad = (deg * Math.PI) / 180;
-        return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)];
+      function setActive(idx) {
+        activeIdx = idx;
+        panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
       }
 
-      function wedgePath(r1, r2, a1, a2) {
-        const [x1o, y1o] = polar(r2, a1);
-        const [x2o, y2o] = polar(r2, a2);
-        const [x2i, y2i] = polar(r1, a2);
-        const [x1i, y1i] = polar(r1, a1);
-        return `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${r2} ${r2} 0 0 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x2i.toFixed(2)} ${y2i.toFixed(2)} A ${r1} ${r1} 0 0 0 ${x1i.toFixed(2)} ${y1i.toFixed(2)} Z`;
-      }
-
-      function outerArcPath(r, a1, a2) {
-        const [x1, y1] = polar(r, a1);
-        const [x2, y2] = polar(r, a2);
-        return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
-      }
-
-      function el(tag, attrs) {
-        const node = document.createElementNS(svgNS, tag);
-        Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
-        return node;
-      }
-
-      function setActive(i) {
-        activeIdx = i;
-        const cur = AREAS[i];
-        centerEl.style.backgroundImage = `url('${cur.img}')`;
-        centerEl.style.setProperty('--center-overlay', cur.overlay);
-        centerEl.style.setProperty('--center-ring', cur.id === 'arena' ? '#F59E0B' : cur.color);
-        metaEl.textContent = cur.meta;
-        titleEl.textContent = cur.title;
-        btnEl.href = cur.href;
-        btnEl.textContent = cur.type === 'link' ? 'Jogar agora →' : 'Explorar →';
-
-        document.querySelectorAll('.arc-wedge-group').forEach((g, idx) => {
-          g.classList.toggle('is-active', idx === i);
-        });
-        document.querySelectorAll('.arc-mobile-btn').forEach((b, idx) => {
-          b.classList.toggle('is-active', idx === i);
-        });
-      }
-
-      function navigateTo(a) {
-        if (a.type === 'link') {
-          window.location.href = a.href;
+      function navigate(item) {
+        if (item.type === 'link') {
+          window.location.href = item.href;
           return;
         }
-        const sec = document.querySelector(a.href);
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const fbtn = document.querySelector(`.filter-btn[data-disc="${a.id}"]`);
-        if (fbtn && typeof filterDisc === 'function') filterDisc(a.id, fbtn);
+        const target = document.querySelector(item.href);
+        if (target) {
+          if (typeof filterDisc === 'function') {
+            const btn = document.querySelector(`.filter-btn[data-disc="${item.id}"]`);
+            if (btn) filterDisc(item.id, btn);
+          }
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
-      AREAS.forEach((a, i) => {
-        const a1 = START_OFFSET + i * STEP;
-        const a2 = a1 + STEP;
-        const mid = (a1 + a2) / 2;
-        const d = wedgePath(R_IN, R_OUT, a1, a2);
+      ITEMS.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'curtain-panel' + (item.type === 'link' ? ' is-arena' : '') + (idx === 0 ? ' is-active' : '');
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', item.title + ' — ' + item.meta);
+        el.style.backgroundImage = `url('${item.img}')`;
+        el.style.setProperty('--panel-accent', item.accent);
+        el.style.setProperty('--panel-dark', item.dark);
 
-        // Clip path
-        const cp = el('clipPath', { id: `clip-${a.id}` });
-        cp.appendChild(el('path', { d }));
-        defs.appendChild(cp);
+        el.innerHTML = `
+          <div class="curtain-spine"><span>${item.spine}</span></div>
+          <div class="curtain-content">
+            <span class="curtain-badge">${item.meta}</span>
+            <h2 class="curtain-title">${item.title}</h2>
+            <p class="curtain-desc">${item.desc}</p>
+            <a class="curtain-cta" href="${item.href}">${item.cta}</a>
+          </div>
+        `;
 
-        // Bounding box para a imagem cobrir o arco de forma proporcional
-        const pts = [polar(R_IN, a1), polar(R_IN, a2), polar(R_OUT, a1), polar(R_OUT, a2), polar(R_OUT, mid)];
-        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-        const minX = Math.min(...xs) - 10, minY = Math.min(...ys) - 10;
-        const bw = Math.max(...xs) - minX + 10, bh = Math.max(...ys) - minY + 10;
-
-        // Interactive wedge group (FIXO — nunca muda de lugar no hover!)
-        const wg = el('g', {
-          class: `arc-wedge-group${a.id === 'arena' ? ' is-arena' : ''}${i === activeIdx ? ' is-active' : ''}`,
-          role: 'button',
-          tabindex: '0',
-          'aria-label': `${a.title} — ${a.meta}`
-        });
-
-        const clipped = el('g', { 'clip-path': `url(#clip-${a.id})` });
-        const img = el('image', {
-          href: a.img,
-          x: minX.toFixed(1),
-          y: minY.toFixed(1),
-          width: bw.toFixed(1),
-          height: bh.toFixed(1),
-          preserveAspectRatio: 'xMidYMid slice',
-          class: 'arc-wedge-img'
-        });
-        clipped.appendChild(img);
-        clipped.appendChild(el('path', { d, fill: a.tint, class: 'arc-wedge-tint' }));
-        wg.appendChild(clipped);
-
-        // Crisp white separator stroke
-        wg.appendChild(el('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': '4.5', class: 'arc-wedge-stroke' }));
-
-        wg.addEventListener('mouseenter', () => setActive(i));
-        wg.addEventListener('focus', () => setActive(i));
-        wg.addEventListener('click', () => navigateTo(a));
-        wg.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter' || ev.key === ' ') {
+        const cta = el.querySelector('.curtain-cta');
+        cta.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (item.type === 'disc') {
             ev.preventDefault();
-            navigateTo(a);
+            navigate(item);
           }
         });
-        wedgesG.appendChild(wg);
 
-        // Gold outer accent arc specifically for Arena de Jogos
-        if (a.id === 'arena') {
-          accentG.appendChild(el('path', {
-            d: outerArcPath(R_OUT + 9, a1 + 3, a2 - 3),
-            fill: 'none',
-            stroke: '#F59E0B',
-            'stroke-width': '5.5',
-            'stroke-linecap': 'round'
-          }));
-        }
-
-        // Crisp centered label inside each wedge (always upright & legible)
-        const [lx, ly] = polar(R_MID + 2, mid);
-        const text = el('text', {
-          x: lx.toFixed(1),
-          y: (ly - (a.label.length > 1 ? 5 : 0)).toFixed(1),
-          'text-anchor': 'middle',
-          'dominant-baseline': 'middle',
-          class: `arc-label${a.id === 'arena' ? ' is-arena-label' : ''}`
+        el.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 900) setActive(idx);
         });
-        a.label.forEach((line, li) => {
-          const ts = el('tspan', { x: lx.toFixed(1), dy: li === 0 ? '0' : '14' });
-          ts.textContent = line;
-          text.appendChild(ts);
+        el.addEventListener('focus', () => setActive(idx));
+        el.addEventListener('click', () => {
+          if (activeIdx === idx) {
+            navigate(item);
+          } else {
+            setActive(idx);
+          }
         });
-        labelsG.appendChild(text);
+        el.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            if (activeIdx === idx) navigate(item);
+            else setActive(idx);
+          }
+        });
 
-        // Mobile fallback button grid
-        if (mobileGrid) {
-          const mb = document.createElement('button');
-          mb.type = 'button';
-          mb.className = `arc-mobile-btn${a.id === 'arena' ? ' is-arena' : ''}${i === activeIdx ? ' is-active' : ''}`;
-          mb.style.setProperty('--m-color', a.color);
-          mb.textContent = a.title;
-          mb.addEventListener('click', () => { setActive(i); navigateTo(a); });
-          mobileGrid.appendChild(mb);
-        }
+        strip.appendChild(el);
+        panels.push(el);
       });
-
-      window.arcExplore = function(ev) {
-        const cur = AREAS[activeIdx];
-        if (cur.type === 'link') return true;
-        ev.preventDefault();
-        navigateTo(cur);
-        return false;
-      };
-
-      setActive(0); // Inicia com História Geral no centro
     })();
   </script>
 </body>
