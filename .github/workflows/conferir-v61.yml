@@ -1,0 +1,37 @@
+name: Validar portal V61
+on:
+  push:
+    branches: [preparo-v61-f2f7041]
+    paths: ['.github/workflows/conferir-v61.yml']
+permissions:
+  contents: write
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: preparo
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: f2f7041d40e56bcd1e0d06d1e603f6eea02c0f2f
+          path: repo
+      - name: Verificar arquivos antes de criar a proposta
+        run: |
+          set -eu
+          git -C repo switch -c portal-v61
+          git -C repo branch backup-v60-f2f7041
+          mkdir orig61
+          git -C repo archive HEAD | tar -xf - -C orig61
+          python3 preparo/build61.py
+          sha256sum --quiet -c preparo/conferir61.sha256
+          cp -R V61/. repo/
+          cd repo
+          git add .
+          test "$(git diff --cached --name-only | wc -l)" -eq 153
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V61 — trilhas, progresso por arquivo, classificação por códigos e treino de memória'
+          git push --atomic origin backup-v60-f2f7041 portal-v61
