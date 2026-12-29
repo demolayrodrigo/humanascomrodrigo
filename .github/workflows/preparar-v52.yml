@@ -1,0 +1,40 @@
+name: Preparar e conferir V52
+on:
+  push:
+    branches: [preparo-v52-c4e293a]
+    paths: ['.github/workflows/preparar-v52.yml']
+permissions:
+  contents: write
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: preparo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c4e293af44eb4baddf3e9b7815d86bca0aa5c5cf
+          path: repo
+      - name: Gerar e validar os 209 arquivos antes de criar a proposta
+        run: |
+          set -eu
+          cp preparo/{build.py,busca.js,common.js,layout.css} .
+          git -C repo switch -c portal-v52
+          git -C repo archive HEAD > original.tar
+          mkdir humanascomrodrigo-main
+          tar -xf original.tar -C humanascomrodrigo-main
+          python3 build.py
+          python3 -c "from pathlib import Path; Path('V52/assets/aula.js').write_text(Path('humanascomrodrigo-main/arte/a03/index.html').read_text().split('<script>')[1].split('</script>')[0])"
+          (cd V52 && sha256sum -c ../preparo/v52.sha256 --quiet)
+          test "$(find V52 -type f | wc -l)" -eq 209
+          cp -R V52/. repo/
+          cd repo
+          git add .
+          test "$(git diff --cached --name-only | wc -l)" -eq 161
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Atualiza o portal para a V52 com menu unificado, busca e ajustes para celular'
+          git push origin HEAD:refs/heads/portal-v52
