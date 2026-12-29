@@ -861,6 +861,7 @@
     </footer>
   </main>
 
+  <script src="../assets/hcr53.js"></script>
   <script src="./banco_questoes.js"></script>
   <script>
     (function () {
@@ -1151,7 +1152,7 @@
         const pool = customPool || getFilteredPool();
         if (!pool.length) return;
         const qty = customPool ? pool.length : Math.min(state.qty, pool.length);
-        state.exam = customPool ? shuffle(pool) : pickExam(pool, qty);
+        state.exam = (customPool ? shuffle(pool) : pickExam(pool, qty)).map(HCR.exam);
         state.examTitle = customTitle || buildExamTitle(state.exam.length);
         state.answers = new Array(state.exam.length).fill(null);
         state.curIdx = 0;
@@ -1409,7 +1410,7 @@
         const pool = getFilteredPool();
         if (!pool.length) return;
         const qty = Math.min(state.qty, pool.length);
-        const exam = pickExam(pool, qty);
+        const exam = pickExam(pool, qty).map(HCR.exam);
         const title = buildExamTitle(exam.length);
 
         const qHtml = exam.map((q, i) => {
