@@ -215,7 +215,7 @@
 
 <meta name="description" content="HUMANAS COM RODRIGO — Portal Complementar. Estude, pratique e revise com o Professor Rodrigo.">
 <link rel="stylesheet" href="./assets/layout.css"><script defer src="./assets/common.js"></script>
-<link rel="stylesheet" href="./assets/hcr55.css"><script src="./assets/catalogo.js"></script><script src="./assets/hcr55.js"></script></head>
+<link rel="stylesheet" href="./assets/hcr55.css"><script src="./assets/catalogo.js"></script><script src="./assets/hcr55.js"></script><style>@media(max-width:480px){.mod-grid{grid-template-columns:minmax(0,1fr)!important}.mod-item{min-width:0;overflow-wrap:anywhere}}.mod-item:has(.hit56){flex-wrap:wrap;height:auto!important}.hit56{display:block;flex:1 0 100%;font-size:14px;line-height:1.5;padding:9px;background:#eef5fc;color:#16395a;border-radius:7px;overflow-wrap:anywhere;box-sizing:border-box}.curtain-menu-section[hidden],.menu-section[hidden]{display:none!important}</style><style>#plano60{margin:12px 0;background:#eff6ff;color:#173457;padding:14px;border-radius:12px;border-left:4px solid #235885}#plano60 h3{margin:0;color:#193e64;font-size:18px}</style></head>
 <body>
   <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="./index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="./jogos/index.html">Arena de Jogos</a><a href="./simulados/index.html">Simulados</a><a href="./indicacoes/index.html">Indicações</a><a href="./infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="./index.html#estudos">Meus estudos</a><a href="./index.html" aria-current="page">Início</a><a href="./index.html#sec-hist-geral" onclick="q52.value='';jumpTo('hist-geral',this)">História Geral</a><a href="./index.html#sec-hist-brasil" onclick="q52.value='';jumpTo('hist-brasil',this)">História do Brasil</a><a href="./geografia/index.html">Geografia</a><a href="./arte/index.html">História da Arte</a><a href="./filosofia/index.html">Filosofia</a><a href="./sociologia/index.html">Sociologia</a><a href="./redacao/index.html">Redação</a><a href="./jogos/index.html">Arena de Jogos</a><a href="./simulados/index.html">Simulados</a><a href="./indicacoes/index.html">Indicações</a><a href="./infograficos/index.html">Infográficos</a></div></details></div></nav>
 
@@ -228,7 +228,7 @@
       </a>
     </section>
 
-    <section id="painel55"></section><div id="busca52"><input class="search-input" type="search" aria-label="Buscar módulo, tema ou autor" placeholder="Buscar módulo, tema ou autor..." oninput="searchMods(this.value)"></div><section class="curtain-menu-section animate-in" aria-label="Menu Cortina das Disciplinas e Arena de Jogos">
+    <section id="painel55"></section><div id="busca52"><input class="search-input" type="search" aria-label="Buscar módulo, tema ou autor" placeholder="Buscar nas aulas e glossários..." oninput="searchMods(this.value)"></div><section class="curtain-menu-section animate-in" aria-label="Menu Cortina das Disciplinas e Arena de Jogos">
       <div class="curtain-strip" id="curtainStrip"></div>
       <div class="curtain-hint">Escolha uma área para ver os módulos ou use a busca acima.</div>
     </section>
@@ -742,7 +742,19 @@
 
 const q52=document.querySelector('.search-input');
 const normalize52=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let carregando56=false,erro56=false,delay56;
 function searchMods(q){
+ clearTimeout(delay56);
+ if(q.trim().length>=3&&!window.indice56&&!carregando56){
+   carregando56=true;
+   const js=document.createElement('script');js.src='./assets/indice56.js';
+   js.onload=()=>searchMods(q52.value);js.onerror=()=>{erro56=true;searchMods(q52.value)};document.head.append(js)
+ }
+ if(q.trim().length>=3&&window.indice56)delay56=setTimeout(()=>buscar56(q),140);
+ else buscar56(q)
+}
+const cache56={};
+function buscar56(q){
  document.querySelector('.curtain-menu-section').hidden=!!q.trim();
  const words=normalize52(q).split(/\s+/);
  let count=0;
@@ -751,7 +763,22 @@ function searchMods(q){
    let found=0;
    for(const item of sec.querySelectorAll('.mod-item')){
      const data=normalize52(item.dataset.title);
-     const match=words.every(w=>data.includes(w));
+     const code=data.split(' ')[0],arr=window.indice56?.[code];
+     let pos=-1;
+     if(arr&&q.trim().length>=3){
+       const texts=cache56[code]||=arr.map(normalize52);
+       pos=texts.findIndex(s=>s.includes(normalize52(q)));
+       if(pos<0)pos=texts.findIndex(s=>words.every(w=>s.includes(w)||code===w));
+     }
+     const match=pos>=0||words.every(w=>data.includes(w));
+     item.querySelector('.hit56')?.remove();
+     if(item.hash)item.setAttribute('href',item.getAttribute('href').split('#')[0]);
+     if(pos>=0){
+       const note=document.createElement('small');note.className='hit56';
+       const text=arr[pos],at=Math.max(0,cache56[code][pos].indexOf(words.find(w=>w!==code)||words[0])-38);
+       note.textContent='Abrir trecho → '+(at?'…':'')+text.slice(at,at+150)+(at+150<text.length?'…':'');
+       item.append(note);item.setAttribute('href',item.getAttribute('href')+'#tema'+(pos+1))
+     }
      item.classList.toggle('hidden',!match);
      if(match)found++;
    }
@@ -759,6 +786,7 @@ function searchMods(q){
    if(visible)count+=found;
  }
  document.getElementById('status52').textContent=count?count+(count===1?' módulo encontrado':' módulos encontrados'):'Nenhum módulo encontrado. Tente outro tema ou limpe os filtros.';
+ if(q.trim().length>=3&&!window.indice56)document.getElementById('status52').textContent=erro56?'Busca limitada aos títulos e descrições. Recarregue para tentar novamente.':'Buscando dentro das aulas…';
 }
 function clear52(){
  q52.value='';
