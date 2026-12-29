@@ -1190,6 +1190,48 @@
     .v50-disc-row a { white-space: nowrap; }
   }
 
+
+  /* v51: Menu compacto mobile com botão recolhível + proteção de rolagem */
+  .v51-topbar { position: sticky; top: 0; z-index: 40; }
+  .v51-bar {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .v51-brand { font-size: 15px !important; white-space: nowrap; }
+  .v51-desktop-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .v51-desktop-links a {
+    text-decoration: none; font-size: 12.5px; font-weight: 700; color: #475569;
+    padding: 5px 10px; border-radius: 999px; transition: all .15s ease;
+  }
+  .v51-desktop-links a:hover { background: #F1F5F9; color: #0F172A; }
+  .v51-pill {
+    text-decoration: none; font-size: 12px !important; font-weight: 800 !important;
+    padding: 6px 12px !important; border-radius: 999px; display: inline-flex; align-items: center;
+  }
+  .v51-pill-arena { background: #1E3A5F !important; color: #FFFFFF !important; }
+  .v51-pill-sim   { background: #1E3A5F !important; border: 1px solid #D97706; color: #FCD34D !important; }
+  .v51-pill-ind   { background: #047857 !important; color: #FFFFFF !important; }
+  .v51-pill-inf   { background: #D97706 !important; color: #0F172A !important; }
+  .v51-menu-btn {
+    display: none; border: 1px solid #CBD5E1; background: #F8FAFC; color: #0F172A;
+    font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .v51-drawer {
+    border-top: 1px solid rgba(15,23,42,.08); padding: 10px 16px 14px;
+    background: #FFFFFF; box-shadow: 0 10px 24px rgba(15,23,42,.08);
+  }
+  .v51-drawer-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .v51-drawer-discs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .v51-drawer-discs a {
+    text-decoration: none; font-size: 13px; font-weight: 700; color: #1E293B;
+    background: #F1F5F9; padding: 8px 10px; border-radius: 10px; text-align: center;
+  }
+  .game-view, [id^="view-"] { scroll-margin-top: 68px; }
+  @media (max-width: 960px) {
+    .v51-desktop-links { display: none; }
+    .v51-menu-btn { display: inline-flex; align-items: center; gap: 4px; }
+  }
+
 </style>
 
   <style id="v40-novos-jogos-style">
@@ -1232,25 +1274,39 @@
 
 </head>
 <body>
-  <nav class="topbar">
-    <div class="topbar-inner v50-topbar">
-      <div class="v50-top-row">
-        <a class="brand" href="../index.html">HUMANAS COM RODRIGO</a>
-        <div class="v50-hub-pills">
-          <a class="v50-pill v50-pill-arena active" href="../jogos/index.html">Arena de Jogos</a>
-          <a class="v50-pill v50-pill-sim" href="../simulados/index.html">Simulados</a>
-          <a class="v50-pill v50-pill-ind" href="../indicacoes/index.html">Indicações</a>
-          <a class="v50-pill v50-pill-inf" href="../infograficos/">Infográficos</a>
-        </div>
-      </div>
-      <div class="nav-links v50-disc-row">
+  <nav class="topbar v51-topbar">
+    <div class="v51-bar">
+      <a class="brand v51-brand" href="../index.html">HUMANAS COM RODRIGO</a>
+      <button type="button" class="v51-menu-btn" id="v51MenuBtn" aria-expanded="false" aria-controls="v51Drawer">☰ Menu</button>
+      <div class="v51-desktop-links">
         <a href="../index.html">Menu Total</a>
         <a data-color="hist-g" href="../historia/index.html">História</a>
         <a data-color="geo" href="../geografia/index.html">Geografia</a>
-        <a data-color="arte" href="../arte/index.html">História da Arte</a>
+        <a data-color="arte" href="../arte/index.html">Arte</a>
         <a data-color="fil" href="../filosofia/index.html">Filosofia</a>
         <a data-color="soc" href="../sociologia/index.html">Sociologia</a>
         <a data-color="red" href="../redacao/index.html">Redação</a>
+        <a class="v51-pill v51-pill-arena" href="../jogos/index.html">Arena</a>
+        <a class="v51-pill v51-pill-sim" href="../simulados/index.html">Simulados</a>
+        <a class="v51-pill v51-pill-ind" href="../indicacoes/index.html">Indicações</a>
+        <a class="v51-pill v51-pill-inf" href="../infograficos/">Infográficos</a>
+      </div>
+    </div>
+    <div class="v51-drawer" id="v51Drawer" hidden>
+      <div class="v51-drawer-group">
+        <a class="v51-pill v51-pill-arena" href="../jogos/index.html">Arena de Jogos</a>
+        <a class="v51-pill v51-pill-sim" href="../simulados/index.html">Simulados</a>
+        <a class="v51-pill v51-pill-ind" href="../indicacoes/index.html">Indicações</a>
+        <a class="v51-pill v51-pill-inf" href="../infograficos/">Infográficos</a>
+      </div>
+      <div class="v51-drawer-discs">
+        <a href="../index.html">Menu Total</a>
+        <a href="../historia/index.html">História</a>
+        <a href="../geografia/index.html">Geografia</a>
+        <a href="../arte/index.html">História da Arte</a>
+        <a href="../filosofia/index.html">Filosofia</a>
+        <a href="../sociologia/index.html">Sociologia</a>
+        <a href="../redacao/index.html">Redação</a>
       </div>
     </div>
   </nav>
@@ -1261,7 +1317,7 @@
     <section class="hero animate-in" style="padding: 24px 28px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #b45309 100%);">
       <div class="kicker">Gamificação &amp; Desafio Mensal • 7 Disciplinas • 145 Módulos Integrados</div>
       <h1 style="font-size: 26px;">Arena de Jogos das Humanas</h1>
-      <p style="margin-bottom: 0;">Treine História Geral, História do Brasil, Filosofia, Sociologia e História da Arte em 16 jogos interativos de raciocínio ativo (incluindo Contexto, Repertório, Detetive, Memória, Termo, Cruzadas, Anacronismo, Duelo, Dominó, Fato ou Mito e Mapa) e dispute o ranking oficial dos Melhores do Mês.</p>
+      <p style="margin-bottom: 0;">Treine História Geral, História do Brasil, Filosofia, Sociologia e História da Arte em 21 jogos interativos de raciocínio ativo (incluindo Contexto, Repertório, Detetive, Memória, Termo, Cruzadas, Anacronismo, Duelo, Dominó, Fato ou Mito e Mapa) e dispute o ranking oficial dos Melhores do Mês.</p>
       <div class="arena-stats">
         <span class="pill">Copa Humanas (Desafio Mensal)</span>
         <span class="pill">21 Jogos + Desafio Mensal</span>
@@ -6086,5 +6142,19 @@
         renderDailyHub();
       }
     </script>
+
+<script>
+(function(){
+  var btn = document.getElementById('v51MenuBtn');
+  var drw = document.getElementById('v51Drawer');
+  if (!btn || !drw) return;
+  btn.addEventListener('click', function(){
+    var open = drw.hasAttribute('hidden');
+    if (open) { drw.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); btn.textContent='✕ Fechar'; }
+    else { drw.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); btn.textContent='☰ Menu'; }
+  });
+})();
+</script>
+
 </body>
 </html>
