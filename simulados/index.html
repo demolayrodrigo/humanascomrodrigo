@@ -652,10 +652,10 @@
   </style>
 <meta name="description" content="Gerador de Simulados — HUMANAS COM RODRIGO. Estude, pratique e revise com o Professor Rodrigo.">
 <link rel="stylesheet" href="../assets/layout.css"><script defer src="../assets/common.js"></script>
-</head>
+<link rel="stylesheet" href="../assets/hcr54.css"><link rel="stylesheet" href="../assets/hcr55.css"><script src="../assets/catalogo.js"></script><script src="../assets/hcr55.js"></script></head>
 <body>
 
-  <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
+  <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html#estudos">Meus estudos</a><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
 
   <main class="container">
     <div class="print-only-header">
@@ -768,9 +768,9 @@
           </div>
         </div>
 
-        <div class="availability-bar">
+        <div id="start54" class="availability-bar">
           <div class="availability-text">
-            Pool disponível neste recorte: <strong id="pool-count">0</strong> questões
+            Neste recorte: <strong id="pool-count">0</strong> questões
             <div id="pool-hint" style="font-size:12.5px;color:var(--muted);"></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -861,6 +861,7 @@
     </footer>
   </main>
 
+  <script src="../assets/hcr53.js"></script>
   <script src="./banco_questoes.js"></script>
   <script>
     (function () {
@@ -960,12 +961,13 @@
       // Build module select with live search
       const modSel = $('mod-select');
       function renderModOptions(filterText) {
-        const q = (filterText || '').toLowerCase().trim();
+        const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+        const q = norm(filterText||'');
         modSel.innerHTML = '';
         let firstVal = null;
         MODS.forEach(([code, d, title, eixo], idx) => {
           const hay = `${code} ${DISC[d]} ${title} ${eixo}`.toLowerCase();
-          if (q && !hay.includes(q)) return;
+          if (q && !norm(hay).includes(q)) return;
           const opt = document.createElement('option');
           opt.value = String(idx);
           opt.textContent = `[${code}] ${DISC[d]} — ${title}`;
@@ -975,7 +977,7 @@
         if (firstVal !== null) {
           modSel.value = String(firstVal);
           state.selectedModIdx = firstVal;
-        }
+        } else state.selectedModIdx=-1;
         updatePool();
       }
       $('mod-search').oninput = (e) => renderModOptions(e.target.value);
@@ -1151,7 +1153,7 @@
         const pool = customPool || getFilteredPool();
         if (!pool.length) return;
         const qty = customPool ? pool.length : Math.min(state.qty, pool.length);
-        state.exam = customPool ? shuffle(pool) : pickExam(pool, qty);
+        state.exam = (customPool ? shuffle(pool) : pickExam(pool, qty)).map(HCR.exam);
         state.examTitle = customTitle || buildExamTitle(state.exam.length);
         state.answers = new Array(state.exam.length).fill(null);
         state.curIdx = 0;
@@ -1281,6 +1283,7 @@
         }
         stopTimer();
         state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+        Estudo.exam(state,MODS,BANK);
         renderResults();
         showView('results');
       }
@@ -1409,7 +1412,7 @@
         const pool = getFilteredPool();
         if (!pool.length) return;
         const qty = Math.min(state.qty, pool.length);
-        const exam = pickExam(pool, qty);
+        const exam = pickExam(pool, qty).map(HCR.exam);
         const title = buildExamTitle(exam.length);
 
         const qHtml = exam.map((q, i) => {
@@ -1558,6 +1561,18 @@
       // Init
       renderFedOptions('');
       renderModOptions('');
+      const selectedCode=new URLSearchParams(location.search).get('aula');
+      const mi=MODS.findIndex(m=>m[0]===selectedCode);
+      if(mi>=0){
+        document.querySelector('[data-mode="modulo"]').click();
+        modSel.value=String(mi);modSel.onchange();
+        document.querySelector('[data-qty="10"]').click();
+      }
+      if(new URLSearchParams(location.search).has('erros')){
+        const err=Estudo.read().examErrors||[];
+        const retry=err.map(id=>BANK[id]).filter(Boolean);
+        if(retry.length) startExam(retry.slice(0,45),'Caderno de erros • Simulados');
+      }
       updatePool();
     })();
   </script>

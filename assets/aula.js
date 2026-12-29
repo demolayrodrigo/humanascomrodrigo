@@ -21,7 +21,7 @@
       const answered = scope.querySelectorAll('.question-box[data-answered="1"]');
       const correct = scope.querySelectorAll('.question-box[data-correct="1"]');
       const el = scope.querySelector('.score-text');
-      if (el) el.textContent = `Placar deste módulo (objetivas): ${correct.length} acertos de ${answered.length} respondidas`;
+      if (el) el.textContent = `Acertos • ${correct.length} de ${answered.length} respondidas`;
     }
     function pickOpt(li) {
       const qbox = li.closest('.question-box');
@@ -44,9 +44,11 @@
         ansBox.classList.add('open');
         if (btn) btn.textContent = 'Ocultar resolução';
       }
+      HCR.record(qbox,li);
       updateScore(qbox.closest('.module-view') || document);
     }
     function resetScore(btn) {
+      if (!confirm('Iniciar nova tentativa com as alternativas em nova ordem? O placar atual será zerado.')) return;
       const scope = btn.closest('.module-view') || document;
       scope.querySelectorAll('.question-box[data-ans]').forEach(q => {
         delete q.dataset.answered;
@@ -58,5 +60,6 @@
         if (b) b.textContent = 'Ver resolução comentada';
       });
       updateScore(scope);
+      HCR.reset();
     }
   

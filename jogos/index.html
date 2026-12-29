@@ -1276,7 +1276,7 @@
 <link rel="stylesheet" href="../assets/layout.css"><script defer src="../assets/common.js"></script>
 </head>
 <body>
-  <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
+  <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html#estudos">Meus estudos</a><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html" aria-current="page">Arena de Jogos</a><a href="../simulados/index.html">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
 
   <main class="container">
     <div class="breadcrumb"><a href="../index.html">Menu Total</a> &rsaquo; Arena de Jogos</div>
@@ -5253,13 +5253,24 @@
     /* ===== JOGO 17: DUELO DE CONCEITOS ===== */
     let dueloHits = 0, dueloTries = 0, dueloStreak = 0, dgAnswered = false;
     function initDueloGloss() {
+      const code=new URLSearchParams(location.search).get('aula');
+      if(code && v40Pool('all').filter(x=>x.m===code).length>=4){
+        const sel=document.getElementById('duelo-disc');
+        sel.options[0].textContent='Aula '+code;
+        if(!sel.querySelector('[value="global"]'))sel.add(new Option('Todas as disciplinas','global'));
+      }
       dueloHits = 0; dueloTries = 0; dueloStreak = 0;
       nextDuelo();
     }
     function nextDuelo() {
       dgAnswered = false;
       const disc = document.getElementById('duelo-disc').value;
-      const pool = v40Pool(disc);
+      let pool = v40Pool(disc==='global'?'all':disc);
+      const code=new URLSearchParams(location.search).get('aula');
+      if(code && disc==='all'){
+        const local=pool.filter(x=>x.m===code);
+        if(local.length>=4)pool=local;
+      }
       if (pool.length < 4) return;
       const target = v40Pick(pool);
       const samePool = pool.filter(x => x.d === target.d && x.t !== target.t);
