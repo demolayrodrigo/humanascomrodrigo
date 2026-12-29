@@ -1,3 +1,7 @@
+# Documento histórico • Não ativar nesta versão
+
+O placar da V52 funciona no navegador. Antes de configurar um ranking compartilhado, revise a proteção dos dados dos alunos, separe os registros pessoais do placar público e valide o resultado no servidor. As instruções antigas abaixo ficam arquivadas para referência.
+
 # Guia Rápido: Ativar o Ranking Online ("Melhores do Mês") com Supabase
 
 Por padrão, a **Arena de Jogos** já funciona 100% offline/estática no navegador (salvando o histórico local no dispositivo). Para ativar o **Ranking Oficial Online compartilhado entre todos os alunos**, siga estes 4 passos gratuitos:

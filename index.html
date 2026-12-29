@@ -213,24 +213,11 @@
     }
   </style>
 
+<meta name="description" content="HUMANAS COM RODRIGO — Portal Complementar. Estude, pratique e revise com o Professor Rodrigo.">
+<link rel="stylesheet" href="./assets/layout.css"><script defer src="./assets/common.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html">HUMANAS COM RODRIGO</a>
-      <div class="nav-links">
-        <a class="active" href="./index.html" onclick="pulseNav(this)">Menu Total</a>
-        <a data-color="hist-g" href="#sec-hist-geral" onclick="jumpTo('hist-geral', this)">História Geral</a>
-        <a data-color="hist-b" href="#sec-hist-brasil" onclick="jumpTo('hist-brasil', this)">História do Brasil</a>
-        <a data-color="geo" href="#sec-geografia" onclick="jumpTo('geografia', this)">Geografia</a>
-        <a data-color="arte" href="#sec-arte" onclick="jumpTo('arte', this)">História da Arte</a>
-        <a data-color="fil" href="#sec-filosofia" onclick="jumpTo('filosofia', this)">Filosofia</a>
-        <a data-color="soc" href="#sec-sociologia" onclick="jumpTo('sociologia', this)">Sociologia</a>
-        <a data-color="red" href="#sec-redacao" onclick="jumpTo('redacao', this)">Redação</a>
-        <a href="./jogos/index.html">Arena de Jogos</a> <a href="./simulados/index.html" style="margin-left:4px;padding:7px 14px;border-radius:999px;background:#1E3A5F;border:1px solid #D97706;color:#FCD34D;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Simulados</a> <a href="./indicacoes/index.html" style="margin-left:4px;padding:7px 14px;border-radius:999px;background:#047857;color:#FFFFFF;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Indicações</a> <a href="infograficos/" style="margin-left:8px;padding:7px 14px;border-radius:999px;background:#D97706;color:#0F172A;font-weight:800;font-size:13px;text-decoration:none;display:inline-block;">Infográficos</a>
-      </div>
-    </div>
-  </nav>
+  <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="./index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="./jogos/index.html">Arena de Jogos</a><a href="./simulados/index.html">Simulados</a><a href="./indicacoes/index.html">Indicações</a><a href="./infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="./index.html" aria-current="page">Início</a><a href="./index.html#sec-hist-geral" onclick="q52.value='';jumpTo('hist-geral',this)">História Geral</a><a href="./index.html#sec-hist-brasil" onclick="q52.value='';jumpTo('hist-brasil',this)">História do Brasil</a><a href="./geografia/index.html">Geografia</a><a href="./arte/index.html">História da Arte</a><a href="./filosofia/index.html">Filosofia</a><a href="./sociologia/index.html">Sociologia</a><a href="./redacao/index.html">Redação</a><a href="./jogos/index.html">Arena de Jogos</a><a href="./simulados/index.html">Simulados</a><a href="./indicacoes/index.html">Indicações</a><a href="./infograficos/index.html">Infográficos</a></div></details></div></nav>
 
   <main class="container">
     <section class="clean-hero-head animate-in">
@@ -241,9 +228,9 @@
       </a>
     </section>
 
-    <section class="curtain-menu-section animate-in" aria-label="Menu Cortina das Disciplinas e Arena de Jogos">
+    <div id="busca52"><input class="search-input" type="search" aria-label="Buscar módulo, tema ou autor" placeholder="Buscar módulo, tema ou autor..." oninput="searchMods(this.value)"></div><section class="curtain-menu-section animate-in" aria-label="Menu Cortina das Disciplinas e Arena de Jogos">
       <div class="curtain-strip" id="curtainStrip"></div>
-      <div class="curtain-hint">Passe o mouse ou toque para abrir uma área • Clique novamente para acessar</div>
+      <div class="curtain-hint">Escolha uma área para ver os módulos ou use a busca acima.</div>
     </section>
 
     <div class="filter-bar">
@@ -257,10 +244,10 @@
         <button class="filter-btn" data-disc="sociologia" onclick="filterDisc('sociologia', this)">Sociologia (32)</button>
         <button class="filter-btn" data-disc="redacao" onclick="filterDisc('redacao', this)">Redação (12)</button>
       </div>
-      <input class="search-input" type="search" placeholder="Buscar módulo, tema ou autor..." oninput="searchMods(this.value)">
+      
     </div>
 
-    <section id="sec-hist-geral" class="menu-section hist-g animate-in" data-disc="hist-geral">
+    <div id="search52"><span role="status" id="status52"></span><button onclick="clear52()">Limpar busca e filtros</button></div><section id="sec-hist-geral" class="menu-section hist-g animate-in" data-disc="hist-geral">
       <h2>História — Frente A: História Geral (19 Módulos)</h2>
       <p class="menu-sub">Ordem cronológica, da teoria da história e Antiguidade ao Tempo Presente.</p>
       <div class="mod-grid">
@@ -472,14 +459,14 @@
     <section id="sec-arena" class="arena-home-section animate-in" aria-label="Arena de Jogos e Desafio Mensal">
       <div class="arena-home-head">
         <div>
-          <div class="kicker" style="color: var(--arte); margin-bottom: 4px;">Gamificação &amp; Revisão Ativa • 16 Jogos + Desafio Mensal</div>
+          <div class="kicker" style="color: var(--arte); margin-bottom: 4px;">Gamificação &amp; Revisão Ativa • 21 Jogos + Desafio Mensal</div>
           <h2>Arena de Jogos &amp; Desafio Mensal</h2>
-          <p>Passe o cursor sobre cada faixa para explorar os 16 jogos interativos (incluindo Contexto, Repertório, Detetive, Memória, Termo, Cruzadas, Anacronismo, Duelo, Dominó, Fato ou Mito e Mapa) e o ranking dos Melhores do Mês.</p>
+          <p>Escolha um dos 21 jogos para revisar o conteúdo ou participe da Copa Humanas.</p>
         </div>
         <a class="btn outline" href="./jogos/index.html" style="white-space:nowrap;">Abrir Arena Completa &rarr;</a>
       </div>
 
-      <div class="arena-vertical-accordion">
+      <div class="more52"><a href="./jogos/index.html#duelo-gloss">Duelo de Conceitos</a><a href="./jogos/index.html#forca">Forca</a><a href="./jogos/index.html#liga">Liga-Conceitos</a><a href="./jogos/index.html#caca">Caça-Palavras</a><a href="./jogos/index.html#hashtag">Hashtag</a></div><div class="arena-vertical-accordion">
         <a class="arena-vpanel vp-desafio" href="./jogos/index.html#desafio">
           <div class="arena-vpanel-inner">
             <div class="arena-vpanel-top">
@@ -735,6 +722,7 @@
           sec.classList.add('hidden');
         }
       });
+      searchMods(q52.value);
     }
 
     function selectDisc(disc, card) {
@@ -752,14 +740,33 @@
       filterDisc(disc, document.querySelector(`.filter-btn[data-disc="${disc}"]`));
     }
 
-    function searchMods(q) {
-      const term = q.trim().toLowerCase();
-      document.querySelectorAll('.mod-item').forEach(el => {
-        const match = !term || el.dataset.title.includes(term);
-        el.classList.toggle('hidden', !match);
-      });
-    }
-  </script>
+const q52=document.querySelector('.search-input');
+const normalize52=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function searchMods(q){
+ document.querySelector('.curtain-menu-section').hidden=!!q.trim();
+ const words=normalize52(q).split(/\s+/);
+ let count=0;
+ for(const sec of document.querySelectorAll('.menu-section[data-disc]')){
+   const visible=!sec.classList.contains('hidden');
+   let found=0;
+   for(const item of sec.querySelectorAll('.mod-item')){
+     const data=normalize52(item.dataset.title);
+     const match=words.every(w=>data.includes(w));
+     item.classList.toggle('hidden',!match);
+     if(match)found++;
+   }
+   sec.hidden=!found;
+   if(visible)count+=found;
+ }
+ document.getElementById('status52').textContent=count?count+(count===1?' módulo encontrado':' módulos encontrados'):'Nenhum módulo encontrado. Tente outro tema ou limpe os filtros.';
+}
+function clear52(){
+ q52.value='';
+ filterDisc('all',document.querySelector('.filter-btn[data-disc="all"]'));
+ q52.focus();
+}
+searchMods(q52.value);
+</script>
 
   <script>
     (function initCurtainMenu() {
@@ -772,7 +779,7 @@
           spine: 'História Geral',
           title: 'História Geral',
           meta: '19 Módulos',
-          desc: 'Da Antiguidade ao Tempo Presente: síntese teórica, fontes e 950 questões.',
+          desc: 'Da Antiguidade ao Tempo Presente: síntese teórica, fontes e 950 objetivas e 380 discursivas.',
           img: './assets/img/historia-geral.jpg',
           accent: '#1E3A5F',
           dark: 'rgba(15, 23, 42, 0.92)',
@@ -785,7 +792,7 @@
           spine: 'História do Brasil',
           title: 'História do Brasil',
           meta: '18 Módulos',
-          desc: 'Povos originários, Colônia, Império, República e atualidades com 900 questões.',
+          desc: 'Povos originários, Colônia, Império, República e atualidades com 900 objetivas e 360 discursivas.',
           img: './assets/img/historia-brasil.jpg',
           accent: '#047857',
           dark: 'rgba(6, 46, 35, 0.92)',
@@ -890,7 +897,7 @@
         if (target) {
           if (typeof filterDisc === 'function') {
             const btn = document.querySelector(`.filter-btn[data-disc="${item.id}"]`);
-            if (btn) filterDisc(item.id, btn);
+            if (btn) { q52.value=''; filterDisc(item.id, btn); }
           }
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -930,7 +937,7 @@
         });
         el.addEventListener('focus', () => setActive(idx));
         el.addEventListener('click', () => {
-          if (activeIdx === idx) {
+          if (activeIdx === idx || window.innerWidth <= 900) {
             navigate(item);
           } else {
             setActive(idx);
@@ -939,7 +946,7 @@
         el.addEventListener('keydown', (ev) => {
           if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
-            if (activeIdx === idx) navigate(item);
+            if (activeIdx === idx || window.innerWidth <= 900) navigate(item);
             else setActive(idx);
           }
         });

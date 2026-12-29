@@ -1,11 +1,7 @@
-# HUMANAS COM RODRIGO — Portal Pré-Vestibular (v32 — 100% COMPLETO)
+# Humanas com Rodrigo • V52
 
-## Status Atual (v32 — 145/145 módulos completos • 10.150 questões comentadas + 12 Jogos + Desafio Mensal)
-- **História Geral:** 19/19 módulos (`G01`–`G19`) — 1.330 questões.
-- **História do Brasil:** 18/18 módulos (`B01`–`B18`) — 1.260 questões.
-- **Filosofia:** 32/32 módulos (`F01`–`F32`) — 2.240 questões.
-- **Sociologia:** 32/32 módulos (`S01`–`S32`) — 2.240 questões.
-- **História da Arte:** 16/16 módulos (`A01`–`A16`) — 1.120 questões.
-- **Geografia:** 16/16 módulos (`GE01`–`GE16`) — 1.120 questões.
-- **Redação ENEM & Vestibulares (NOVO — 100% COMPLETA):** 12/12 módulos (`R01`–`R12`) — 840 questões.
-- **Arena de Jogos (`jogos/index.html`):** 12 jogos cronometrados + Copa Humanas Desafio Mensal (13 modos).
+Abra index.html na raiz, mantendo as pastas juntas. A versão é estática e pode ser visualizada localmente. No Windows, extraia todo o ZIP primeiro.
+
+São 145 módulos em sete disciplinas, 7.250 questões objetivas e 2.900 discursivas. O gerador usa as mesmas 7.250 objetivas e mais 168. A Arena possui 21 jogos e a Copa Humanas.
+
+O menu usa assets/layout.css e assets/common.js. A correção das atividades usa assets/aula.js. Não remova esses arquivos. O ranking permanece local. Não ative o serviço online antes de revisar as permissões e a privacidade dos dados. A revisão pedagógica das alternativas continua pendente.
