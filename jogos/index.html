@@ -6161,5 +6161,10 @@
  };
  for(const name in groups){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{active=name;if(name==='Todos')field.value='';apply()};box.querySelector('div').append(b)}
  field.oninput=apply;apply()
- })()</script></body>
+ })()</script><script src="../assets/catalogo.js"></script><script>
+ (()=>{const code=new URLSearchParams(location.search).get('aula'),a=aulasPortal.find(m=>m[0]===code);
+ if(a){const nav=document.createElement('nav');nav.style.cssText='display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto';
+ for(const [title,url] of [['Voltar à aula '+code,'../'+a[2]],['Simulado de '+code,'../simulados/index.html?aula='+code]]){
+ const x=document.createElement('a');x.textContent=title;x.href=url;x.style.cssText='padding:10px 14px;border-radius:9px;background:#153a60;color:white';nav.append(x)}
+ document.querySelector('#portal52').after(nav)}})()</script></body>
 </html>

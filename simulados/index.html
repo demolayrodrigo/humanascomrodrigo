@@ -652,7 +652,7 @@
   </style>
 <meta name="description" content="Gerador de Simulados — HUMANAS COM RODRIGO. Estude, pratique e revise com o Professor Rodrigo.">
 <link rel="stylesheet" href="../assets/layout.css"><script defer src="../assets/common.js"></script>
-<link rel="stylesheet" href="../assets/hcr54.css"><link rel="stylesheet" href="../assets/hcr55.css"><script src="../assets/catalogo.js"></script><script src="../assets/hcr55.js"></script></head>
+<link rel="stylesheet" href="../assets/hcr54.css"><link rel="stylesheet" href="../assets/hcr55.css"><script src="../assets/catalogo.js"></script><script src="../assets/hcr55.js"></script><style>.links59{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.links59 a{background:#163959;color:white;border-radius:8px;padding:10px 14px;font-size:14px}@media print{.links59{display:none}}</style></head>
 <body>
 
   <nav id="portal52" aria-label="Navegação principal"><div class="bar52"><a class="logo52" href="../index.html">HUMANAS COM RODRIGO</a><div class="links52"><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div><details><summary>☰ Menu</summary><div class="drawer52"><a href="../index.html#estudos">Meus estudos</a><a href="../index.html">Início</a><a href="../index.html#sec-hist-geral">História Geral</a><a href="../index.html#sec-hist-brasil">História do Brasil</a><a href="../geografia/index.html">Geografia</a><a href="../arte/index.html">História da Arte</a><a href="../filosofia/index.html">Filosofia</a><a href="../sociologia/index.html">Sociologia</a><a href="../redacao/index.html">Redação</a><a href="../jogos/index.html">Arena de Jogos</a><a href="../simulados/index.html" aria-current="page">Simulados</a><a href="../indicacoes/index.html">Indicações</a><a href="../infograficos/index.html">Infográficos</a></div></details></div></nav>
@@ -1399,6 +1399,14 @@
               <strong>Gabarito: ${(q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a]}.</strong> ${esc(q.e)}
             </div>
           `;
+          const lesson=aulasPortal.find(m=>m[0]===mod[0]);
+          if(lesson){
+            const nav=document.createElement('nav');nav.className='links59';
+            for(const [title,url] of [['Revisar '+mod[0],'../'+lesson[2]],['Praticar conceitos','../jogos/index.html?aula='+mod[0]+'#duelo-gloss']]){
+              const a=document.createElement('a');a.textContent=title;a.href=url;a.target='_blank';a.rel='noopener';nav.append(a)
+            }
+            div.append(nav)
+          }
           listEl.appendChild(div);
         });
 
