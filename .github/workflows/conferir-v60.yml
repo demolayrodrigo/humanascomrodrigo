@@ -1,0 +1,37 @@
+name: Conferir portal V56 a V60
+on:
+  push:
+    branches: [preparo-v60-b27ee0a]
+    paths: ['.github/workflows/conferir-v60.yml']
+permissions:
+  contents: write
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: preparo
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: b27ee0adb4f86ded659670f473079966cda75cf7
+          path: repo
+      - name: Conferir a V55 e todas as cinco versões novas
+        run: |
+          set -eu
+          git -C repo switch -c portal-v60
+          git -C repo branch backup-v55-b27ee0a
+          mkdir V55
+          git -C repo archive HEAD | tar -xf - -C V55
+          for v in 56 57 58 59 60; do python3 preparo/atualizar.py "$v"; done
+          sha256sum --quiet -c preparo/versoes.sha256
+          git -C repo config user.name 'github-actions[bot]'
+          git -C repo config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for v in 56 57 58 59 60; do
+            cp -R V$v/. repo/
+            git -C repo add .
+            git -C repo commit -m "Humanas com Rodrigo V$v"
+          done
+          git -C repo push --atomic origin backup-v55-b27ee0a portal-v60
