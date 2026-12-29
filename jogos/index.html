@@ -1309,7 +1309,7 @@
         <div class="daily-grid" id="daily-grid"></div>
         <div class="daily-toast" id="daily-toast"></div>
       </section>
-      <div class="arena-vlist">
+      <section id="find57" aria-label="Escolher jogo"><h2>O que você quer praticar?</h2><input type="search" aria-label="Procurar jogo" placeholder="Nome do jogo ou palavra-chave"><div></div><p role="status"></p></section><div class="arena-vlist">
         <div class="arena-card-v c-desafio" onclick="openGame('desafio')">
           <div class="inner">
             <div class="top-row">
@@ -6137,5 +6137,29 @@
 
 
 
-</body>
+<style>
+ #find57{background:#f1f6fb;color:#112f50;border-radius:16px;padding:18px;margin:18px auto;max-width:1060px}
+ #find57 h2{font-size:20px;margin:0 0 12px}#find57 input{border:1px solid #6a8195;padding:12px;border-radius:9px;font-size:16px;width:100%;box-sizing:border-box;background:white;color:#143150}
+ #find57 button{cursor:pointer;font:inherit;font-size:14px;font-weight:600;padding:11px;border-radius:12px;border:1px solid #476681;background:white;color:#153453;margin:9px 6px 0 0}
+ #find57 button[aria-pressed=true]{color:white;background:#14375d}#find57 p{margin:12px 0 0;color:#27466b}
+ .arena-vlist>[hidden]{display:none!important}.arena-vlist>[role=button]:focus-visible{outline:4px solid #e89f06;outline-offset:3px}
+ </style><script>
+ (()=>{
+ const box=document.querySelector('#find57'),field=box.querySelector('input'),cards=[...document.querySelectorAll('.arena-vlist > [onclick]')];
+ const groups={'Todos':'','Conceitos':'perfil duelo-gloss contexto conexoes domino liga memoria','Palavras':'termo cruzadas forca caca','Análise e fontes':'tribunal cronologia quemdisse anacronismo mapa repertorio detetive fatomito','Desafios':'desafio duelo hashtag'};
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ let active='Todos';
+ cards.forEach(el=>{
+ if(!el.hasAttribute('onkeydown')){el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}})}
+ el.dataset.key=el.getAttribute('onclick').split("'")[1];el.dataset.search=norm(el.textContent)
+ });
+ const apply=()=>{
+ const list=groups[active],terms=norm(field.value).split(' ');let n=0;
+ for(const el of cards){el.hidden=!!(list&&!list.split(' ').includes(el.dataset.key))||terms.some(w=>!el.dataset.search.includes(w));if(!el.hidden)n++}
+ for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===active);
+ box.querySelector('p').textContent=n?n+(n===1?' atividade':' atividades'):'Nenhuma atividade. Escolha Todos para limpar os filtros.'
+ };
+ for(const name in groups){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{active=name;if(name==='Todos')field.value='';apply()};box.querySelector('div').append(b)}
+ field.oninput=apply;apply()
+ })()</script></body>
 </html>
