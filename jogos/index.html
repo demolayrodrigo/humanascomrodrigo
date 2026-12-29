@@ -3148,7 +3148,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const h = (location.hash || '').replace('#', '').trim();
-      if (['desafio', 'perfil', 'conexoes', 'tribunal', 'cronologia', 'quemdisse'].includes(h)) {
+      if (['desafio', 'perfil', 'conexoes', 'tribunal', 'cronologia', 'quemdisse', 'termo', 'cruzadas', 'anacronismo', 'duelo', 'domino', 'fatomito', 'mapa', 'contexto', 'repertorio', 'detetive', 'memoria', 'duelo-gloss', 'forca', 'liga', 'caca', 'hashtag'].includes(h)) {
         openGame(h);
       }
     });
@@ -5451,7 +5451,7 @@
 
         const maxLen = Math.min(cfg.size - 1, 11);
         const rawPool = v40Pool(disc).filter(item => {
-          const t = (item.termo || '').trim();
+          const t = (item.t || '').trim();
           if (t.includes(' ') || t.includes('-')) return false;
           const n = cpNorm(t);
           return n.length >= 4 && n.length <= maxLen;
@@ -5464,7 +5464,7 @@
 
         for (const item of shuffled) {
           if (cpWords.length >= cfg.count) break;
-          const word = cpNorm(item.termo);
+          const word = cpNorm(item.t);
           if (used.has(word)) continue;
           let placed = false;
           for (let attempt = 0; attempt < 90 && !placed; attempt++) {
@@ -5488,8 +5488,8 @@
             }
             cpWords.push({
               word,
-              display: item.termo,
-              def: item.definicao || 'Conceito central das Ciências Humanas.',
+              display: item.t,
+              def: item.def || 'Conceito central das Ciências Humanas.',
               cells,
               color: CP_COLORS[cpWords.length % CP_COLORS.length]
             });

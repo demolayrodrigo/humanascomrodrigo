@@ -628,6 +628,24 @@
     .tema-chip:hover {
       background: #FDE68A;
     }
+  
+    .btn-visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1E3A5F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-visit:hover { background: #152B47; }
+    .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   </style>
 </head>
 <body>
@@ -1323,7 +1341,8 @@
     "gancho": "Permite explorar detalhes de pinceladas e contextos históricos direto do celular ou projetor da sala.",
     "temas": [
       "acervos globais em alta resolução"
-    ]
+    ],
+    "url": "https://artsandculture.google.com/"
   },
   {
     "titulo": "MASP — Museu de Arte de São Paulo",
@@ -1339,7 +1358,8 @@
     "temas": [
       "arte brasileira",
       "universal"
-    ]
+    ],
+    "url": "https://artsandculture.google.com/partner/masp"
   },
   {
     "titulo": "Pinacoteca de São Paulo",
@@ -1354,7 +1374,8 @@
     "gancho": "Ótima fonte visual para estudar identidade nacional, paisagem e representação social na arte.",
     "temas": [
       "século xix ao contemporâneo"
-    ]
+    ],
+    "url": "https://artsandculture.google.com/partner/pinacoteca-do-estado-de-sao-paulo?hl=pt-BR"
   },
   {
     "titulo": "Museu do Louvre — Tours Virtuais",
@@ -1370,7 +1391,45 @@
     "temas": [
       "antiguidade",
       "renascimento"
-    ]
+    ],
+    "url": "https://www.louvre.fr/en/online-tours"
+  },
+  {
+    "titulo": "Museu Nacional / UFRJ — Tour Virtual 360°",
+    "autor": "Google Arts & Culture",
+    "formato": "museu",
+    "disciplinas": [
+      "História do Brasil",
+      "História Geral",
+      "História da Arte"
+    ],
+    "eixo": "Arqueologia e patrimônio brasileiro",
+    "temas": [
+      "arqueologia",
+      "egito antigo",
+      "povos indígenas"
+    ],
+    "porque": "Permite revisitar em 360° salas e peças históricas do museu antes do incêndio de 2018, incluindo Luzia, vasos marajoaras e o acervo egípcio.",
+    "gancho": "Ótimo repertório para discutir preservação de patrimônio público, memória histórica e valorização da ciência no Brasil.",
+    "url": "https://artsandculture.google.com/project/museu-nacional-brasil?hl=pt"
+  },
+  {
+    "titulo": "British Museum — Museu Britânico",
+    "autor": "Google Arts & Culture (Londres)",
+    "formato": "museu",
+    "disciplinas": [
+      "História Geral",
+      "História da Arte"
+    ],
+    "eixo": "Antiguidade e patrimônio mundial",
+    "temas": [
+      "pedra de roseta",
+      "antiguidade",
+      "descolonização"
+    ],
+    "porque": "Reúne mais de 7.000 itens digitalizados e exposições online sobre civilizações antigas, como a Pedra de Roseta e esculturas do Partenon.",
+    "gancho": "Rende debates excelentes sobre preservação histórica, imperialismo europeu e devolução de bens culturais.",
+    "url": "https://artsandculture.google.com/partner/the-british-museum"
   }
 ];
 
@@ -1606,6 +1665,7 @@
           </div>
           <div class="rec-actions">
             <button type="button" class="btn-copy">Copiar repertório</button>
+            ${item.url ? `<a class="btn-visit" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Visitar museu virtual &rarr;</a>` : ""}
           </div>
         `;
         card.querySelector(".btn-copy").onclick = () => copySnippet(item);
