@@ -1,0 +1,38 @@
+name: Conferir V53 V54 V55
+on:
+  push:
+    branches: [preparo-v55-7efcf0e]
+    paths: ['.github/workflows/preparar-v55.yml']
+permissions:
+  contents: write
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: preparo
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 7efcf0e1ce81eeb40f550a05d6c2c0e1989307a6
+          path: repo
+      - name: Validar as três versões antes de abrir a proposta
+        run: |
+          set -eu
+          cp preparo/{make55.py,hcr53.js,hcr54.js,hcr54.css,hcr55.js,hcr55.css} .
+          git -C repo switch -c portal-v55
+          git -C repo archive HEAD > original.tar
+          mkdir V52
+          tar -xf original.tar -C V52
+          for v in 53 54 55; do python3 make55.py "$v"; done
+          sha256sum -c preparo/conferencia.sha256 --quiet
+          git -C repo config user.name 'github-actions[bot]'
+          git -C repo config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for v in 53 54 55; do
+            cp -R V$v/. repo/
+            git -C repo add .
+            git -C repo commit -m "Humanas com Rodrigo V$v"
+          done
+          git -C repo push origin HEAD:refs/heads/portal-v55
