@@ -671,10 +671,10 @@
         <h1>Gerador de Simulados</h1>
         <p>Monte simulados personalizados em segundos com o banco completo do portal — por assunto, período histórico, disciplina, banca ou prova geral — com correção comentada e versão pronta para imprimir.</p>
         <div class="hero-stats">
-          <div><strong id="stat-total-q">7.418</strong> questões objetivas</div>
+          <div><strong id="stat-total-q">7.421</strong> questões objetivas</div>
           <div><strong id="stat-total-m">145</strong> módulos / assuntos</div>
           <div><strong>7</strong> disciplinas de Humanas</div>
-          <div><strong>69</strong> federais no seletor • <strong>17</strong> estilos/bancas</div>
+          <div><strong>69</strong> federais no seletor • <strong>18</strong> estilos/bancas</div>
         </div>
       </div>
 
@@ -726,7 +726,7 @@
           <select id="fed-select" size="1"></select>
           <div id="fed-info" class="fed-info-card"></div>
           <div class="transparency-note">
-            <strong>Transparência sobre o banco de questões:</strong> este portal reúne <strong>7.418 questões objetivas inéditas/adaptadas</strong>: as 7.250 do banco base (<em>Base, ENEM, UFG/UFU, FUVEST e UNICAMP</em>) + <strong>168 questões inéditas</strong> em 12 bancas adicionais (<em>UFPR, UFRGS, UFSC, UNESP, UERJ, UEG, UnB/Cebraspe [Certo/Errado], UFJF/PISM, UFPA, UFGD/UFMS, UECE e UEL/UEM</em>). Elas <strong>não</strong> são cadernos anteriores literais de cada universidade federal. Ao escolher uma federal, o gerador sugere automaticamente os estilos mais compatíveis com o formato de ingresso dela — e você pode ajustar os botões abaixo livremente.
+            <strong>Transparência sobre o banco de questões:</strong> este portal reúne <strong>7.421 questões objetivas inéditas/adaptadas</strong>: 3 de Atualidades + as 7.250 do banco base (<em>Base, ENEM, UFG/UFU, FUVEST e UNICAMP</em>) + <strong>168 questões inéditas</strong> em 12 bancas adicionais (<em>UFPR, UFRGS, UFSC, UNESP, UERJ, UEG, UnB/Cebraspe [Certo/Errado], UFJF/PISM, UFPA, UFGD/UFMS, UECE e UEL/UEM</em>). Elas <strong>não</strong> são cadernos anteriores literais de cada universidade federal. Ao escolher uma federal, o gerador sugere automaticamente os estilos mais compatíveis com o formato de ingresso dela — e você pode ajustar os botões abaixo livremente.
           </div>
           <small style="display:block;margin-top:6px;color:var(--muted);font-size:11.8px;">
             Base: 69 universidades federais em atividade (Censo da Educação Superior / Inep). As 5 novas federais sancionadas em 2026 (Unind, UFEsporte, UFFN, UFCI/MG e UFCI/RJ) ainda estão em fase de implantação.
@@ -736,6 +736,7 @@
         <div id="filter-banca-row" class="field-group">
           <span class="field-label">Estilo / nível das questões do banco <small style="font-weight:500;color:var(--muted);">(deixe todas marcadas para prova mista)</small>:</span>
           <div class="chip-row" id="banca-chips"></div>
+<div class="chip-row" style="margin-top:10px"><button type="button" class="chip" id="atual">Só Atualidades</button><button type="button" class="chip" id="todas">Todos os estilos</button></div>
         </div>
 
         <div class="options-grid">
@@ -862,7 +863,7 @@
   </main>
 
   <script src="../assets/hcr53.js"></script>
-  <script src="./banco_questoes.js?v=62"></script>
+  <script src="./banco_questoes.js?v=63"></script>
   <script>
     (function () {
       const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -1007,6 +1008,16 @@
         bancaChipsEl.appendChild(b);
       });
 
+      function useStyles(styles){
+        state.selectedBancas=new Set(styles);
+        for(const chip of bancaChipsEl.children)chip.classList.toggle('selected',state.selectedBancas.has(chip.dataset.banca));
+        updatePool();
+      }
+      $('atual').onclick=()=>useStyles(['Atualidades']);
+      $('todas').onclick=()=>useStyles(BANCAS);
+      function sourceLink(q){
+        return q.url ? '<br><a target="_blank" rel="noopener noreferrer" href="'+esc(q.url)+'">Fonte • '+esc(q.fonte)+'</a>' : '';
+      }
       // Mode tabs
       document.querySelectorAll('#mode-tabs .mode-btn').forEach((btn) => {
         btn.onclick = () => {
@@ -1268,7 +1279,7 @@
           const ok = chosen === q.a;
           expEl.className = `exp-box ${ok ? 'is-ok' : 'is-err'}`;
           const gabLbl = (q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a];
-          expEl.innerHTML = `<strong>${ok ? '✔ Resposta correta!' : '✘ Resposta incorreta.'} Gabarito: ${gabLbl}.</strong> ${esc(q.e)}`;
+          expEl.innerHTML = `<strong>${ok ? '✔ Resposta correta!' : '✘ Resposta incorreta.'} Gabarito: ${gabLbl}.</strong> ${esc(q.e)}${sourceLink(q)}`;
         } else {
           expEl.className = 'exp-box hidden';
         }
@@ -1400,7 +1411,7 @@
             <p style="margin:6px 0 8px;white-space:pre-line;font-weight:500;">${esc(q.q)}</p>
             <ul class="review-opts">${optsHtml}</ul>
             <div style="font-size:13px;background:#F8FAFC;padding:10px 12px;border-radius:8px;border-left:3px solid var(--navy);">
-              <strong>Gabarito: ${(q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a]}.</strong> ${esc(q.e)}
+              <strong>Gabarito: ${(q.o.length === 2 && q.o[0] === 'Certo') ? q.o[q.a] : LETTERS[q.a]}.</strong> ${esc(q.e)}${sourceLink(q)}
             </div>
           `;
           const lesson=aulasPortal.find(m=>m[0]===mod[0]);
@@ -1573,6 +1584,7 @@
       // Init
       renderFedOptions('');
       renderModOptions('');
+      if(new URLSearchParams(location.search).has('atualidades')) $('atual').click();
       const selectedCode=new URLSearchParams(location.search).get('aula');
       const mi=MODS.findIndex(m=>m[0]===selectedCode);
       if(mi>=0){
