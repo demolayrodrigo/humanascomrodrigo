@@ -1,0 +1,30 @@
+/* V64: página inicial com as disciplinas principais em destaque e Geografia e Redação como apoio.
+   Mantém a cortina do V62/V63; só agrupa os cartões. Pesos: principal 1,3 por cartão; apoio e Arena 0,85. */
+.cortina{gap:28px}
+.grupo{flex:var(--peso) 1 0;min-width:0;display:flex;flex-direction:column;transition:flex-grow .4s ease}
+.g-principal{--peso:6.5}
+.g-apoio{--peso:1.7}
+.g-extra{--peso:.85;padding-top:34px}
+.rotulo{flex:none;height:22px;margin:0 0 12px;font-size:14px;line-height:22px;font-weight:700;font-stretch:90%;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#102D4C}
+.g-principal .rotulo{border-bottom:3px solid #102D4C;height:25px}
+.g-principal .rotulo+.cartoes{margin-top:-3px}
+.g-apoio .rotulo{color:#5B6878}
+.cartoes{flex:1;min-height:0;display:flex;gap:16px}
+.g-apoio .nome,.g-extra .nome{font-size:clamp(17px,1.75vw,26px)}
+@media(min-width:761px){
+@media(hover:hover){.g-principal:has(.cartao:hover){--peso:8.45}.g-apoio:has(.cartao:hover){--peso:2.975}.g-extra:has(.cartao:hover){--peso:2.125}}
+.g-principal:has(.cartao:is(:focus-visible,:active)){--peso:8.45}
+.g-apoio:has(.cartao:is(:focus-visible,:active)){--peso:2.975}
+.g-extra:has(.cartao:is(:focus-visible,:active)){--peso:2.125}
+}
+@media(max-height:680px) and (min-width:761px){.rotulo{margin-bottom:8px}.g-extra{padding-top:30px}}
+@media(max-width:760px){
+.cortina{gap:14px;min-height:620px}
+.grupo{flex:var(--peso) 1 0}
+.g-extra{padding-top:0;flex:0 0 48px}
+.rotulo{height:20px;line-height:20px;margin-bottom:6px;font-size:13px}
+.g-principal .rotulo{height:23px}
+.cartoes{flex-direction:column;gap:8px}
+.g-apoio .cartao,.g-extra .cartao{min-height:48px}
+.g-apoio .nome,.g-extra .nome{font-size:clamp(17px,5.2vw,21px)}
+}
