@@ -43,7 +43,8 @@
 .e72-troca{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .e72-troca button{min-height:40px;padding:8px 12px;border:2px solid var(--et);border-radius:99px;background:#fff;color:var(--tinta);font-weight:700;cursor:pointer}
 .e72-troca button[aria-current=step]{background:var(--et);color:#fff}
-.e72{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--et);border-radius:10px;padding:clamp(16px,3vw,34px);overflow-wrap:anywhere}
+.e72{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--et);border-radius:10px;padding:clamp(16px,3vw,34px);overflow-wrap:break-word}
+.e72 :is(td,th){overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
 .e72 h2{margin:0 0 6px;font-family:Archivo,system-ui,sans-serif;font-stretch:84%;font-size:clamp(26px,3.4vw,36px);color:var(--tinta)}
 .e72 h3{font-size:20px;margin:24px 0 8px}
 .e72 h4{font-size:17px;margin:16px 0 6px}
