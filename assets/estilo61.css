@@ -1,3 +1,4 @@
+@import url("visual62.css");
 .p61{font:15px/1.55 system-ui,sans-serif;color:#193758;max-width:780px;margin:12px auto;scroll-margin-top:100px;overflow-wrap:anywhere}
 .p61:not(:has(details)),.p61 details{border-radius:14px;border:1px solid #cbdaea;background:white;margin-block:10px}
 .p61:not(:has(details)),.p61 details>div{padding:15px}
