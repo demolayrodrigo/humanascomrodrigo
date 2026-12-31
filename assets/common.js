@@ -188,7 +188,57 @@
   {arquivo:"arte_m01",titulo:"Da Pré-História ao Renascimento",aulas:{A02:2,A03:4,A04:3}},
   {arquivo:"arte_m02",titulo:"Barroco ao Impressionismo",aulas:{A05:5,A06:1,A07:1,A08:3}},
   {arquivo:"arte_m03",titulo:"Vanguardas e Modernismo",aulas:{A09:4,A10:1,A11:4,A12:1}},
-  {arquivo:"arte_m04",titulo:"Arte Contemporânea e Plural",aulas:{A15:2,A16:1}}
+  {arquivo:"arte_m04",titulo:"Arte Contemporânea e Plural",aulas:{A15:2,A16:1}},
+  /* infográficos próprios de cada aula */
+  {arquivo:"A01",titulo:"Da caverna aos impérios: Egito × Mesopotâmia",aulas:{A01:5}},
+  {arquivo:"A13",titulo:"Arte moderna: mural e design",aulas:{A13:3}},
+  {arquivo:"A14",titulo:"Da geometria ao corpo: o neoconcretismo",aulas:{A14:3}},
+  {arquivo:"F02",titulo:"Pré-Socráticos: Arché e Physis",aulas:{F02:1}},
+  {arquivo:"F08",titulo:"Filosofia Helenística: a Arte de Viver",aulas:{F08:2}},
+  {arquivo:"F09",titulo:"Santo Agostinho: Fé e Razão",aulas:{F09:5}},
+  {arquivo:"F10",titulo:"Escolástica: Tomás de Aquino e Ockham",aulas:{F10:1}},
+  {arquivo:"F11",titulo:"Renascimento: o Homem no Centro",aulas:{F11:1}},
+  {arquivo:"F12",titulo:"Maquiavel: Realismo Político",aulas:{F12:1}},
+  {arquivo:"F17",titulo:"David Hume: Hábito e Causalidade",aulas:{F17:4}},
+  {arquivo:"F20",titulo:"Lógica: Validade e Verdade",aulas:{F20:3}},
+  {arquivo:"F21",titulo:"Estética: o Belo, o Gosto e a Arte",aulas:{F21:3}},
+  {arquivo:"F24",titulo:"Fenomenologia e Existencialismo",aulas:{F24:3}},
+  {arquivo:"F28",titulo:"Justiça: de Bentham a Nancy Fraser",aulas:{F28:2}},
+  {arquivo:"F30",titulo:"Ciência: Método, Paradigma e Epistemicídio",aulas:{F30:2}},
+  {arquivo:"F31",titulo:"Sociedade do Cansaço: o Sujeito de Hoje",aulas:{F31:4}},
+  {arquivo:"F32",titulo:"Decolonialidade: Fanon, Mbembe e Djamila",aulas:{F32:5}},
+  {arquivo:"G01",titulo:"Historiografia: como se escreve a História",aulas:{G01:2}},
+  {arquivo:"G02",titulo:"Crescente Fértil: rios, Estado e deuses",aulas:{G02:1}},
+  {arquivo:"G06",titulo:"Estados Nacionais: o rei centraliza o poder",aulas:{G06:4}},
+  {arquivo:"G08",titulo:"África: reinos, impérios e saberes",aulas:{G08:3}},
+  {arquivo:"G12",titulo:"Revolução Industrial: máquina, fábrica e capital",aulas:{G12:3}},
+  {arquivo:"G13",titulo:"Século XIX: revolução e restauração",aulas:{G13:1}},
+  {arquivo:"G15",titulo:"Revolução Russa: do czar aos sovietes",aulas:{G15:3}},
+  {arquivo:"G19",titulo:"América Latina: revoluções e populismos",aulas:{G19:2}},
+  {arquivo:"S01",titulo:"Imaginação Sociológica: Senso Comum × Ciência",aulas:{S01:1}},
+  {arquivo:"S02",titulo:"Augusto Comte: a Lei dos Três Estados",aulas:{S02:3}},
+  {arquivo:"S06",titulo:"Socialização e Instituições Sociais",aulas:{S06:2}},
+  {arquivo:"S07",titulo:"Pesquisa Social: do Problema aos Dados",aulas:{S07:2}},
+  {arquivo:"S09",titulo:"Stuart Hall: o Sujeito Descentrado",aulas:{S09:1}},
+  {arquivo:"S11",titulo:"Consumo e Distinção Social",aulas:{S11:1}},
+  {arquivo:"S12",titulo:"Sociedade em rede: poder e algoritmos",aulas:{S12:5}},
+  {arquivo:"S15",titulo:"Desigualdade: classes e capitais",aulas:{S15:2}},
+  {arquivo:"S16",titulo:"Globalização: fábula e perversidade",aulas:{S16:2}},
+  {arquivo:"S19",titulo:"Questão agrária: terra e poder",aulas:{S19:1}},
+  {arquivo:"S28",titulo:"Violência e punição: quem é rotulado?",aulas:{S28:2}},
+  {arquivo:"S32",titulo:"Minorias: poder, não número",aulas:{S32:1}}
+ ];
+ /* MAPAS. Ficam em assets/mapas/ (1600x900, .jpg) e aparecem no tópico indicado, além do infográfico da aula. */
+ const MAPAS=[
+  {arquivo:"mapa_B03",titulo:"Tordesilhas e Madri: a expansão para o oeste",aulas:{B03:5}},
+  {arquivo:"mapa_B08",titulo:"Guerra do Paraguai (1864–1870)",aulas:{B08:4}},
+  {arquivo:"mapa_G02",titulo:"Antiguidade Oriental: rios, reinos e impérios",aulas:{G02:1}},
+  {arquivo:"mapa_G03",titulo:"Grécia Antiga: pólis e colonização",aulas:{G03:2}},
+  {arquivo:"mapa_G08",titulo:"África: reinos e impérios",aulas:{G08:3}},
+  {arquivo:"mapa_G09",titulo:"Grandes Navegações: rotas e Tordesilhas",aulas:{G09:2}},
+  {arquivo:"mapa_G13",titulo:"Independências na América Espanhola",aulas:{G13:6}},
+  {arquivo:"mapa_G14",titulo:"Partilha da África: o mapa de 1914",aulas:{G14:3}},
+  {arquivo:"mapa_G18",titulo:"Europa na Guerra Fria: blocos e Cortina de Ferro",aulas:{G18:2}}
  ];
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const link=(t,h,c)=>{const a=el('a',c,t);a.href=h;return a};
@@ -227,14 +277,14 @@
  for(const b of grupos)(b.querySelector('.glossary-grid,.refs-box')?paineis.glossario:paineis.teoria).append(b);
  for(const r of paineis.glossario.querySelectorAll('.reflect-box')){const b=el('section','bloco63');b.append(r);paineis.teoria.append(b)}
  let ni=0;const daAula=INFOGRAFICOS.filter(i=>i.aulas[code]),proprios=daAula.filter(i=>Object.keys(i.aulas).length===1);
- for(const i of proprios.length?proprios:daAula){
+ for(const i of [...(proprios.length?proprios:daAula),...MAPAS.filter(m=>m.aulas[code]).map(m=>({...m,pasta:'mapas',tipo:'Mapa'}))]){
   const n=i.aulas[code],hs=[...paineis.teoria.querySelectorAll('h2')],h=hs.find(x=>new RegExp('^'+n+'[.)]').test(x.textContent.trim()))||hs[n-1]||hs[hs.length-1],lugar=h.closest('section');
-  const src=base+'assets/infograficos/'+i.arquivo+'.jpg',b=el('figure','info63');b.id='infografico'+(ni++||'');
-  const ab=el('button','ver63');ab.type='button';ab.setAttribute('aria-label','Ampliar o infográfico '+i.titulo);
-  const im=el('img');im.src=src;im.loading='lazy';im.width=1600;im.height=900;im.alt='Infográfico: '+i.titulo;im.onerror=()=>b.remove();ab.append(im);
+  const tipo=i.tipo||'Infográfico',src=base+'assets/'+(i.pasta||'infograficos')+'/'+i.arquivo+'.jpg',b=el('figure','info63');b.id='infografico'+(ni++||'');
+  const ab=el('button','ver63');ab.type='button';ab.setAttribute('aria-label','Ampliar o '+tipo.toLowerCase()+' '+i.titulo);
+  const im=el('img');im.src=src;im.loading='lazy';im.width=1600;im.height=900;im.alt=tipo+': '+i.titulo;im.onerror=()=>b.remove();ab.append(im);
   const dlg=el('dialog','zoom63'),f=el('button','','Fechar'),g2=el('img');f.type='button';g2.alt=im.alt;f.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.append(f,g2);
   ab.onclick=()=>{g2.src=src;dlg.showModal()};
-  const leg=el('figcaption','',''),am=el('button','','Ampliar'),bx=link('Baixar',src);leg.append(el('span','',i.titulo));am.type='button';am.onclick=ab.onclick;bx.download='Infografico-'+i.arquivo+'-Professor-Rodrigo.jpg';leg.append(am,bx);
+  const leg=el('figcaption','',''),am=el('button','','Ampliar'),bx=link('Baixar',src);leg.append(el('span','',i.titulo));am.type='button';am.onclick=ab.onclick;bx.download=(i.tipo?'Mapa-':'Infografico-')+i.arquivo+'-Professor-Rodrigo.jpg';leg.append(am,bx);
   b.append(ab,leg,dlg);lugar.append(b)
  }
  const fim=el('p','acoes63 fim63'),ir=el('button','','Resolver as questões');ir.type='button';ir.onclick=()=>abrir('questoes',true);fim.append(ir);paineis.teoria.append(fim);
