@@ -55,8 +55,8 @@ function clean(raw){
   result.lessons[c]=row
  }
  if(d.history?.length){
-  validate(Array.isArray(d.history)&&d.history.length<=40);result.history=d.history.map(x=>{validate(time(x.time)&&int(x.n,7418)&&int(x.hits,x.n)&&typeof x.title==='string');return {time:x.time,n:x.n,hits:x.hits,title:x.title.slice(0,300),sec:int(x.sec)?x.sec:0}});
-  validate(Array.isArray(d.examErrors)&&d.examErrors.length<=7418&&d.examErrors.every(k=>int(k,7417)));result.examErrors=d.examErrors;
+  validate(Array.isArray(d.history)&&d.history.length<=40);result.history=d.history.map(x=>{validate(time(x.time)&&int(x.n,7732)&&int(x.hits,x.n)&&typeof x.title==='string');return {time:x.time,n:x.n,hits:x.hits,title:x.title.slice(0,300),sec:int(x.sec)?x.sec:0}});
+  validate(Array.isArray(d.examErrors)&&d.examErrors.length<=7732&&d.examErrors.every(k=>int(k,7731)));result.examErrors=d.examErrors;
   result.byDisc={};for(const [k,x] of Object.entries(d.byDisc||{})){validate(Object.hasOwn(names,k)&&int(x.n)&&int(x.hits,x.n));result.byDisc[k]={hits:x.hits,n:x.n}}
  }
  validate(result.goal||result.history||Object.keys(result.lessons).length);
