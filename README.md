@@ -2,7 +2,7 @@
 
 Abra index.html na raiz, mantendo as pastas juntas. A versão é estática e pode ser visualizada localmente. No Windows, extraia todo o ZIP primeiro.
 
-São 145 módulos em sete disciplinas, 7.250 questões objetivas e 2.900 discursivas. O gerador usa as mesmas 7.250 objetivas, mais 168 extras e 314 de Atualidades (7.732 no total). A Arena possui 21 jogos e a Copa Humanas.
+São 145 módulos em sete disciplinas, 7.250 questões objetivas e 2.900 discursivas. O gerador usa as mesmas 7.250 objetivas, mais 168 extras e 722 de Atualidades (8.140 no total). A Arena possui 21 jogos e a Copa Humanas.
 
 O menu usa assets/layout.css e assets/common.js. A correção das atividades usa assets/aula.js. Não remova esses arquivos. O ranking permanece local. Não ative o serviço online antes de revisar as permissões e a privacidade dos dados. A revisão pedagógica das alternativas (V71) está aplicada nos 145 módulos, nas aulas e no gerador de simulados.
 
