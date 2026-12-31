@@ -132,7 +132,7 @@
 <p>A Terra possui forma aproximadamente geoidal (achatada nos polos e irregular pela distribuição desigual de massas), matematicamente aproximada por um <strong>elipsoide de revolução</strong>. Como uma superfície esférica ou elipsoidal não é desenvolvível no plano sem rasgos ou estiramentos (<em>Teorema Egregium</em> de Gauss), <strong>toda projeção cartográfica apresenta algum grau de distorção</strong>. É matematicamente impossível construir um planisfério que conserve simultaneamente <strong>formas/ângulos</strong>, <strong>áreas</strong> e <strong>distâncias</strong>.</p>
 <p>Classificam-se as projeções segundo dois grandes critérios: (a) <strong>superfície auxiliar de projeção</strong> — <em>cilíndrica</em> (ideal para regiões equatoriais e planisférios), <em>cônica</em> (ideal para latitudes médias, como Europa, EUA e Sul do Brasil) e <em>azimutal ou plana</em> (tangente a um ponto específico, muito usada para regiões polares e análises geopolíticas estratégicas); e (b) <strong>propriedade geométrica preservada</strong>:</p>
 <ul>
-  <li><strong>Conforme:</strong> preserva ângulos e formas locais (de pequenas áreas), mas distorce fortemente as áreas relativas.</li>
+  <li><strong>Conforme:</strong> preserva os ângulos em cada ponto (e, por isso, as formas de áreas pequenas), mas distorce fortemente as áreas relativas. Atenção: conformidade é uma propriedade local dos ângulos; ela não garante, por si só, que as linhas de rumo constante apareçam como retas.</li>
   <li><strong>Equivalente:</strong> preserva rigorosamente a proporção real das áreas, mas deforma ângulos e contornos continentais.</li>
   <li><strong>Equidistante:</strong> preserva distâncias lineares a partir de um ponto ou eixo específico, sem conservar áreas nem formas globais.</li>
   <li><strong>Afilática (ou de compromisso):</strong> não preserva perfeitamente nenhuma das três propriedades, mas equilibra e minimiza as deformações conjuntas para fins didáticos e atlas escolares.</li>
@@ -152,7 +152,7 @@
         <td><strong>Mercator</strong> (1569)</td>
         <td>Cilíndrica Conforme</td>
         <td>Meridianos e paralelos retos em 90°; preserva ângulos e formas locais, mas exagera drasticamente áreas em altas latitudes (Groenlândia parece do tamanho da África, sendo ~14× menor).</td>
-        <td>Excelente para navegação marítima e aérea (linhas de rumo constante — loxodromias); criticada por reforçar visão eurocêntrica e hipervalorizar o Norte desenvolvido.</td>
+        <td>Útil para a navegação porque, nela, as linhas de rumo constante (loxodromias) aparecem como retas: isso resulta da combinação entre conformidade e o espaçamento crescente dos paralelos dessa projeção cilíndrica. Criticada por reforçar visão eurocêntrica e hipervalorizar o Norte desenvolvido.</td>
       </tr>
       <tr>
         <td><strong>Gall-Peters</strong> (1855/1973)</td>
@@ -183,7 +183,11 @@
 </div>
 <details open>
   <summary>Pegadinha Clássica de Vestibular: Projeção de Mercator vs. Gall-Peters</summary>
-  <p>Em questões do ENEM, FUVEST e UNICAMP, evite cair na simplificação de chamar Mercator de "errada" e Peters de "certa". Ambas são matematicamente corretas para objetivos distintos: Mercator nasceu no contexto das Grandes Navegações para manter azimutes constantes (conformidade), enquanto Peters priorizou a equivalência de áreas para fins didático-políticos. A crítica geopolítica não aponta um "erro de cálculo" de Mercator, mas o uso ideológico de sua projeção em mapas escolares e políticos que naturalizam a centralidade e o gigantismo aparente do Hemisfério Norte.</p>
+  <p>Em questões do ENEM, FUVEST e UNICAMP, evite cair na simplificação de chamar Mercator de "errada" e Peters de "certa". Ambas são matematicamente corretas para objetivos distintos: Mercator nasceu no contexto das Grandes Navegações para que uma rota de rumo constante pudesse ser traçada como uma reta no mapa; isso depende de ela ser conforme (preserva os ângulos em cada ponto) e de seu desenho cilíndrico, e as duas coisas não são sinônimas. Peters priorizou a equivalência de áreas para fins didático-políticos. A crítica geopolítica não aponta um "erro de cálculo" de Mercator, mas o uso ideológico de sua projeção em mapas escolares e políticos que naturalizam a centralidade e o gigantismo aparente do Hemisfério Norte.</p>
+</details>
+<details open>
+  <summary>Atividade: o mesmo trajeto em três projeções</summary>
+  <p>Escolha um trajeto longo, como Lisboa–Rio de Janeiro, e trace-o em três mapas: Mercator (conforme e cilíndrica), estereográfica polar (também conforme, mas plana) e Gall-Peters (equivalente). Compare: (1) em qual mapa a rota de rumo constante aparece como reta; (2) em qual dos dois mapas conformes ela aparece curva, embora os ângulos locais sejam preservados; (3) onde aparece a rota mais curta (ortodromia). A conclusão esperada é que as duas projeções conformes preservam os ângulos em cada ponto, mas só a Mercator transforma as linhas de rumo constante em retas; na estereográfica polar, elas aparecem como espirais em torno do polo.</p>
 </details>
 
 <h2><span id="tema5" class="tema56"></span>5. Cartografia Temática, Anamorfose e Geotecnologias (SIG, GNSS e Sensoriamento Remoto)</h2>
