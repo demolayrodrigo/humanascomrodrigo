@@ -40,10 +40,7 @@
     const topo = el('div', 'p72-topo');
     topo.append(el('p', 'p72-kicker', code + ' · ' + disc + ' · Professor Rodrigo Santos'));
     const h = el('h2', 'p72-h', 'Percurso da aula em quatro etapas'); h.id = 'p72-titulo'; topo.append(h);
-    if (location.hostname !== 'demolayrodrigo.github.io' || /[?&]proposta=1/.test(location.search)) {
-      const prop = el('p', 'p72-proposta'); prop.append(el('span', 'p72-selo', 'Proposta de assinatura, em avaliação pelo professor'), el('span', '', 'Do fundamento à excelência. Aprenda a pensar.'));
-      topo.append(prop);
-    }
+    topo.append(el('p', 'p72-assinatura', 'Do fundamento à excelência. Aprenda a pensar.'));
     topo.append(html('p', 'p72-obj', '<strong>Objetivo da aula:</strong> ' + (D.objetivo || D.etapas[3].objetivo)));
     topo.append(el('p', 'p72-livre', 'As etapas são abertas: comece por qualquer uma. Nenhuma pontuação bloqueia conteúdo.'));
     const tempos = D.etapas.map(e => (e.tempo.match(/\d+/g) || []).map(Number));

@@ -14,7 +14,7 @@ V61 • Trilhas, progresso por arquivo, classificação por códigos sem cadastr
 
 V71 • Alternativas revisadas para tirar a pista de tamanho da correta, sem mudar a ordem nem o gabarito (o progresso salvo continua valendo). 303 novas questões de Atualidades com fonte no gerador. Rótulos "(Estilo ...)" retirados dos enunciados quando a banca já aparece na aba. Transferência de progresso aceita o banco inteiro.
 
-V72 (prévia, ramo evolucao-pilotos) • Aulas em quatro etapas (Fundamentos, Consolidação, Aprofundamento, Excelência) nos 7 pilotos G11, B12, A04, F04, S05, GE12 e R03, como uma aba "Etapas" a mais; a aula completa continua igual nas abas Teoria, Questões e Glossário. Página praticar/ com filtros combináveis, diagnóstico opcional e caderno de erros por perfil local. IDs permanentes para as 8.140 objetivas (dados/mapa_ids.json), fonte canônica dados/questoes.json e geradores em ferramentas/:
+V72 • Aulas em quatro etapas (Fundamentos, Consolidação, Aprofundamento, Excelência) nos 7 pilotos G11, B12, A04, F04, S05, GE12 e R03, como uma aba "Etapas" a mais; a aula completa continua igual nas abas Teoria, Questões e Glossário. Página praticar/ com filtros combináveis, diagnóstico opcional e caderno de erros por perfil local. IDs permanentes para as 8.140 objetivas (dados/mapa_ids.json), fonte canônica dados/questoes.json e geradores em ferramentas/:
   node ferramentas/migrar_ids.mjs     (atribui IDs; rodar duas vezes não renumera)
   node ferramentas/gerar_canonico.mjs (atualiza dados/questoes.json a partir do banco e das classificações)
   node ferramentas/gerar_banco.mjs    (gera simulados/banco_questoes.js e assets/classificacao.js a partir da fonte canônica)

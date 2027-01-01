@@ -5,8 +5,7 @@
 .p72 *{box-sizing:border-box}
 .p72-kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--disc)}
 .p72-h{margin:0 0 10px;font-family:Archivo,system-ui,sans-serif;font-stretch:84%;font-size:clamp(24px,3.2vw,32px);line-height:1.1;color:var(--tinta)}
-.p72-proposta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;padding:8px 12px;border:1px dashed var(--ouro);border-radius:8px;background:#fffaf0;font-weight:700}
-.p72-selo{font-size:12px;font-weight:700;text-transform:uppercase;background:var(--ouro);color:#1b1200;padding:3px 8px;border-radius:99px}
+.p72-assinatura{margin:0 0 12px;padding:8px 12px;border-left:4px solid var(--ouro);background:#fffaf0;border-radius:4px;font-weight:700}
 .p72-obj,.p72-livre,.p72-tempo{margin:0 0 8px;line-height:1.5}
 .p72-livre,.p72-tempo{font-size:15px;color:#3b4b5e}
 .p72-medidores{display:grid;gap:6px;margin:12px 0}
