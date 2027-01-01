@@ -1,0 +1,120 @@
+/* V72 — aula em quatro etapas. Usa as cores do visual V63 (--cor, --claro) e o azul-escuro do site. */
+:root{--tinta:#102D4C;--papel:#fff;--linha:#d7deea;--ouro:#b8892d;--et1:#23703A;--et2:#1F5AA6;--et3:#5E3591;--et4:#8A6212;--disc:var(--cor,#22519E)}
+.v72-viva{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.p72{max-width:1180px;margin:0 auto 28px;padding:28px clamp(16px,3vw,32px);background:var(--papel);border:1px solid var(--linha);border-top:6px solid var(--disc);border-radius:10px;color:var(--tinta)}
+.p72 *{box-sizing:border-box}
+.p72-kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--disc)}
+.p72-h{margin:0 0 10px;font-family:Archivo,system-ui,sans-serif;font-stretch:84%;font-size:clamp(24px,3.2vw,32px);line-height:1.1;color:var(--tinta)}
+.p72-assinatura{margin:0 0 12px;padding:8px 12px;border-left:4px solid var(--ouro);background:#fffaf0;border-radius:4px;font-weight:700}
+.p72-obj,.p72-livre,.p72-tempo{margin:0 0 8px;line-height:1.5}
+.p72-livre,.p72-tempo{font-size:15px;color:#3b4b5e}
+.p72-medidores{display:grid;gap:6px;margin:12px 0}
+.p72-medidor{margin:0;font-size:15px;line-height:1.45}
+.p72-medidor progress{display:block;width:min(320px,100%);height:10px;margin-top:4px;accent-color:var(--disc)}
+.p72-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.p72-acoes>*,.p72-botao,.e72-proximo .p72-botao{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:2px solid var(--tinta);border-radius:8px;background:#fff;color:var(--tinta);font:700 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.p72-principal{background:var(--tinta)!important;color:#fff!important;border-color:var(--tinta)!important}
+.p72 button:focus-visible,.p72 a:focus-visible,.e72-painel :is(button,a,textarea,input,select,summary):focus-visible,.e72-indice button:focus-visible,.e72-voltar:focus-visible,.e72-zoom :is(button,a):focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.p72-etapas{list-style:none;margin:18px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.p72-etapa{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;padding:14px;border:1px solid var(--linha);border-left:6px solid var(--et);border-radius:8px;background:#fff}
+.p72-num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--et);color:#fff;font:800 18px/1 Archivo,system-ui,sans-serif}
+.p72-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.p72-txt strong{font-size:17px}
+.p72-perg{font-size:15px;line-height:1.35}
+.p72-meta{font-size:14px;color:#3b4b5e}
+.p72-etapa button{grid-column:1/-1;min-height:40px;border:2px solid var(--et);background:#fff;color:var(--tinta);border-radius:8px;font-weight:700;cursor:pointer}
+.p72-concluido{background:color-mix(in srgb,var(--et) 7%,#fff)}
+.p72-concluido .p72-meta::before{content:"✓ "}
+.p72-andamento .p72-meta::before{content:"● "}
+.p72-metodo{margin:10px 0;border-top:1px solid var(--linha);padding-top:10px}
+.p72-metodo summary{cursor:pointer;font-weight:700;min-height:32px}
+.p72-metodo dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 0}
+.p72-metodo dt{font-weight:700}
+.p72-metodo dd{margin:0;line-height:1.45}
+@media(max-width:600px){.p72-metodo dl{grid-template-columns:1fr}.p72-metodo dd{margin-bottom:8px}}
+.p72-recursos{border-top:1px solid var(--linha);margin-top:10px;padding-top:10px}
+.p72-recursos h3{margin:0 0 6px;font-size:18px}
+.p72-recursos ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.p72-link{background:none;border:0;padding:0;color:var(--tinta);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.p72-nota{font-size:14px;color:#3b4b5e}
+/* painel da etapa */
+.e72-painel{color:var(--tinta)}
+.e72-troca{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.e72-troca button{min-height:40px;padding:8px 12px;border:2px solid var(--et);border-radius:99px;background:#fff;color:var(--tinta);font-weight:700;cursor:pointer}
+.e72-troca button[aria-current=step]{background:var(--et);color:#fff}
+.e72{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--et);border-radius:10px;padding:clamp(16px,3vw,34px);overflow-wrap:break-word}
+.e72 :is(td,th){overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
+.e72 h2{margin:0 0 6px;font-family:Archivo,system-ui,sans-serif;font-stretch:84%;font-size:clamp(26px,3.4vw,36px);color:var(--tinta)}
+.e72 h3{font-size:20px;margin:24px 0 8px}
+.e72 h4{font-size:17px;margin:16px 0 6px}
+.e72-num{margin:0 0 4px;font-weight:700;color:var(--et);text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+.e72-perg{margin:0 0 10px;font-style:italic;font-size:18px}
+.e72-obj{margin:0 0 18px;padding:10px 12px;background:color-mix(in srgb,var(--et) 8%,#fff);border-radius:8px;line-height:1.5}
+.e72-texto p,.e72-texto li{line-height:1.65}
+.e72-texto table,.e72-exemplo table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+.e72-texto th,.e72-texto td,.e72-exemplo th,.e72-exemplo td{border:1px solid var(--linha);padding:6px 8px;text-align:left;vertical-align:top}
+.e72-texto blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--et);background:#f7f9fc}
+.e72-exemplo{margin:20px 0;padding:14px 16px;border:1px solid var(--linha);border-left:6px solid var(--tinta);border-radius:8px;background:#f8fafc}
+.e72-exemplo h3{margin-top:0}
+.e72-olhar{margin:20px 0;padding:12px 16px;border-radius:8px;border:1px solid var(--linha);background:#fffdf6;border-left:6px solid var(--ouro)}
+.e72-olhar p{line-height:1.55}
+.e72-rotulo{margin:0 0 6px!important;font-size:13px!important;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--tinta)}
+.e72-rotulo::before{content:"◆ ";color:var(--ouro)}
+.e72-pegadinha{border-left-color:#B3261E;background:#fff7f6}
+.e72-pegadinha .e72-rotulo::before{content:"⚠ ";color:#B3261E}
+.e72-conectando{border-left-color:var(--disc);background:#f6f9fd}
+.e72-conectando .e72-rotulo::before{content:"↔ ";color:var(--disc)}
+.e72-hoje .e72-rotulo::before{content:"● ";color:var(--et2)}
+.e72-redacao .e72-rotulo::before{content:"✎ "}
+.e72-desafio{border-left-color:var(--et4)}
+.e72-desafio .e72-rotulo::before{content:"★ ";color:var(--et4)}
+.e72-aula{margin:16px 0;padding:10px 12px;border:1px dashed var(--disc);border-radius:8px;line-height:1.5}
+.e72-fontes ul{padding-left:20px}
+.e72-fontes li{margin:6px 0;line-height:1.5}
+.e72-visual{margin:24px 0;padding:14px;border:1px solid var(--linha);border-radius:10px;background:#fbfcfe}
+.e72-vtitulo{margin-top:0!important}
+.e72-vguia p{margin:4px 0;line-height:1.5}
+.e72-vcaixa{margin:12px 0;max-width:100%;overflow:hidden}
+.e72-vcaixa svg{max-width:100%;height:auto}
+.e72-vcaixa img{max-width:100%;height:auto}
+.e72-vferr{display:flex;gap:8px;margin:8px 0}
+.e72-vferr button,.e72-vtarefa>button,.e72-ativ button:not(.e72-opcao),.e72-pe button,.e72-indice-aula{min-height:42px;padding:8px 14px;border:2px solid var(--tinta);border-radius:8px;background:#fff;color:var(--tinta);font-weight:700;cursor:pointer}
+.e72-valt{margin:8px 0}
+.e72-valt summary,.e72-ativ details summary{cursor:pointer;font-weight:700;min-height:32px}
+.e72-vtarefa label,.e72-ativ label{display:block;font-weight:700;margin:10px 0 4px}
+.e72-vtarefa textarea,.e72-ativ textarea{width:100%;max-width:100%;padding:10px;border:2px solid var(--linha);border-radius:8px;font:inherit;line-height:1.5;margin-bottom:8px}
+.e72-devolutiva,.e72-orient{margin-top:10px;padding:12px 14px;border-left:5px solid var(--et);background:color-mix(in srgb,var(--et) 7%,#fff);border-radius:6px;line-height:1.55}
+.e72-ativ{margin:28px 0 8px;padding:16px;border:2px solid var(--et);border-radius:10px}
+.e72-ativ>h3{margin-top:0}
+.e72-material{padding:12px 14px;background:#f8fafc;border:1px solid var(--linha);border-radius:8px;margin-bottom:12px;line-height:1.55}
+.e72-enunciado p{line-height:1.6}
+.e72-opcoes{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.e72-opcao{display:block;width:100%;text-align:left;padding:12px 14px;border:2px solid var(--linha);border-radius:8px;background:#fff;color:var(--tinta);font:inherit;line-height:1.5;cursor:pointer}
+.e72-opcao:hover:not(:disabled){border-color:var(--et)}
+.e72-opcao:disabled{cursor:default;opacity:1}
+.e72-letra{font-weight:800}
+.e72-marca{font-weight:800}
+.e72-certa{border-color:#1E7B3A!important;background:#EFF8F1!important}
+.e72-errada{border-color:#B3261E!important;background:#FDF0EF!important}
+.e72-retorno p{line-height:1.55}
+.e72-veredito{font-weight:800;font-size:18px}
+.e72-ok{color:#1E6B34}.e72-nao{color:#9B2019}
+.e72-expl{margin:10px 0;padding:10px 12px;background:#f6f9fd;border-radius:6px}
+.e72-criterio{border:1px solid var(--linha);border-radius:8px;margin:10px 0;padding:10px 12px}
+.e72-criterio legend{font-weight:800;padding:0 4px}
+.e72-criterio label{font-weight:400!important;display:flex!important;gap:6px;align-items:flex-start;line-height:1.45}
+.e72-criterio input{margin-top:4px;flex:none}
+.e72-aviso{font-size:14px;color:#3b4b5e}
+.e72-pe{margin-top:28px;border-top:1px solid var(--linha);padding-top:16px}
+.e72-pe .e72-concluir[aria-pressed=true]{background:var(--et);color:#fff;border-color:var(--et)}
+.e72-proximo{margin-top:14px;padding:14px;background:#f8fafc;border-radius:8px}
+.e72-proximo h3{margin-top:0}
+.e72-indice button[aria-current=step]{background:var(--cor,#22519E);color:#fff;padding-inline:14px}
+.e72-indice .e72-indice-aula{margin-top:12px;border-top:0}
+.e72-voltar{position:fixed;right:16px;bottom:16px;z-index:60;min-height:48px;padding:10px 16px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.e72-voltar[hidden]{display:none}
+.e72-zoom{width:min(1200px,96vw);max-height:94vh;padding:16px;border:0;border-radius:10px;overflow:auto}
+.e72-zoom::backdrop{background:rgba(10,20,35,.7)}
+.e72-zoom>button{float:right;min-height:42px;padding:8px 14px;border:2px solid var(--tinta);border-radius:8px;background:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.p72 *,.e72-painel *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.p72-acoes,.e72-troca,.e72-vferr,.e72-voltar,.e72-pe button,.e72-ativ button{display:none!important}.e72-painel[hidden]{display:block!important}.e72-correcao[hidden],.e72-devolutiva[hidden]{display:block!important}}

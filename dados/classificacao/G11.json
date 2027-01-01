@@ -1,0 +1,405 @@
+{
+ "modulo": "G11",
+ "criterio": "classificação editorial individual, 31/12/2026, não validada com alunos",
+ "itens": {
+  "G11-Q01": {
+   "demanda": 2,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 1,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q02": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q03": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q04": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 2,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q05": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q06": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q07": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "cronologia",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q08": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q09": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "cronologia",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q10": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q11": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q12": {
+   "demanda": 2,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 1,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q13": {
+   "demanda": 3,
+   "etapa": 3,
+   "habilidade": "interpretação",
+   "tema": 4,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q14": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 2,
+   "dificuldade_estimada": 3
+  },
+  "G11-Q15": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q16": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "cronologia",
+   "tema": 6,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q17": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "cronologia",
+   "tema": 6,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q18": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q19": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q20": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "comparação",
+   "tema": 6,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q21": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 1,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q22": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q23": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "interpretação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q24": {
+   "demanda": 2,
+   "etapa": 2,
+   "habilidade": "conceituação",
+   "tema": 2,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q25": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q26": {
+   "demanda": 5,
+   "etapa": 4,
+   "habilidade": "argumentação",
+   "tema": 5,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q27": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "comparação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q28": {
+   "demanda": 3,
+   "etapa": 3,
+   "habilidade": "interpretação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q29": {
+   "demanda": 3,
+   "etapa": 3,
+   "habilidade": "leitura visual",
+   "tema": 5,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q30": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "cronologia",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q31": {
+   "demanda": 3,
+   "etapa": 3,
+   "habilidade": "aplicação",
+   "tema": 2,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q32": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "interpretação",
+   "tema": 3,
+   "dificuldade_estimada": 3
+  },
+  "G11-Q33": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "cronologia",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q34": {
+   "demanda": 5,
+   "etapa": 3,
+   "habilidade": "argumentação",
+   "tema": 4,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q35": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q36": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 4,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q37": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "aplicação",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q38": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "interpretação",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q39": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "conceituação",
+   "tema": 2,
+   "dificuldade_estimada": 3
+  },
+  "G11-Q40": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "interpretação",
+   "tema": 3,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q41": {
+   "demanda": 1,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q42": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "interpretação",
+   "tema": 1,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q43": {
+   "demanda": 3,
+   "etapa": 3,
+   "habilidade": "interpretação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q44": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 6,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q45": {
+   "demanda": 2,
+   "etapa": 1,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q46": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "causalidade",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q47": {
+   "demanda": 2,
+   "etapa": 2,
+   "habilidade": "conceituação",
+   "tema": 2,
+   "dificuldade_estimada": 1
+  },
+  "G11-Q48": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "comparação",
+   "tema": 5,
+   "dificuldade_estimada": 2
+  },
+  "G11-Q49": {
+   "demanda": 5,
+   "etapa": 4,
+   "habilidade": "argumentação",
+   "tema": 6,
+   "dificuldade_estimada": 3
+  },
+  "G11-Q50": {
+   "demanda": 5,
+   "etapa": 4,
+   "habilidade": "interpretação",
+   "tema": 4,
+   "dificuldade_estimada": 2
+  },
+  "G11-X01": {
+   "demanda": 3,
+   "etapa": 2,
+   "habilidade": "cronologia",
+   "tema": 3,
+   "dificuldade_estimada": 1
+  },
+  "G11-X02": {
+   "demanda": 4,
+   "etapa": 3,
+   "habilidade": "interpretação",
+   "tema": 6,
+   "dificuldade_estimada": 2
+  },
+  "G11-AT01": {
+   "demanda": 2,
+   "etapa": 4,
+   "habilidade": "conceituação",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-AT02": {
+   "demanda": 2,
+   "etapa": 4,
+   "habilidade": "causalidade",
+   "tema": 6,
+   "dificuldade_estimada": 1
+  },
+  "G11-AT03": {
+   "demanda": 2,
+   "etapa": 4,
+   "habilidade": "conceituação",
+   "tema": 4,
+   "dificuldade_estimada": 1
+  },
+  "G11-AT04": {
+   "demanda": 2,
+   "etapa": 4,
+   "habilidade": "causalidade",
+   "tema": 5,
+   "dificuldade_estimada": 1
+  },
+  "G11-AT05": {
+   "demanda": 2,
+   "etapa": 4,
+   "habilidade": "causalidade",
+   "tema": 1,
+   "dificuldade_estimada": 1
+  }
+ }
+}

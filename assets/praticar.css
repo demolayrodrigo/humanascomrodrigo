@@ -1,0 +1,45 @@
+/* V72 — página Praticar. Mesmo sistema visual das etapas (assets/etapas.css). */
+body.pr72-corpo{background:#f4f6f9;color:var(--tinta);font-family:Archivo,system-ui,sans-serif}
+.pr72{max-width:1100px;margin:0 auto;padding:24px clamp(14px,3vw,28px) 64px}
+.pr72 *{box-sizing:border-box}
+.pr72-topo{background:#fff;border:1px solid var(--linha);border-top:6px solid var(--tinta);border-radius:10px;padding:22px clamp(16px,3vw,28px);margin-bottom:16px}
+.pr72-topo h1{margin:0 0 8px;font-stretch:84%;font-size:clamp(26px,3.6vw,38px);line-height:1.1;color:var(--tinta)}
+.pr72-topo p{line-height:1.55}
+.pr72-perfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--linha)}
+.pr72-perfil label{font-weight:700}
+.pr72 select,.pr72 input[type=number]{min-height:40px;padding:6px 8px;border:2px solid var(--linha);border-radius:8px;font:inherit;max-width:100%}
+.pr72 button{min-height:42px;padding:8px 14px;border:2px solid var(--tinta);border-radius:8px;background:#fff;color:var(--tinta);font:700 15px/1.2 Archivo,system-ui,sans-serif;cursor:pointer}
+.pr72 button:focus-visible,.pr72 a:focus-visible,.pr72 input:focus-visible,.pr72 select:focus-visible,.pr72 summary:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.pr72-abas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pr72-abas button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.pr72-sec{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:20px clamp(14px,3vw,28px)}
+.pr72-sec h2{margin:0 0 12px;font-stretch:84%;font-size:clamp(24px,3vw,30px)}
+.pr72-sec h3{margin:18px 0 8px;font-size:19px}
+.pr72-botoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.pr72-link{color:var(--tinta);font-weight:700;margin-right:12px}
+.pr72-grupo{border:1px solid var(--linha);border-radius:8px;margin:10px 0;padding:10px 12px;min-width:0}
+.pr72-grupo legend{font-weight:800;padding:0 4px}
+.pr72-opcoes{display:flex;flex-wrap:wrap;gap:6px 14px}
+.pr72-opcoes label{display:inline-flex;gap:6px;align-items:center;min-height:32px;line-height:1.3}
+.pr72-modulos .pr72-opcoes{max-height:260px;overflow:auto;flex-direction:column;flex-wrap:nowrap}
+.pr72-classif{margin:12px 0;padding:10px 12px;border:1px dashed var(--disc);border-radius:8px}
+.pr72-classif summary{font-weight:800;cursor:pointer;min-height:32px}
+.pr72-contador{font-weight:800;font-size:18px;margin:14px 0 6px}
+.pr72-alerta{padding:10px 12px;border-left:5px solid #B3261E;background:#fff7f6;border-radius:6px;line-height:1.5}
+.pr72-aviso{margin:8px 0}
+.pr72-carregando{padding:16px;background:#fff;border-radius:8px}
+.pr72-ptopo{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.pr72-q{margin-top:8px}
+.pr72-meta{font-size:14px;color:#3b4b5e;margin:0 0 6px;overflow-wrap:anywhere}
+.pr72-enunciado{font-size:19px!important;font-weight:600;line-height:1.5;font-stretch:100%!important}
+.pr72-resultado{margin:14px 0;padding:14px;border:2px solid var(--tinta);border-radius:10px;background:#f8fafc}
+.pr72-resultado h3{margin-top:0}
+.pr72-rec{line-height:1.5}
+.pr72-temas{padding-left:20px;line-height:1.6}
+.pr72-caderno{list-style:none;padding:0;display:grid;gap:12px}
+.pr72-erro{padding:12px 14px;border:1px solid var(--linha);border-left:5px solid #B3261E;border-radius:8px}
+.pr72-revisado{border-left-color:#1E7B3A;opacity:.85}
+.pr72-trecho{line-height:1.5}
+.pr72-legado{margin-top:16px}
+.pr72-legado summary{font-weight:800;cursor:pointer}
+.pr72 details summary{cursor:pointer}
